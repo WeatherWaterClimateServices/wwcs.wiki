@@ -1,1 +1,1 @@
-[wwcs_devops_28032022.pptx](uploads/9176adec232814393722900b84b2ac1f/wwcs_devops_28032022.pptx)
+[wwcs_devops_28032022.pptx](uploads/9176adec232814393722900b84b2ac1f/wwcs_devops_28032022.pptx)[wwcs_devops_19042022.pptx](uploads/ccae99069f2909cfe4b8c8e3276158b1/wwcs_devops_19042022.pptx)
