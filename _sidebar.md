@@ -1,4 +1,5 @@
-[Home](https://code.wsl.ch/bavay/wwcs/-/wikis/home)
-1. Context
-2. Approach
-3. Technical solution 
+[Home](home)
+1. [Context](context)
+2. [Approach](approach)
+3. [Technical solution](technical_solution)
+4. [News](news)
