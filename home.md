@@ -1,1 +1,1 @@
-Welcome to the wiki of the WWCS project!
+Welcome to the wiki of the WWCS project! Please use the navigation bar on the right hand side of the screen.
