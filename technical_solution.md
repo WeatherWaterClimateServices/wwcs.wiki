@@ -4,6 +4,8 @@ The technical solution presented here only covers the automated meteorological m
 The system is made of inexpensive, small Automatic Weather Stations (AWS), a database to store all the collected data, a server-side system to handle the measured data and some services developed with this data. All these components are hosted in a [gitlab repository](https://code.wsl.ch/bavay/wwcs).
 
 # detailed description
+You can find an [abstract](https://meetingorganizer.copernicus.org/EMS2022/EMS2022-476.html) that was prepared for the [European Meteorological Society Annual Meeting 2022](https://www.emetsoc.org/events/event/ems-annual-meeting-2022/).
+
 ## Automatic Weather Stations
 These stations are based on an [ESP32](https://en.wikipedia.org/wiki/ESP32) module associated with various sensors, hosted in a weatherproof box and powered by a solar panel and some rechargeable batteries. The design is open hardware and is found in the repository under Station/MainboardDesign. The firmware is open source and is also hosted in the repository.
 
