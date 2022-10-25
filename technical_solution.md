@@ -13,6 +13,9 @@ The board has a [SIM card](https://en.wikipedia.org/wiki/SIM_card) holder in ord
 
 The I2C bus is used to communicate with the sensors. The current version of the board has two temperature sensors (one in the enclosure, the other one outside to measure the air temperature), two relative humidity sensors (similarly to the temperature sensor), one air pressure sensor and the voltage of the battery and of the solar panel. After an experimental deployment next to a high quality AWS, a commercial radiation shield has been installed on the air temperature sensor, since low costs shields (such as 3D printed) did not manage to properly shield the sensor from radiative heating.
 
+## Firmware flashing tool
+The AWS is controlled by an embedded firmware that is customized for the board that is targeted, for the mobile internet providers, etc Therefore it is important that those deploying the AWS can easily update or change the firmware. In order to streamline and foolproof the flashing process, a graphical tool has been developed that offers a few options to customize the firmware and then handles the whole flashing process. This cross platform tool is written in Python and [Qt](https://www.qt.io/qt-for-python).
+
 ## Database schema
 The schema hosts both the manual measurements and the AWS data as well as the setup of meeting with local participants, but extracting the AWS-only components is easily achieved. It is based on a MySQL database engine. The schema has several goals:
 + safeguarding all data sent to the system as much as possible, including malformed data. This is achieved by storing the raw data in a temporary table before attempting to parse it and then either storing the parsed data in the final table or moving it to a "rejected" table.
