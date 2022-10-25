@@ -3,3 +3,4 @@
 2. [Approach](approach)
 3. [Technical solution](technical_solution)
 4. [News](news)
+5. [Contributing](contributing)
