@@ -16,6 +16,9 @@ The I2C bus is used to communicate with the sensors. The current version of the 
 ## Firmware flashing tool
 The AWS is controlled by an embedded firmware that is customized for the board that is targeted, for the mobile internet providers, etc Therefore it is important that those deploying the AWS can easily update or change the firmware. In order to streamline and foolproof the flashing process, a graphical tool has been developed that offers a few options to customize the firmware and then handles the whole flashing process. This cross platform tool is written in Python and [Qt](https://www.qt.io/qt-for-python).
 
+<!---![Flashing tool "Flashgordon"](uploads/d79ea830e73af7d5efae2f1a8cbccbcb/flashgordon.jpg)--->
+<img src="uploads/d79ea830e73af7d5efae2f1a8cbccbcb/flashgordon.jpg" width="30%" height="30%">
+
 ## Database schema
 The schema hosts both the manual measurements and the AWS data as well as the setup of meeting with local participants, but extracting the AWS-only components is easily achieved. It is based on a MySQL database engine. The schema has several goals:
 + safeguarding all data sent to the system as much as possible, including malformed data. This is achieved by storing the raw data in a temporary table before attempting to parse it and then either storing the parsed data in the final table or moving it to a "rejected" table.
@@ -24,7 +27,6 @@ The schema hosts both the manual measurements and the AWS data as well as the se
 + establishing a parallel between the automatic measurements and the manual ones. Therefore the manual measurements tables are very similar, which helps in building queries that can work on both kinds of data.
 
 ![database schema](uploads/1febfca0420d76f15f2a4eed7fd4167d/WWCS_Database.drawio.png)
-
 
 ## Server side components
 
