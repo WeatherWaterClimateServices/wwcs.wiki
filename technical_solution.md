@@ -12,7 +12,7 @@ These stations are based on an [ESP32](https://en.wikipedia.org/wiki/ESP32) modu
 <!---![wwcs-board__2_](uploads/e14746c9a71a7227551538a29db0cc1b/wwcs-board__2_.jpg)--->
 <img src="uploads/e14746c9a71a7227551538a29db0cc1b/wwcs-board__2_.jpg" width="40%" height="40%" alt="Latest version of the custom designed board">
 
-The board has a [SIM card](https://en.wikipedia.org/wiki/SIM_card) holder in order to be able to send the measured data to the data repository, some onboard storage so if there is no data transfers for a while, the acquired data won't be lost, an [I2C bus](https://en.wikipedia.org/wiki/I%C2%B2C).
+The board has a [SIM card](https://en.wikipedia.org/wiki/SIM_card) holder in order to be able to send the measured data to the data repository, some onboard storage so if there is no data transfers for a while, the acquired data won't be lost and an [I2C bus](https://en.wikipedia.org/wiki/I%C2%B2C).
 
 The I2C bus is used to communicate with the sensors. The current version of the board has two temperature sensors (one in the enclosure, the other one outside to measure the air temperature), two relative humidity sensors (similarly to the temperature sensor), one air pressure sensor and the voltage of the battery and of the solar panel. After an experimental deployment next to a high quality AWS, a commercial radiation shield has been installed on the air temperature sensor, since low costs shields (such as 3D printed) did not manage to properly shield the sensor from radiative heating.
 
