@@ -33,4 +33,15 @@ The schema hosts both the manual measurements and the AWS data as well as the se
 
 ## Server side components
 
+## Client side components
+There is a mobile application to get irrigation data from the users: when a field is irrigated, the amount of water can be declared in the app so it will be saved into the database.
+<!---![Screenshot_2022-08-25-13-26-57-460_com.example.irrigationmanager](uploads/e3278ac66eda13e68dfb16a3a566d494/Screenshot_2022-08-25-13-26-57-460_com.example.irrigationmanager.jpg)--->
+<img src="uploads/e3278ac66eda13e68dfb16a3a566d494/Screenshot_2022-08-25-13-26-57-460_com.example.irrigationmanager.jpg" width="10%" height="10%" alt="Kiosk for dissemination">
+
+A channel to distribute the results is provided by kiosks, installed at the cooperatives. 
+<!---![Dissemination](uploads/277219e93ca62fd4ee17841f8528d4ad/Dissemination.jpg)--->
+<img src="uploads/277219e93ca62fd4ee17841f8528d4ad/Dissemination.jpg" width="30%" height="30%" alt="Kiosk for dissemination">
+
+
 ## Services
+
