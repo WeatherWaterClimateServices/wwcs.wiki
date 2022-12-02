@@ -1,3 +1,19 @@
 Here are the steps to install the server side components on a fresh *Ubuntu22.10 server* install.
 
 # Database, web server and php
+
+# Apache configuration
+
+## Credentials
+The database credentials are not hard-coded but saved as environment variables in Apache's *envvars* file:
+```
+## Credentials for the WWCS service
+export WWCS_username="XXX"
+export WWCS_passwd="XXX"
+```
+Then in the site's configuration, these variables are pushed to php (include the following within the *virtualhost* definition):
+```
+setEnv WWCS_username ${WWCS_username}
+setEnv WWCS_passwd ${WWCS_passwd}
+```
+
