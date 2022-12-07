@@ -16,4 +16,7 @@ Then in the site's configuration, these variables are pushed to php (include the
 setEnv WWCS_username ${WWCS_username}
 setEnv WWCS_passwd ${WWCS_passwd}
 ```
-
+For cron jobs running php (such as for parsing the submitted data), you need to export the variables before calling php:
+```
+export WWCS_username="XXX"; export WWCS_passwd="XXX"; /usr/bin/php5.6 -f /var/www/htdocs/wwcs/www/parse_data.php
+```
