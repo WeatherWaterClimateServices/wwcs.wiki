@@ -1,10 +1,45 @@
 Here are the steps to install the server side components on a fresh *Ubuntu22.10 server* install.
 
+# Basic packages and configuration
+## basic packages
+The following packages are not strictly necessary but provide a better user experience when working on the system.
+```
+apt install joe
+```
+
+
+## Console configuration
+In order to enjoy a larger and more readable console (tty) on modern screen, perform the following steps):
+
+ * as sudo, edit file `/etc/default/grub` and add the following configuration key `GRUB_GFXPAYLOAD_LINUX=1600x1200` (here in order to get a 1600x1200 screen size)
+ * update grub with `sudo update-grub` and reboot
+ * you can also change the console fonts with either:
+    * `sudo dpkg-reconfigure console-setup` (then make sure the *UTF-8* encoding is selected, then keep the default *Guess optimal character set* and then select the font family and font size that you want)
+	* or directly edit file `/etc/default/console-setup`, for example such as
+```
+ACTIVE_CONSOLES="/dev/tty[1-6]"
+CHARMAP="UTF-8"
+CODESET="guess"
+FONTFACE="TerminusBold"
+FONTSIZE="16x32"
+```
+
+## Optional: virtualized systems
+<details>
+<summary>This only applies to virtualized systems, such as when running within VirtualBox</summary>
+If running on virtualbox (for example for testing), you have to configure portt forwarding in order to be able to ssh to your virtual system:
+
+ * make sure the virtual system is not running (so shut it down if necessary with `sudo shutdown now`
+ * select the system, click on *configuration* > *Network*. Then select the proper adapter (most probably *Adapter 1*). Edit the advanced setting *Advanced* > *Port Forwarding* and add a new forwarding rule such as "*ssh | TCP | 127.0.0.1 | 2222 | 10.0.2.15 | 22*" in order to forward all connections on localhost port 2222 to port 22 of the virtual host 10.0.2.15 (this IP is the virtual host ip that you can find by running `ip -a` in its console)
+ * now you can ssh to the virtual host with `ssh {username}@localhost -p 2222
+</details>
+
 # Database, web server and php
 
-# Apache configuration
-
-## Credentials
+## Apache configuration
+<details>
+<summary>Apache is currently not used by WWCS</summary>
+### Credentials
 The database credentials are not hard-coded but saved as environment variables in Apache's *envvars* file:
 ```
 ## Credentials for the WWCS service
@@ -20,5 +55,15 @@ For cron jobs running php (such as for parsing the submitted data), you need to 
 ```
 export WWCS_username="XXX"; export WWCS_passwd="XXX"; /usr/bin/php -f /var/www/htdocs/wwcs/www/parse_data.php
 ```
-# Nginx configuration
+</details>
+
+## Nginx configuration
 to do... see https://serverfault.com/questions/448982/how-to-pass-custom-parameters-to-php-from-nginx
+
+## Getting WWCS server code
+As this is all hosted on our gitlab, you have to clone the repository somewhere and then copy the files at the right location for the operational deployment.
+
+ * install git if needed (it should already be there) `sudo apt install git`
+ * got to your home, make a directory to host the source codes `cd ~; mkdir src; cd src`
+ * clone the repository with `git clone https://gitlabext.wsl.ch/bavay/wwcs.git`
+ * copy the necessary files where they belong for the server
