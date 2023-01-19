@@ -72,12 +72,16 @@ export WWCS_username="XXX"; export WWCS_passwd="XXX"; /usr/bin/php -f /var/www/h
 </details>
 
 ## Nginx configuration
+Nginx must first be installed. This is done with `sudo apt install nginx`
 to do... see https://serverfault.com/questions/448982/how-to-pass-custom-parameters-to-php-from-nginx
 
-## Getting WWCS server code
+## Installing WWCS server code
 As this is all hosted on our gitlab, you have to clone the repository somewhere and then copy the files at the right location for the operational deployment.
 
  * install git if needed (it should already be there) `sudo apt install git`
  * got to your home, make a directory to host the source codes `cd ~; mkdir src; cd src`
  * clone the repository with `git clone https://gitlabext.wsl.ch/bavay/wwcs.git`
- * copy the necessary files where they belong for the server
+ * copy the necessary files where they belong to on the server:
+    * go to the web server root `cd /var/www/html`
+    * remove default files `rm index.nginx-debian.html` (if there is a file *info.php*, also remove it)
+    * copy the php files `cp /home/{user who cloned the repository}/src/wwcs/web/*php .`
