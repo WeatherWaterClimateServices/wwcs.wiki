@@ -72,8 +72,20 @@ export WWCS_username="XXX"; export WWCS_passwd="XXX"; /usr/bin/php -f /var/www/h
 </details>
 
 ## Nginx configuration
-Nginx must first be installed. This is done with `sudo apt install nginx`
+Nginx must first be installed and then configured:
+ * install nginx `sudo apt install nginx`
+ * configure the general nginx settings
+    * in the *http* section, add the following keys after *tcp_nopush on;*
+        * `tcp_nodelay on;`
+        * `keepalive_timeout 65;`
+ * configure the wwcs site
+        * copy the site configuration file from the repository `cp /home/{user who cloned the repository}/src/wwcs/web/nginx-conf/wwcs.conf /etc/nginx/conf.d`
+        * edit the line with *server_name* to contain your server name
+        * restart nginx to take it into account `sudo systemctl restart nginx`
+        * if you later want to disable this site configuration file, simply change its extension such as `sudo mv wwcs.conf wwcs.dis`
+
 to do... see https://serverfault.com/questions/448982/how-to-pass-custom-parameters-to-php-from-nginx
+
 
 ## Installing WWCS server code
 As this is all hosted on our gitlab, you have to clone the repository somewhere and then copy the files at the right location for the operational deployment.
@@ -85,3 +97,4 @@ As this is all hosted on our gitlab, you have to clone the repository somewhere 
     * go to the web server root `cd /var/www/html`
     * remove default files `rm index.nginx-debian.html` (if there is a file *info.php*, also remove it)
     * copy the php files `cp /home/{user who cloned the repository}/src/wwcs/web/*php .`
+    * 
