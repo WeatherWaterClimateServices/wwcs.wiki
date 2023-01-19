@@ -34,6 +34,9 @@ If running on virtualbox (for example for testing), you have to configure portt 
  * now you can ssh to the virtual host with `ssh {username}@localhost -p 2222
 </details>
 
+## Securing ssh access
+By default, ssh authenticates users by logins and passwords. This leaves it open to [dictionary attacks](https://en.wikipedia.org/wiki/Dictionary_attack)
+
 # Database, web server and php
 
 ## Apache configuration
