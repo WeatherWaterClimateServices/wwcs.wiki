@@ -103,8 +103,9 @@ Nginx must first be installed and then configured:
  * test the installation
     * you can always test the nginx configuration with `nginx -t`
     * create a small php file with `sudo echo "<?php echo phpinfo();?>" > /var/www/html/info.php` and make sure that the user *www-data* can read it
-    * in a browser, go to your server url (*http://localhost:8080* for a virtualized system) and you should get a full page of php information
+    * in a browser, go to your server url and request *info.php* (for example, *http://localhost:8080/info.php* for a virtualized system) and you should get a full page of php information
     * if something does not work, check the nginx log files at */var/log/nginx/error.log* and the php-fpm log files at */var/log/php8.1-fpm.log*
+    * make sure you delete the *info.php* file after you're done!
 
 <details>
 <summary>Updating php to versions not provided by Ubuntu</summary>
