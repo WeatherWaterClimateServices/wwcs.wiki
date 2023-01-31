@@ -30,8 +30,14 @@ FONTSIZE="16x32"
 If running on virtualbox (for example for testing), you have to configure port forwarding in order to be able to ssh to your virtual system:
 
  * make sure the virtual system is not running (so shut it down if necessary with `sudo shutdown now`
- * select the system, click on *configuration* > *Network*. Then select the proper adapter (most probably *Adapter 1*). Edit the advanced setting *Advanced* > *Port Forwarding* and add a new forwarding rule such as "*ssh | TCP | 127.0.0.1 | 2222 | 10.0.2.15 | 22*" in order to forward all connections on localhost port 2222 to port 22 of the virtual host 10.0.2.15 (this IP is the virtual host ip that you can find by running `ip a` in its console)
- * now you can ssh to the virtual host with `ssh {username}@localhost -p 2222
+ * port forwarding for ssh
+    * select the system, click on *configuration* > *Network*. Then select the proper adapter (most probably *Adapter 1*). Edit the advanced setting *Advanced* > *Port Forwarding* and add a new forwarding rule such as "*ssh | TCP | 127.0.0.1 | 2222 | 10.0.2.15 | 22*" in order to forward all connections on localhost port 2222 to port 22 of the virtual host 10.0.2.15 (this IP is the virtual host ip that you can find by running `ip a` in its console)
+    * now you can ssh to the virtual host with `ssh {username}@localhost -p 2222
+ * port forwarding for the web server
+    * select the system, click on *configuration* > *Network*. Then select the proper adapter (most probably *Adapter 1*). Edit the advanced setting *Advanced* > *Port Forwarding* and add a new forwarding rule such as "*http | TCP | 127.0.0.1 | 8080 | 10.0.2.15 | 80*" in order to forward all connections on localhost port 8080 to port 80 of the virtual host 10.0.2.15 (this IP is the virtual host ip that you can find by running `ip a` in its console)
+    * add another similar entry for https: "*https | TCP | 127.0.0.1 | 4430 | 10.0.2.15 | 443*"
+    * now you can connect to the web server (when it runs!) by giving the *http://localhost:8080* url in your browser navigation bar (as well as *https://localhost:4430* for the https version)
+
 </details>
 
 ## Securing ssh access
