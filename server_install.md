@@ -27,7 +27,7 @@ FONTSIZE="16x32"
 ## Optional: virtualized systems
 <details>
 <summary>This only applies to virtualized systems, such as when running within VirtualBox</summary>
-If running on virtualbox (for example for testing), you have to configure portt forwarding in order to be able to ssh to your virtual system:
+If running on virtualbox (for example for testing), you have to configure port forwarding in order to be able to ssh to your virtual system:
 
  * make sure the virtual system is not running (so shut it down if necessary with `sudo shutdown now`
  * select the system, click on *configuration* > *Network*. Then select the proper adapter (most probably *Adapter 1*). Edit the advanced setting *Advanced* > *Port Forwarding* and add a new forwarding rule such as "*ssh | TCP | 127.0.0.1 | 2222 | 10.0.2.15 | 22*" in order to forward all connections on localhost port 2222 to port 22 of the virtual host 10.0.2.15 (this IP is the virtual host ip that you can find by running `ip a` in its console)
@@ -35,7 +35,7 @@ If running on virtualbox (for example for testing), you have to configure portt 
 </details>
 
 ## Securing ssh access
-By default, ssh authenticates users by logins and passwords. This leaves it open to [dictionary attacks](https://en.wikipedia.org/wiki/Dictionary_attack) (although if the logins/passwords are reasonnably safe, it should still offer a good security). In order to get very high security, it is recommended to disable passwords authentication and only rely on [public/private keys](https://en.wikipedia.org/wiki/Public-key_cryptography).
+By default, ssh authenticates users by logins and passwords. This leaves it open to [dictionary attacks](https://en.wikipedia.org/wiki/Dictionary_attack) (although if the logins/passwords are reasonably safe, it should still offer a good security). In order to get very high security, it is recommended to disable passwords authentication and only rely on [public/private keys](https://en.wikipedia.org/wiki/Public-key_cryptography).
 
  * setup the public keys of the users wjho should have ssh access
     * get the public keys of the users who need to be able to login (a default set of users is provided in the *pubkeys* folder of the repository, see [Getting WWCS server code](#Getting-WWCS-server-code))
@@ -79,10 +79,10 @@ Nginx must first be installed and then configured:
         * `tcp_nodelay on;`
         * `keepalive_timeout 65;`
  * configure the wwcs site
-        * copy the site configuration file from the repository `cp /home/{user who cloned the repository}/src/wwcs/web/nginx-conf/wwcs.conf /etc/nginx/conf.d`
-        * edit the line with *server_name* to contain your server name
-        * restart nginx to take it into account `sudo systemctl restart nginx`
-        * if you later want to disable this site configuration file, simply change its extension such as `sudo mv wwcs.conf wwcs.dis`
+    * copy the site configuration file from the repository `cp /home/{user who cloned the repository}/src/wwcs/web/nginx-conf/wwcs.conf /etc/nginx/conf.d`
+    * edit the line with *server_name* to contain your server name
+    * restart nginx to take it into account `sudo systemctl restart nginx`
+    * if you later want to disable this site configuration file, simply change its extension such as `sudo mv wwcs.conf wwcs.dis`
 
 to do... see https://serverfault.com/questions/448982/how-to-pass-custom-parameters-to-php-from-nginx
 
