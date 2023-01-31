@@ -85,13 +85,26 @@ Nginx must first be installed and then configured:
         * `tcp_nodelay on;`
         * `keepalive_timeout 65;`
  * configure the wwcs site
-    * copy the site configuration file from the repository `cp /home/{user who cloned the repository}/src/wwcs/web/nginx-conf/wwcs.conf /etc/nginx/conf.d`
+    * copy the site configuration file from the repository `cp /home/{user who cloned the repository}/src/wwcs/ServerSetup/nginx/wwcs.conf /etc/nginx/conf.d`
     * edit the line with *server_name* to contain your server name
+    * test the configuration file with `nginx -t`
     * restart nginx to take it into account `sudo systemctl restart nginx`
     * if you later want to disable this site configuration file, simply change its extension such as `sudo mv wwcs.conf wwcs.dis`
  * install php
     * by default, Ubuntu installs the Apache web server together with php. In order to avoid it, you have to request a specific version of php as well as php-fpm. The current, up-to-date php version provided with Ubuntu22 is version 8.1
     * install the following packages: `sudo apt install php8.1 php8.1-common php8.1-cli php8.1-fpm php-common php8.1-opcache php8.1-readline`
+    * you can check that php-fpm is running properly: `sudo systemctl status php*-fpm.service`
+ * configure php-fpm
+    * copy the pool configuration file from the repository `cp /home/{user who cloned the repository}/src/wwcs/ServerSetup/php-fpm/wwcs.conf /etc/php/8.1/fpm/pool.d/{server domain}.conf` (here assuming that you are using php-8.1 and {domain}.conf probably being *wwcs.conf*)
+    * create the necessary groups and users: `sudo groupadd php_fpm_group` and `useradd -g php_fpm_group php_fpm_user` (the *www-data* group and user should already have been created when installing nginx)
+    * add the line `fastcgi_param  SCRIPT_FILENAME    $document_root$fastcgi_script_name;` on top of file */etc/nginx/fastcgi.conf* if not already present (see the example file in the repository under *ServerSetup/nginx/fastcgi.conf*)
+    * make sure all the files under */var/www/html* are readable by the user and group *www-data*
+    * restart php-fpm and nginx: `sudo systemctl restart php8.1-fpm; sudo systemctl restart nginx`
+ * test the installation
+    * you can always test the nginx configuration with `nginx -t`
+    * create a small php file with `sudo echo "<?php echo phpinfo();?>" > /var/www/html/info.php` and make sure that the user *www-data* can read it
+    * in a browser, go to your server url (*http://localhost:8080* for a virtualized system) and you should get a full page of php information
+    * if something does not work, check the nginx log files at */var/log/nginx/error.log* and the php-fpm log files at */var/log/php8.1-fpm.log*
 
 <details>
 <summary>Updating php to versions not provided by Ubuntu</summary>
