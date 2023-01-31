@@ -89,6 +89,18 @@ Nginx must first be installed and then configured:
     * edit the line with *server_name* to contain your server name
     * restart nginx to take it into account `sudo systemctl restart nginx`
     * if you later want to disable this site configuration file, simply change its extension such as `sudo mv wwcs.conf wwcs.dis`
+ * install php
+    * by default, Ubuntu installs the Apache web server together with php. In order to avoid it, you have to request a specific version of php as well as php-fpm. The current, up-to-date php version provided with Ubuntu22 is version 8.1
+    * install the following packages: `sudo apt install php8.1 php8.1-common php8.1-cli php8.1-fpm php-common php8.1-opcache php8.1-readline`
+
+<details>
+<summary>Updating php to versions not provided by Ubuntu</summary>
+
+Php is a critical piece of software (as it is directly exposed to the outside world) and therefore must be kept up to date, at least in terms of security updates. You can check the status of various php versions in terms of support (both bug fixes and security updates) on [php.net](https://www.php.net/supported-versions.php). It is possible to install more recent versions of php than provided by Ubuntu by relying on a (here very well known) [ppa](https://launchpad.net/~ondrej/+archive/ubuntu/php):
+
+ * add some additional software: `sudo apt install software-properties-common`
+ * add the ppa: `sudo add-apt-repository ppa:ondrej/php`
+</details>
 
 to do... see https://serverfault.com/questions/448982/how-to-pass-custom-parameters-to-php-from-nginx
 
