@@ -99,22 +99,33 @@ Nginx must first be installed and then configured:
     * test the configuration file with `nginx -t`
     * restart nginx to take it into account `sudo systemctl restart nginx`
     * if you later want to disable this site configuration file, simply change its extension such as `sudo mv wwcs.conf wwcs.dis`
+    * delete the default site defined: `rm /etc/nginx/sites-enabled/default`
  * install php
     * by default, Ubuntu installs the Apache web server together with php. In order to avoid it, you have to request a specific version of php as well as php-fpm. The current, up-to-date php version provided with Ubuntu22 is version 8.1
     * install the following packages: `sudo apt install php8.1 php8.1-common php8.1-cli php8.1-fpm php-common php8.1-opcache php8.1-readline`
     * you can check that php-fpm is running properly: `sudo systemctl status php*-fpm.service`
  * configure php-fpm
-    * copy the pool configuration file from the repository `cp /home/{user who cloned the repository}/src/wwcs/ServerSetup/php-fpm/wwcs.conf /etc/php/8.1/fpm/pool.d/{server domain}.conf` (here assuming that you are using php-8.1 and {domain}.conf probably being *wwcs.conf*)
+    * copy the pool configuration file from the repository `cp /home/{user who cloned the repository}/src/wwcs/ServerSetup/php-fpm/wwcs.conf /etc/php/8.1/fpm/pool.d/wwcs.conf` (here assuming that you are using php-8.1)
     * create the necessary groups and users: `sudo groupadd php_fpm_group` and `useradd -g php_fpm_group php_fpm_user` (the *www-data* group and user should already have been created when installing nginx)
-    * add the line `fastcgi_param  SCRIPT_FILENAME    $document_root$fastcgi_script_name;` on top of file */etc/nginx/fastcgi.conf* if not already present (see the example file in the repository under *ServerSetup/nginx/fastcgi.conf*)
     * make sure all the files under */var/www/html* are readable by the user and group *www-data*
-    * restart php-fpm and nginx: `sudo systemctl restart php8.1-fpm; sudo systemctl restart nginx`
+    * restart nginx and php-fpm: `sudo systemctl restart nginx; sudo systemctl restart php8.1-fpm`
  * test the installation
-    * you can always test the nginx configuration with `nginx -t`
     * create a small php file with `sudo echo "<?php echo phpinfo();?>" > /var/www/html/info.php` and make sure that the user *www-data* can read it
     * in a browser, go to your server url and request *info.php* (for example, *http://localhost:8080/info.php* for a virtualized system) and you should get a full page of php information
-    * if something does not work, check the nginx log files at */var/log/nginx/error.log* and the php-fpm log files at */var/log/php8.1-fpm.log*
     * make sure you delete the *info.php* file after you're done!
+
+<details>
+<summary>Toubleshooting php installation</summary>
+Unfortunately, php is not as well integrated into Nginx as it is into Apache (as by design Nginx tries to remain slimer). This can lead to some issues when configuring php to work with Nginx. Here are some of the steps to check what could be wrong:
+
+ * add the line `fastcgi_param  SCRIPT_FILENAME    $document_root$fastcgi_script_name;` on top of file */etc/nginx/fastcgi.conf* if not already present (see the example file in the repository under *ServerSetup/nginx/fastcgi.conf*)
+ * check that the path given in */etc/nginx/conf.d/wwcs.conf* as *fastcgi_pass* is correct (ie check that the file exists)
+ * check the permission of files in your server root (it should be */var/www/html*): the user *www-data* should have read access
+ * you can always test the nginx configuration for syntax errors with `nginx -t`
+ * make sure there is no other site listening on the same ports (for example, the default site that does not enable php)
+ * if something does not work, check the nginx log files at */var/log/nginx/error.log* and the php-fpm log files at */var/log/php8.1-fpm.log*
+
+</details>
 
 <details>
 <summary>Updating php to versions not provided by Ubuntu</summary>
