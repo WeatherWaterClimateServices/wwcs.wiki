@@ -97,15 +97,16 @@ Nginx must first be installed and then configured:
     * copy the site configuration file from the repository `cp /home/{user who cloned the repository}/src/wwcs/ServerSetup/nginx/wwcs.conf /etc/nginx/conf.d`
     * edit the line with *server_name* to contain your server name
     * test the configuration file with `nginx -t`
+    * delete the default site that has been automatically created when installing nginx: `rm /etc/nginx/sites-enabled/default`
     * restart nginx to take it into account `sudo systemctl restart nginx`
     * if you later want to disable this site configuration file, simply change its extension such as `sudo mv wwcs.conf wwcs.dis`
-    * delete the default site defined: `rm /etc/nginx/sites-enabled/default`
  * install php
     * by default, Ubuntu installs the Apache web server together with php. In order to avoid it, you have to request a specific version of php as well as php-fpm. The current, up-to-date php version provided with Ubuntu22 is version 8.1
     * install the following packages: `sudo apt install php8.1 php8.1-common php8.1-cli php8.1-fpm php-common php8.1-opcache php8.1-readline`
     * you can check that php-fpm is running properly: `sudo systemctl status php*-fpm.service`
- * configure php-fpm
+ * configure php-fpm (it is responsible for connecting nginx with php)
     * copy the pool configuration file from the repository `cp /home/{user who cloned the repository}/src/wwcs/ServerSetup/php-fpm/wwcs.conf /etc/php/8.1/fpm/pool.d/wwcs.conf` (here assuming that you are using php-8.1)
+    * copy the fastcgi configuration from the repository: `cp /home/{user who cloned the repository}/src/wwcs/ServerSetup/nginx/fastcgi.conf /etc/nginx/`
     * create the necessary groups and users: `sudo groupadd php_fpm_group` and `useradd -g php_fpm_group php_fpm_user` (the *www-data* group and user should already have been created when installing nginx)
     * make sure all the files under */var/www/html* are readable by the user and group *www-data*
     * restart nginx and php-fpm: `sudo systemctl restart nginx; sudo systemctl restart php8.1-fpm`
