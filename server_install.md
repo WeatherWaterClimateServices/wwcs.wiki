@@ -80,7 +80,7 @@ export WWCS_username="XXX"; export WWCS_passwd="XXX"; /usr/bin/php -f /var/www/h
 ## Nginx configuration
 Nginx must first be installed and then configured:
  * install nginx `sudo apt install nginx`
- * configure the general nginx settings
+ * configure the general nginx settings in */etc/nginx/nginx.conf*
     * in the *http* section, add the following keys after *tcp_nopush on;*
         * `tcp_nodelay on;`
         * `keepalive_timeout 65;`
