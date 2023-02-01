@@ -1,4 +1,4 @@
-Here are the steps to install the server side components on a fresh *Ubuntu22.10 server* install.
+Here are the steps to install the server side components on a fresh [Ubuntu22.10 server](https://ubuntu.com/download/server) install (it is recommended to stick to [Long Term Support](https://ubuntu.com/about/release-cycle) releases as you probably don't want to migrate your system twice a year like with non-LTS releases).
 
 # Basic packages and configuration
 ## basic packages
