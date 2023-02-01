@@ -8,8 +8,9 @@ apt install joe
 ```
 
 
-## Console configuration
-In order to enjoy a larger and more readable console (tty) on modern screen, perform the following steps):
+## Optional: console configuration
+<details>
+<summary>If you want to enjoy a larger and more readable console, follow these steps!</summary>
 
  * as sudo, edit file `/etc/default/grub` and add the following configuration key `GRUB_GFXPAYLOAD_LINUX=1600x1200` (here in order to get a 1600x1200 screen size)
  * update grub with `sudo update-grub` and reboot
@@ -23,6 +24,7 @@ CODESET="guess"
 FONTFACE="TerminusBold"
 FONTSIZE="16x32"
 ```
+</details>
 
 ## Optional: virtualized systems
 <details>
@@ -43,7 +45,7 @@ If running on virtualbox (for example for testing), you have to configure port f
 ## Securing ssh access
 By default, ssh authenticates users by logins and passwords. This leaves it open to [dictionary attacks](https://en.wikipedia.org/wiki/Dictionary_attack) (although if the logins/passwords are reasonably safe, it should still offer a good security). In order to get very high security, it is recommended to disable passwords authentication and only rely on [public/private keys](https://en.wikipedia.org/wiki/Public-key_cryptography).
 
- * setup the public keys of the users wjho should have ssh access
+ * setup the public keys of the users who should have ssh access
     * get the public keys of the users who need to be able to login (a default set of users is provided in the *pubkeys* folder of the repository, see [Getting WWCS server code](#Getting-WWCS-server-code))
     * in the user's home directory, create a *.ssh* directory belonging to that user with permissions 700 `mkdir .ssh; chmod 700 .ssh`
     * in this directory, create a file named *authorized_keys* with permissions 600 `cd .ssh; touch authorized_keys; chmod 600 authorized_keys`
@@ -54,6 +56,13 @@ By default, ssh authenticates users by logins and passwords. This leaves it open
     * restart the ssh dameon `sudo systemctl restart sshd`
 
 # Database, web server and php
+
+## Cloning the project repository
+In order to manage all files necessary for the project (including example system configuration files), we rely on our [gitlab forge](https://code.wsl.ch/bavay/wwcs). So first, you have to clone the repository somewhere and then copy the files at the right location for the operational deployment.
+
+ * install git if needed (it should already be there) `sudo apt install git`
+ * got to your home, make a directory to host the source codes `cd ~; mkdir src; cd src`
+ * clone the repository with `git clone https://gitlabext.wsl.ch/bavay/wwcs.git`
 
 ## Apache configuration
 <details>
@@ -120,11 +129,8 @@ to do... see https://serverfault.com/questions/448982/how-to-pass-custom-paramet
 
 
 ## Installing WWCS server code
-As this is all hosted on our gitlab, you have to clone the repository somewhere and then copy the files at the right location for the operational deployment.
+All these file are provided on our [gitlab repository](https://code.wsl.ch/bavay/wwcs).
 
- * install git if needed (it should already be there) `sudo apt install git`
- * got to your home, make a directory to host the source codes `cd ~; mkdir src; cd src`
- * clone the repository with `git clone https://gitlabext.wsl.ch/bavay/wwcs.git`
  * copy the necessary files where they belong to on the server:
     * go to the web server root `cd /var/www/html`
     * remove default files `rm index.nginx-debian.html` (if there is a file *info.php*, also remove it)
