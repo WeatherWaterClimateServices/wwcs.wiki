@@ -158,9 +158,9 @@ All these file are provided on our [gitlab repository](https://code.wsl.ch/bavay
 
  1. Copy the necessary files where they belong to on the server:
     * go to the web server root `cd /var/www/html`
-    * remove default files `rm index.nginx-debian.html` (if there is still a *info.php* file, please remove it)
-    * copy the web server files `cp -R /home/{user who cloned the repository}/src/wwcs/web/* .`
+    * remove default files `sudo rm index.nginx-debian.html` (if there is still a *info.php* file, please remove it)
+    * copy the web server files `sudo cp -R /home/{user who cloned the repository}/src/wwcs/web/* .`
  2. Set proper permissions on the web server files
-    * set ownership to the *root* user and the *www-data* group `chown -R root:www-data /var/www/html`
-    * one files, set *rwx* permission for the owner and *r* permission for all others `find /var/www/html/ -type f | xargs -i chmod 644 {}`
-    * on subdirectories, set *rwx* permission for the owner and *rx* permission for all others `find /var/www/html/ -type d | xargs -i chmod 755 {}`
+    * set ownership to the *root* user and the *www-data* group `sudo chown -R root:www-data /var/www/html`
+    * one files, set *rwx* permission for the owner and *r* permission for all others `sudo find /var/www/html/ -type f | xargs -i chmod 644 {}`
+    * on subdirectories, set *rwx* permission for the owner and *rx* permission for all others `sudo find /var/www/html/ -type d | xargs -i chmod 755 {}`
