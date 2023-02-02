@@ -1,5 +1,7 @@
 Here are the steps to install the server side components on a fresh [Ubuntu22.10 server](https://ubuntu.com/download/server) install (it is recommended to stick to [Long Term Support](https://ubuntu.com/about/release-cycle) releases as you probably don't want to migrate your system twice a year like with non-LTS releases).
 
+When performing the distribution installation, there is no need to install any server component as what is required will be installed later.
+
 # Basic packages and configuration
 ## basic packages
 <details>
@@ -168,6 +170,5 @@ All these file are provided on our [gitlab repository](https://code.wsl.ch/bavay
     * the data received by the stations is parsed every 10 minutes with a cron job
     * start crontab in order to add a cron job `crontab -e` (the first time, it will ask you to choose which text editor you want to use)
     * replace the content that you see by the content of */var/www/html/crontab.txt* (more specifically, you want to have *MAILTO=""* at the begining of the file as well as the last line that defines your cron job).
-    * make sure that you replace the password placeholder by the actual database password of the wwcs user!
-
-
+    * make sure that you replace the password placeholder by the actual database password of the wwcs user! And do not forget to add a line break after the cron job definition, otherwise cron will complain
+    * you can control that your cron job has been successfully submitted with `crontab -l`
