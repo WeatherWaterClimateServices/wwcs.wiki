@@ -2,15 +2,18 @@ Here are the steps to install the server side components on a fresh [Ubuntu22.10
 
 # Basic packages and configuration
 ## basic packages
+<details>
+<summary>Some packages that are optional but can make your life easier</summary>
+
 The following packages are not strictly necessary but provide a better user experience when working on the system.
 ```
 apt install joe
 ```
-
+</details>
 
 ## Optional: console configuration
 <details>
-<summary>If you want to enjoy a larger and more readable console, follow these steps!</summary>
+<summary>If you want to enjoy a larger and more readable [console](https://en.wikipedia.org/wiki/Virtual_console), follow these steps!</summary>
 
  * as sudo, edit file `/etc/default/grub` and add the following configuration key `GRUB_GFXPAYLOAD_LINUX=1600x1200` (here in order to get a 1600x1200 screen size)
  * update grub with `sudo update-grub` and reboot
@@ -28,14 +31,14 @@ FONTSIZE="16x32"
 
 ## Optional: virtualized systems
 <details>
-<summary>This only applies to virtualized systems, such as when running within VirtualBox</summary>
-If running on virtualbox (for example for testing), you have to configure port forwarding in order to be able to ssh to your virtual system:
+<summary>This only applies to virtualized systems, such as when running within [VirtualBox](https://www.virtualbox.org/)</summary>
+If running on VirtualBox (for example for testing), you have to configure port forwarding in order to be able to ssh to your virtual system:
 
- * make sure the virtual system is not running (so shut it down if necessary with `sudo shutdown now`
- * port forwarding for ssh
+ 1. Make sure the virtual system is not running (so shut it down if necessary with `sudo shutdown now`
+ 2. Port forwarding for ssh
     * select the system, click on *configuration* > *Network*. Then select the proper adapter (most probably *Adapter 1*). Edit the advanced setting *Advanced* > *Port Forwarding* and add a new forwarding rule such as "*ssh | TCP | 127.0.0.1 | 2222 | 10.0.2.15 | 22*" in order to forward all connections on localhost port 2222 to port 22 of the virtual host 10.0.2.15 (this IP is the virtual host ip that you can find by running `ip a` in its console)
     * now you can ssh to the virtual host with `ssh {username}@localhost -p 2222
- * port forwarding for the web server
+ 3. Port forwarding for the web server
     * select the system, click on *configuration* > *Network*. Then select the proper adapter (most probably *Adapter 1*). Edit the advanced setting *Advanced* > *Port Forwarding* and add a new forwarding rule such as "*http | TCP | 127.0.0.1 | 8080 | 10.0.2.15 | 80*" in order to forward all connections on localhost port 8080 to port 80 of the virtual host 10.0.2.15 (this IP is the virtual host ip that you can find by running `ip a` in its console)
     * add another similar entry for https: "*https | TCP | 127.0.0.1 | 4430 | 10.0.2.15 | 443*"
     * now you can connect to the web server (when it runs!) by giving the *http://localhost:8080* url in your browser navigation bar (as well as *https://localhost:4430* for the https version)
@@ -45,13 +48,13 @@ If running on virtualbox (for example for testing), you have to configure port f
 ## Securing ssh access
 By default, ssh authenticates users by logins and passwords. This leaves it open to [dictionary attacks](https://en.wikipedia.org/wiki/Dictionary_attack) (although if the logins/passwords are reasonably safe, it should still offer a good security). In order to get very high security, it is recommended to disable passwords authentication and only rely on [public/private keys](https://en.wikipedia.org/wiki/Public-key_cryptography).
 
- * setup the public keys of the users who should have ssh access
+ 1. Setup the public keys of the users who should have ssh access
     * get the public keys of the users who need to be able to login (a default set of users is provided in the *pubkeys* folder of the repository, see [Getting WWCS server code](#Getting-WWCS-server-code))
     * in the user's home directory, create a *.ssh* directory belonging to that user with permissions 700 `mkdir .ssh; chmod 700 .ssh`
     * in this directory, create a file named *authorized_keys* with permissions 600 `cd .ssh; touch authorized_keys; chmod 600 authorized_keys`
     * append all public keys of users who should be able to login with this username `cat {public key file} >> authorized_keys`
     * make sure the *.ssh* directory and all its content belong to the target username! If not, do `cd {user home}; chown {username}:{groupname} .ssh -R`
- * configure the ssh daemon to only accept key-based authentication
+ 2. Configure the ssh daemon to only accept key-based authentication
     * edit (as sudo) the file */etc/ssh/sshd_config* and uncomment the line *#PasswordAuthentication yes* and set it to *no* so it becomes `PasswordAuthentication no`. If there is another entry at the end of the file that reads *PasswordAuthentication yes*, delete it.
     * restart the ssh dameon `sudo systemctl restart sshd`
 
@@ -64,14 +67,80 @@ In order to manage all files necessary for the project (including example system
  * got to your home, make a directory to host the source codes `cd ~; mkdir src; cd src`
  * clone the repository with `git clone https://gitlabext.wsl.ch/bavay/wwcs.git`
 
-## Apache configuration
-<details>
-<summary>Apache is currently not used by WWCS</summary>
+## Nginx configuration
+Nginx must first be installed and then configured:
+ 1. Install nginx `sudo apt install nginx`
+ 2. Configure the general nginx settings in */etc/nginx/nginx.conf*
+    * in the *http* section, add the following keys after *tcp_nopush on;*
+        * `tcp_nodelay on;`
+        * `keepalive_timeout 65;`
+ 3. Configure the wwcs site
+    * copy the site configuration file from the repository `cp /home/{user who cloned the repository}/src/wwcs/ServerSetup/nginx/wwcs.conf /etc/nginx/conf.d`
+    * edit the line with *server_name* to contain your server name
+    * copy the *fastcgi.conf* file from the repository `cp /home/{user who cloned the repository}/src/wwcs/ServerSetup/nginx/fastcgi.conf /etc/nginx/`
+    * test the configuration file with `nginx -t`
+    * delete the default site that has been automatically created when installing nginx: `rm /etc/nginx/sites-enabled/default`
+    * restart nginx to take it into account `sudo systemctl restart nginx`
+    * if you later want to disable this site configuration file, simply change its extension such as `sudo mv wwcs.conf wwcs.dis`
+ 4. Install php
+    * by default, Ubuntu installs the Apache web server together with php. In order to avoid it, you have to request a specific version of php as well as php-fpm. The current, up-to-date php version provided with Ubuntu22 is version 8.1
+    * install the following packages: `sudo apt install php8.1 php8.1-common php8.1-cli php8.1-fpm php-common php8.1-opcache php8.1-readline php8.1-mbstring`
+    * you can check that php-fpm is running properly: `sudo systemctl status php*-fpm.service`
+ 5. Configure php-fpm (it is responsible for connecting nginx with php)
+    * copy the pool configuration file from the repository `cp /home/{user who cloned the repository}/src/wwcs/ServerSetup/php-fpm/wwcs.conf /etc/php/8.1/fpm/pool.d/wwcs.conf` (here assuming that you are using php-8.1)
+    * copy the fastcgi configuration from the repository: `cp /home/{user who cloned the repository}/src/wwcs/ServerSetup/nginx/fastcgi.conf /etc/nginx/`
+    * create the necessary groups and users: `sudo groupadd php_fpm_group` and `useradd -g php_fpm_group php_fpm_user` (the *www-data* group and user should already have been created when installing nginx)
+    * restart nginx and php-fpm: `sudo systemctl restart nginx; sudo systemctl restart php*-fpm`
+ 6. Test the installation
+    * create a small php file with `sudo echo "<?php echo phpinfo();?>" > /var/www/html/info.php` and make sure that the group *www-data* can read it
+    * in a browser, go to your server url and request *info.php* (for example, *http://localhost:8080/info.php* for a virtualized system) and you should get a full page of php information
+    * make sure you delete the *info.php* file after you're done!
 
-### Credentials
-The database credentials are not hard-coded but saved as environment variables in Apache's *envvars* file:
+<details>
+<summary>Toubleshooting php installation</summary>
+Unfortunately, php is not as well integrated into Nginx as it is into Apache (as by design Nginx tries to remain slimer). This can lead to some issues when configuring php to work with Nginx. Here are some of the steps to check what could be wrong:
+
+ * add the line `fastcgi_param  SCRIPT_FILENAME    $document_root$fastcgi_script_name;` on top of file */etc/nginx/fastcgi.conf* if not already present (see the example file in the repository under *ServerSetup/nginx/fastcgi.conf*)
+ * check that the path given in */etc/nginx/conf.d/wwcs.conf* as *fastcgi_pass* is correct (ie check that the file exists)
+ * check the permission of files in your server root (it should be */var/www/html*): the group *www-data* should have read access
+ * you can always test the nginx configuration for syntax errors with `nginx -t`
+ * make sure there is no other site listening on the same ports (for example, the default site that does not enable php)
+ * if something does not work, check the nginx log files at */var/log/nginx/error.log* and the php-fpm log files at */var/log/php8.1-fpm.log*
+
+</details>
+
+<details>
+<summary>Updating php to versions not provided by Ubuntu</summary>
+
+Php is a critical piece of software (as it is directly exposed to the outside world) and therefore must be kept up to date, at least in terms of security updates. You can check the status of various php versions from the support point of view (both bug fixes and security updates) on [php.net](https://www.php.net/supported-versions.php). It is possible to install more recent versions of php than provided by Ubuntu by relying on a (here very well known) [ppa](https://launchpad.net/~ondrej/+archive/ubuntu/php):
+
+ * add some additional software: `sudo apt install software-properties-common`
+ * add the ppa: `sudo add-apt-repository ppa:ondrej/php`
+</details>
+
+## MySQL configuration
+The database engine that we use is [MariaDB](https://mariadb.org/), a fork of MySQL. First, you have to install it together with the php packages that will enable php to interact with the database:
+ 1. Install MariaDB
+    * install mariadb-server: `sudo apt install mariadb-server`
+    * install the mysql plugin for php: `sudo apt install php-mysql`
+    * secure the database: run `sudo mysql_secure_installation` and answer the questions (if you set a root password, do not forget to write it down somewhere!)
+ 2. Create the WWCS database and user
+    * create the database with `mysql -u root -e 'CREATE DATABASE wwcs;'`
+    * create the structure in the database with `mysql wwcs -u root < /home/{user who cloned the repository}/src/wwcs/database/create.sql`
+    * create the *wwcs* user: `mysql -u root -e "CREATE USER 'wwcs'@'localhost' IDENTIFIED BY '{your wwcs password}';"`
+    * grant the necessary privileges to the *wwcs* user on the *wwcs* database: `mysql -u root -e 'GRANT INSERT, UPDATE, DELETE, SELECT on wwcs.* TO 'wwcs'@'localhost' WITH GRANT OPTION;'`
+    * you can check that everything went well by running `mysql wwcs -u wwcs -p -e 'show tables;'` (you will be prompted for the *wwcs* user database password)
+ 3. Set php database credentials
+    * edit the file */etc/nginx/fastcgi.conf* and write the wwcs database user (*wwcs*) and password to replace the placeholders at the very end of the file (don't forget to keep the semi-column at the end of the line!)
+    * For cron jobs running php (such as for parsing the submitted data), you need to export the variables before calling php:`export WWCS_username="XXX"; export WWCS_passwd="XXX"; /usr/bin/php -f /var/www/html/wwcs/www/parse_data.php`
+
+Todo: create on user to submit data from the stations, one to parse and validate the data (administration) and one to read the data for the web front end.
+
+<details>
+<summary>Database credentials for Apache</summary>
+
+Apache is currently not used anymore by WWCS, these instructions are kept as an older system still relies on it. For Apache, the database credentials are not hard-coded but saved as environment variables in Apache's *envvars* file:
 ```
-## Credentials for the WWCS service
 export WWCS_username="XXX"
 export WWCS_passwd="XXX"
 ```
@@ -86,81 +155,14 @@ export WWCS_username="XXX"; export WWCS_passwd="XXX"; /usr/bin/php -f /var/www/h
 ```
 </details>
 
-## Nginx configuration
-Nginx must first be installed and then configured:
- * install nginx `sudo apt install nginx`
- * configure the general nginx settings in */etc/nginx/nginx.conf*
-    * in the *http* section, add the following keys after *tcp_nopush on;*
-        * `tcp_nodelay on;`
-        * `keepalive_timeout 65;`
- * configure the wwcs site
-    * copy the site configuration file from the repository `cp /home/{user who cloned the repository}/src/wwcs/ServerSetup/nginx/wwcs.conf /etc/nginx/conf.d`
-    * edit the line with *server_name* to contain your server name
-    * test the configuration file with `nginx -t`
-    * delete the default site that has been automatically created when installing nginx: `rm /etc/nginx/sites-enabled/default`
-    * restart nginx to take it into account `sudo systemctl restart nginx`
-    * if you later want to disable this site configuration file, simply change its extension such as `sudo mv wwcs.conf wwcs.dis`
- * install php
-    * by default, Ubuntu installs the Apache web server together with php. In order to avoid it, you have to request a specific version of php as well as php-fpm. The current, up-to-date php version provided with Ubuntu22 is version 8.1
-    * install the following packages: `sudo apt install php8.1 php8.1-common php8.1-cli php8.1-fpm php-common php8.1-opcache php8.1-readline`
-    * uncomment the line *extension=mbstring* in */etc/php/8.1/fpm/php.ini*
-    * you can check that php-fpm is running properly: `sudo systemctl status php*-fpm.service`
- * configure php-fpm (it is responsible for connecting nginx with php)
-    * copy the pool configuration file from the repository `cp /home/{user who cloned the repository}/src/wwcs/ServerSetup/php-fpm/wwcs.conf /etc/php/8.1/fpm/pool.d/wwcs.conf` (here assuming that you are using php-8.1)
-    * copy the fastcgi configuration from the repository: `cp /home/{user who cloned the repository}/src/wwcs/ServerSetup/nginx/fastcgi.conf /etc/nginx/`
-    * create the necessary groups and users: `sudo groupadd php_fpm_group` and `useradd -g php_fpm_group php_fpm_user` (the *www-data* group and user should already have been created when installing nginx)
-    * make sure all the files under */var/www/html* are readable by the user and group *www-data*
-    * restart nginx and php-fpm: `sudo systemctl restart nginx; sudo systemctl restart php*-fpm`
- * test the installation
-    * create a small php file with `sudo echo "<?php echo phpinfo();?>" > /var/www/html/info.php` and make sure that the user *www-data* can read it
-    * in a browser, go to your server url and request *info.php* (for example, *http://localhost:8080/info.php* for a virtualized system) and you should get a full page of php information
-    * make sure you delete the *info.php* file after you're done!
-
-<details>
-<summary>Toubleshooting php installation</summary>
-Unfortunately, php is not as well integrated into Nginx as it is into Apache (as by design Nginx tries to remain slimer). This can lead to some issues when configuring php to work with Nginx. Here are some of the steps to check what could be wrong:
-
- * add the line `fastcgi_param  SCRIPT_FILENAME    $document_root$fastcgi_script_name;` on top of file */etc/nginx/fastcgi.conf* if not already present (see the example file in the repository under *ServerSetup/nginx/fastcgi.conf*)
- * check that the path given in */etc/nginx/conf.d/wwcs.conf* as *fastcgi_pass* is correct (ie check that the file exists)
- * check the permission of files in your server root (it should be */var/www/html*): the user *www-data* should have read access
- * you can always test the nginx configuration for syntax errors with `nginx -t`
- * make sure there is no other site listening on the same ports (for example, the default site that does not enable php)
- * if something does not work, check the nginx log files at */var/log/nginx/error.log* and the php-fpm log files at */var/log/php8.1-fpm.log*
-
-</details>
-
-<details>
-<summary>Updating php to versions not provided by Ubuntu</summary>
-
-Php is a critical piece of software (as it is directly exposed to the outside world) and therefore must be kept up to date, at least in terms of security updates. You can check the status of various php versions in terms of support (both bug fixes and security updates) on [php.net](https://www.php.net/supported-versions.php). It is possible to install more recent versions of php than provided by Ubuntu by relying on a (here very well known) [ppa](https://launchpad.net/~ondrej/+archive/ubuntu/php):
-
- * add some additional software: `sudo apt install software-properties-common`
- * add the ppa: `sudo add-apt-repository ppa:ondrej/php`
-</details>
-
-to do... see https://serverfault.com/questions/448982/how-to-pass-custom-parameters-to-php-from-nginx
-
-## MySQL configuration
-The database engine that we use is [MariaDB](https://mariadb.org/),  a fork of MySQL. First, you have to install it together with the php packages that will enable php to interact with the database:
- * Install MariaDB
-    * install mariadb-server: `sudo apt install mariadb-server`
-    * install the mysql plugin for php: `sudo apt install php-mysql`
-    * secure the database: run `sudo mysql_secure_installation` and answer the questions (if you set a root password, do not forget to write it down somewhere!)
- * Create the WWCS database and user
-    * create the database with `mysql -u root -e 'CREATE DATABASE wwcs;'`
-    * create the structure in the database with `mysql wwcs -u root < /home/{user who cloned the repository}/src/wwcs/database/create.sql`
-    * create the *wwcs* user: `mysql -u root -e "CREATE USER 'wwcs'@'localhost' IDENTIFIED BY '{your wwcs password}';"`
-    * grant the necessary privileges to the *wwcs* user on the *wwcs* database: `mysql -u root -e 'GRANT INSERT, UPDATE, DELETE, SELECT on wwcs.* TO 'wwcs'@'localhost' WITH GRANT OPTION;'`
-    * you can check that everything went well by running `mysql wwcs -u wwcs -p -e 'show tables;'` (you will be prompted for the *wwcs* user database password)
-
-Todo: create on user to submit data from the stations, one to parse and validate the data (administration) and one to read the data for the web front end.
-
-
 ## Installing WWCS server code
 All these file are provided on our [gitlab repository](https://code.wsl.ch/bavay/wwcs).
 
- * copy the necessary files where they belong to on the server:
+ 1. Copy the necessary files where they belong to on the server:
     * go to the web server root `cd /var/www/html`
     * remove default files `rm index.nginx-debian.html` (if there is a file *info.php*, also remove it)
     * copy the php files `cp /home/{user who cloned the repository}/src/wwcs/web/*php .`
-    * 
+ 2. Set proper permissions on the web server files
+    * set ownership to the *root* user and the *www-data* group `chown -R root:www-data /var/www/html`
+    * one files, set *rwx* permission for the owner and *r* permission for the group `find /var/www/html/ -type f | xargs -i chmod 640 {}`
+    * on subdirectories, set *rwx* permission for the owner and *rx* permission for the group `find /var/www/html/ -type d | xargs -i chmod 750 {}`
