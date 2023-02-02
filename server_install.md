@@ -138,6 +138,18 @@ The database engine that we use is [MariaDB](https://mariadb.org/), a fork of My
     * edit the file */etc/nginx/fastcgi.conf* and write the wwcs database user (*wwcs*) and password to replace the placeholders at the very end of the file (don't forget to keep the semi-column at the end of the line!)
     * For cron jobs running php (such as for parsing the submitted data), you need to export the variables before calling php:`export WWCS_username="XXX"; export WWCS_passwd="XXX"; /usr/bin/php -f /var/www/html/parse_data.php`
 
+Please note that all database commands that are given here assume that it is possible to connect to the database without password from the local system (going through socket). If this is not the case, add the *-p* option that will then prompt you for your database password.
+
+<details>
+<summary>Migrating data from an existing WWCS database</summary>
+
+This currently only works when the old and the new database have the same tables and fields! So, follow these steps:
+ * Dump the data from the existing database `mysqldump -u root --no-create-info wwcs | gzip > wwcs.sql.gz`
+ * Copy the data from the old to the new system `scp {user}@{old system}:/{path}/wwcs.sql.gz /home/{user who cloned the repository}/`
+ * Load the data into the new system `gunzip < /home/{user who cloned the repository}/wwcs.sql.gz | mysql -u root wwcs`. The data loading will take much more time than the dumping on the old system (it needs to perform lost of *insert* statements)
+
+</details>
+
 <details>
 <summary>Database credentials for Apache</summary>
 
