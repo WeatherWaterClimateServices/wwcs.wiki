@@ -132,7 +132,7 @@ The database engine that we use is [MariaDB](https://mariadb.org/), a fork of My
     * you can check that everything went well by running `mysql wwcs -u wwcs -p -e 'show tables;'` (you will be prompted for the *wwcs* user database password)
  3. Set php database credentials
     * edit the file */etc/nginx/fastcgi.conf* and write the wwcs database user (*wwcs*) and password to replace the placeholders at the very end of the file (don't forget to keep the semi-column at the end of the line!)
-    * For cron jobs running php (such as for parsing the submitted data), you need to export the variables before calling php:`export WWCS_username="XXX"; export WWCS_passwd="XXX"; /usr/bin/php -f /var/www/html/wwcs/www/parse_data.php`
+    * For cron jobs running php (such as for parsing the submitted data), you need to export the variables before calling php:`export WWCS_username="XXX"; export WWCS_passwd="XXX"; /usr/bin/php -f /var/www/html/parse_data.php`
 
 <details>
 <summary>Database credentials for Apache</summary>
@@ -149,7 +149,7 @@ setEnv WWCS_passwd ${WWCS_passwd}
 ```
 For cron jobs running php (such as for parsing the submitted data), you need to export the variables before calling php:
 ```
-export WWCS_username="XXX"; export WWCS_passwd="XXX"; /usr/bin/php -f /var/www/htdocs/wwcs/www/parse_data.php
+export WWCS_username="XXX"; export WWCS_passwd="XXX"; /usr/bin/php -f /var/www/html/parse_data.php
 ```
 </details>
 
@@ -164,3 +164,10 @@ All these file are provided on our [gitlab repository](https://code.wsl.ch/bavay
     * set ownership to the *root* user and the *www-data* group `sudo chown -R root:www-data /var/www/html`
     * one files, set *rwx* permission for the owner and *r* permission for all others `sudo find /var/www/html/ -type f | xargs -i chmod 644 {}`
     * on subdirectories, set *rwx* permission for the owner and *rx* permission for all others `sudo find /var/www/html/ -type d | xargs -i chmod 755 {}`
+ 3. Set the [cron job](https://en.wikipedia.org/wiki/Cron)
+    * the data received by the stations is parsed every 10 minutes with a cron job
+    * start crontab in order to add a cron job `crontab -e` (the first time, it will ask you to choose which text editor you want to use)
+    * replace the content that you see by the content of */var/www/html/crontab.txt* (more specifically, you want to have *MAILTO=""* at the begining of the file as well as the last line that defines your cron job).
+    * make sure that you replace the password placeholder by the actual database password of the wwcs user!
+
+
