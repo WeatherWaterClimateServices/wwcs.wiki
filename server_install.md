@@ -185,4 +185,15 @@ All these file are provided on our [gitlab repository](https://code.wsl.ch/bavay
     * start crontab in order to add a cron job `crontab -e` (the first time, it will ask you to choose which text editor you want to use)
     * replace the content that you see by the content of */var/www/html/crontab.txt* (more specifically, you want to have *MAILTO=""* at the begining of the file as well as the last line that defines your cron job).
     * make sure that you replace the password placeholder by the actual database password of the wwcs user! And do not forget to add a line break after the cron job definition, otherwise cron will complain
+    * save your edit
     * you can control that your cron job has been successfully submitted with `crontab -l`
+
+## SSL configuration
+The SSL certificate and configuration are provided by [Let's encrypt](https://letsencrypt.org/). This is managed by the [certbot](https://certbot.eff.org/) client:
+ * Install certbot `sudo apt install certbot python3-certbot-nginx`
+ * Run certbot `sudo certbot` and answer the questions (allow it to configure all web hosts that are found)
+ * Add a cronjob to refresh the certificate once a month
+    * start crontab in order to add a cron job `crontab -e`
+    * add a new line at the end that reads `0 6 1 * * certbot 2>/dev/null (please make sure there is a line break after it)
+    * save your edits
+
