@@ -134,8 +134,6 @@ The database engine that we use is [MariaDB](https://mariadb.org/), a fork of My
     * edit the file */etc/nginx/fastcgi.conf* and write the wwcs database user (*wwcs*) and password to replace the placeholders at the very end of the file (don't forget to keep the semi-column at the end of the line!)
     * For cron jobs running php (such as for parsing the submitted data), you need to export the variables before calling php:`export WWCS_username="XXX"; export WWCS_passwd="XXX"; /usr/bin/php -f /var/www/html/wwcs/www/parse_data.php`
 
-Todo: create on user to submit data from the stations, one to parse and validate the data (administration) and one to read the data for the web front end.
-
 <details>
 <summary>Database credentials for Apache</summary>
 
@@ -160,9 +158,9 @@ All these file are provided on our [gitlab repository](https://code.wsl.ch/bavay
 
  1. Copy the necessary files where they belong to on the server:
     * go to the web server root `cd /var/www/html`
-    * remove default files `rm index.nginx-debian.html` (if there is a file *info.php*, also remove it)
-    * copy the php files `cp /home/{user who cloned the repository}/src/wwcs/web/*php .`
+    * remove default files `rm index.nginx-debian.html` (if there is still a *info.php* file, please remove it)
+    * copy the web server files `cp -R /home/{user who cloned the repository}/src/wwcs/web/* .`
  2. Set proper permissions on the web server files
     * set ownership to the *root* user and the *www-data* group `chown -R root:www-data /var/www/html`
-    * one files, set *rwx* permission for the owner and *r* permission for the group `find /var/www/html/ -type f | xargs -i chmod 640 {}`
-    * on subdirectories, set *rwx* permission for the owner and *rx* permission for the group `find /var/www/html/ -type d | xargs -i chmod 750 {}`
+    * one files, set *rwx* permission for the owner and *r* permission for all others `find /var/www/html/ -type f | xargs -i chmod 644 {}`
+    * on subdirectories, set *rwx* permission for the owner and *rx* permission for all others `find /var/www/html/ -type d | xargs -i chmod 755 {}`
