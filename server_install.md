@@ -103,13 +103,14 @@ Nginx must first be installed and then configured:
  * install php
     * by default, Ubuntu installs the Apache web server together with php. In order to avoid it, you have to request a specific version of php as well as php-fpm. The current, up-to-date php version provided with Ubuntu22 is version 8.1
     * install the following packages: `sudo apt install php8.1 php8.1-common php8.1-cli php8.1-fpm php-common php8.1-opcache php8.1-readline`
+    * uncomment the line *extension=mbstring* in */etc/php/8.1/fpm/php.ini*
     * you can check that php-fpm is running properly: `sudo systemctl status php*-fpm.service`
  * configure php-fpm (it is responsible for connecting nginx with php)
     * copy the pool configuration file from the repository `cp /home/{user who cloned the repository}/src/wwcs/ServerSetup/php-fpm/wwcs.conf /etc/php/8.1/fpm/pool.d/wwcs.conf` (here assuming that you are using php-8.1)
     * copy the fastcgi configuration from the repository: `cp /home/{user who cloned the repository}/src/wwcs/ServerSetup/nginx/fastcgi.conf /etc/nginx/`
     * create the necessary groups and users: `sudo groupadd php_fpm_group` and `useradd -g php_fpm_group php_fpm_user` (the *www-data* group and user should already have been created when installing nginx)
     * make sure all the files under */var/www/html* are readable by the user and group *www-data*
-    * restart nginx and php-fpm: `sudo systemctl restart nginx; sudo systemctl restart php8.1-fpm`
+    * restart nginx and php-fpm: `sudo systemctl restart nginx; sudo systemctl restart php*-fpm`
  * test the installation
     * create a small php file with `sudo echo "<?php echo phpinfo();?>" > /var/www/html/info.php` and make sure that the user *www-data* can read it
     * in a browser, go to your server url and request *info.php* (for example, *http://localhost:8080/info.php* for a virtualized system) and you should get a full page of php information
@@ -138,6 +139,21 @@ Php is a critical piece of software (as it is directly exposed to the outside wo
 </details>
 
 to do... see https://serverfault.com/questions/448982/how-to-pass-custom-parameters-to-php-from-nginx
+
+## MySQL configuration
+The database engine that we use is [MariaDB](https://mariadb.org/),  a fork of MySQL. First, you have to install it together with the php packages that will enable php to interact with the database:
+ * Install MariaDB
+    * install mariadb-server: `sudo apt install mariadb-server`
+    * install the mysql plugin for php: `sudo apt install php-mysql`
+    * secure the database: run `sudo mysql_secure_installation` and answer the questions (if you set a root password, do not forget to write it down somewhere!)
+ * Create the WWCS database and user
+    * create the database with `mysql -u root -e 'CREATE DATABASE wwcs;'`
+    * create the structure in the database with `mysql wwcs -u root < /home/{user who cloned the repository}/src/wwcs/database/create.sql`
+    * create the *wwcs* user: `mysql -u root -e "CREATE USER 'wwcs'@'localhost' IDENTIFIED BY '{your wwcs password}';"`
+    * grant the necessary privileges to the *wwcs* user on the *wwcs* database: `mysql -u root -e 'GRANT INSERT, UPDATE, DELETE, SELECT on wwcs.* TO 'wwcs'@'localhost' WITH GRANT OPTION;'`
+    * you can check that everything went well by running `mysql wwcs -u wwcs -p -e 'show tables;'` (you will be prompted for the *wwcs* user database password)
+
+Todo: create on user to submit data from the stations, one to parse and validate the data (administration) and one to read the data for the web front end.
 
 
 ## Installing WWCS server code
