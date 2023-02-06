@@ -86,6 +86,7 @@ Nginx must first be installed and then configured:
     * delete the default site that has been automatically created when installing nginx: `rm /etc/nginx/sites-enabled/default`
     * restart nginx to take it into account `sudo systemctl restart nginx`
     * if you later want to disable this site configuration file, simply change its extension such as `sudo mv wwcs.conf wwcs.dis`
+    * Please note that on Debian derivatives, there are two additional sub-directories: *sites-available* and *sites-enabled*. This is Debian's try to make Nginx's configuration more similar to Apache's. As this is not Nginx's native way of doing things and therefore could even get dropped in future releases, this is not the way we configure Nginx here.
  4. Install php
     * by default, Ubuntu installs the Apache web server together with php. In order to avoid it, you have to request a specific version of php as well as php-fpm. The current, up-to-date php version provided with Ubuntu22 is version 8.1
     * install the following packages: `sudo apt install php8.1 php8.1-common php8.1-cli php8.1-fpm php-common php8.1-opcache php8.1-readline php8.1-mbstring`
