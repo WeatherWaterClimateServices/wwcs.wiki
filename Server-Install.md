@@ -198,3 +198,81 @@ The SSL certificate and configuration are provided by [Let's encrypt](https://le
     * add a new line at the end that reads `0 6 1 * * certbot 2>/dev/null (please make sure there is a line break after it)
     * save your edits
 
+## Demonstration Dashboard
+
+This repository includes a set of routines to automatically retrieve and post-process observation data from the WWCS database and ECMWF forecasts (using access token from MeteoSwiss). The data is then post-processed using a Ensemble Model Output Statistics (EMOS) approach using linear prediction of the observations using different model fields (see Rayjczak et al. 2022, to be submitted). The corrected forecast data is finally presented in an R-Shiny dashboard. 
+
+The following installations need to made to run the dashboard: 
+
+- Install Python3 / CDO / R
+- Install required R and Python libraries
+- Setup the ECMWF Python API with access token
+- Install R-Shiny Server at /srv/shiny-server
+- Install CRON-Tabs to automatically prepare the data
+
+## Installation on clean Ubuntu 22.04
+### Installation NGINX
+
+
+```
+sudo apt-get update
+sudo apt-get -y install nginx
+```
+### Installation R-Base
+
+```
+sudo sh -c 'echo "deb http://cran.rstudio.com/bin/linux/ubuntu jammy-cran40/" >> /etc/apt/sources.list'
+
+--keyserver keyserver.ubuntu.com --recv-key E298A3A825C0D65DFD57CBB651716619E084DAB9
+gpg -a --export E298A3A825C0D65DFD57CBB651716619E084DAB9 | sudo apt-key add -
+
+sudo apt-get update
+sudo apt-get -y install r-base
+
+sudo apt-get -y install libcurl4-gnutls-dev libxml2-dev libssl-dev
+```
+
+### Installation R-Studio Server
+
+```
+wget https://download2.rstudio.org/server/jammy/amd64/rstudio-server-2022.12.0-353-amd64.deb
+sudo gdebi rstudio-server-2022.12.0-353-amd64.deb
+```
+### Installation GDAL
+
+```
+sudo apt-get -y install gdal-bin
+sudo apt-get install libgdal-dev
+```
+
+### Installation R-Packages
+
+```
+sudo su - -c "R -e \"install.packages('dplyr')\""
+sudo su - -c "R -e \"install.packages('raster')\""
+sudo su - -c "R -e \"install.packages('leaflet')\""
+```
+
+### Installation R-Shiny Server
+
+```
+wget https://download3.rstudio.org/ubuntu-18.04/x86_64/shiny-server-1.5.20.1002-amd64.deb
+sudo gdebi shiny-server-1.5.20.1002-amd64.deb
+
+sudo groupadd shiny-apps
+sudo usermod -aG shiny-apps omar
+sudo usermod -aG shiny-apps shiny
+
+cd /srv/shiny-server
+sudo chown -R omar:shiny-apps .
+sudo chmod g+w .
+```
+
+### Install Python3 / CDO / R
+
+```
+sudo apt-get install python3
+sudo apt-get install R
+sudo apt-get install CDO
+```
+
