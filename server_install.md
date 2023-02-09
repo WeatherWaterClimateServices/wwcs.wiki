@@ -81,9 +81,8 @@ Nginx must first be installed and then configured:
  3. Configure the wwcs site
     * copy the site configuration file from the repository `cp /home/{user who cloned the repository}/src/wwcs/ServerSetup/nginx/wwcs.conf /etc/nginx/conf.d`
     * edit the line with *server_name* to contain your server name
-    * copy the *fastcgi.conf* file from the repository `cp /home/{user who cloned the repository}/src/wwcs/ServerSetup/nginx/fastcgi.conf /etc/nginx/`
-    * test the configuration file with `nginx -t`
     * delete the default site that has been automatically created when installing nginx: `rm /etc/nginx/sites-enabled/default`
+    * test the configuration file with `nginx -t`
     * restart nginx to take it into account `sudo systemctl restart nginx`
     * if you later want to disable this site configuration file, simply change its extension such as `sudo mv wwcs.conf wwcs.dis`
     * Please note that on Debian derivatives, there are two additional sub-directories: *sites-available* and *sites-enabled*. This is Debian's try to make Nginx's configuration more similar to Apache's. As this is not Nginx's native way of doing things and therefore could even get dropped in future releases, this is not the way we configure Nginx here.
@@ -93,8 +92,9 @@ Nginx must first be installed and then configured:
     * you can check that php-fpm is running properly: `sudo systemctl status php*-fpm.service`
  5. Configure php-fpm (it is responsible for connecting nginx with php)
     * copy the pool configuration file from the repository `cp /home/{user who cloned the repository}/src/wwcs/ServerSetup/php-fpm/wwcs.conf /etc/php/8.1/fpm/pool.d/wwcs.conf` (here assuming that you are using php-8.1)
-    * copy the fastcgi configuration from the repository: `cp /home/{user who cloned the repository}/src/wwcs/ServerSetup/nginx/fastcgi.conf /etc/nginx/`
+    * copy the *fastcgi.conf* configuration file from the repository `cp /home/{user who cloned the repository}/src/wwcs/ServerSetup/nginx/fastcgi.conf /etc/nginx/`
     * create the necessary groups and users: `sudo groupadd php_fpm_group` and `useradd -g php_fpm_group php_fpm_user` (the *www-data* group and user should already have been created when installing nginx)
+    * test the configuration file with `nginx -t`
     * restart nginx and php-fpm: `sudo systemctl restart nginx; sudo systemctl restart php*-fpm`
  6. Test the installation
     * create a small php file with `sudo echo "<?php echo phpinfo();?>" > /var/www/html/info.php` and make sure that the group *www-data* can read it
@@ -136,7 +136,9 @@ The database engine that we use is [MariaDB](https://mariadb.org/), a fork of My
     * grant the necessary privileges to the *wwcs* user on the *wwcs* database: `mysql -u root -e 'GRANT INSERT, UPDATE, DELETE, SELECT on wwcs.* TO 'wwcs'@'localhost' WITH GRANT OPTION;'`
     * you can check that everything went well by running `mysql wwcs -u wwcs -p -e 'show tables;'` (you will be prompted for the *wwcs* user database password)
  3. Set php database credentials
-    * edit the file */etc/nginx/fastcgi.conf* and write the wwcs database user (*wwcs*) and password to replace the placeholders at the very end of the file (don't forget to keep the semi-column at the end of the line!)
+    * edit the file php-fpm configuration file */etc/nginx/fastcgi.conf*
+        * uncomment the lines containing the placeholders for the database credentials (two lines define the WWCS_username and the WWCS_passwd environment variables)
+        * write the wwcs database user (*wwcs*) and password to replace the placeholders (don't forget to keep the semi-column at the end of the line!)
     * For cron jobs running php (such as for parsing the submitted data), you need to export the variables before calling php:`export WWCS_username="XXX"; export WWCS_passwd="XXX"; /usr/bin/php -f /var/www/html/parse_data.php`
 
 Please note that all database commands that are given here assume that it is possible to connect to the database without password from the local system (going through socket). If this is not the case, add the *-p* option that will then prompt you for your database password.
