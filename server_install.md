@@ -236,6 +236,7 @@ sudo apt-get -y install libcurl4-gnutls-dev libxml2-dev libssl-dev
 
 ```
 wget https://download2.rstudio.org/server/jammy/amd64/rstudio-server-2022.12.0-353-amd64.deb
+sudo apt-get install gdebi
 sudo gdebi rstudio-server-2022.12.0-353-amd64.deb
 ```
 ### Installation GDAL
