@@ -258,6 +258,8 @@ sudo su - -c "R -e \"install.packages('plotly')\""
 sudo su - -c "R -e \"install.packages('shiny.i18n')\""
 sudo su - -c "R -e \"install.packages('sf')\""
 sudo su - -c "R -e \"install.packages('RCurl')\""
+sudo su - -c "R -e \"install.packages('RCurl')\""
+sudo su - -c "R -e \"install.packages('sf')\""
 
 ```
 
