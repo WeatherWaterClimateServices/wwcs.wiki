@@ -213,13 +213,7 @@ The following installations need to made to run the dashboard:
 - Install CRON-Tabs to automatically prepare the data
 
 ## Installation on clean Ubuntu 22.04
-### Installation NGINX
 
-
-```
-sudo apt-get update
-sudo apt-get -y install nginx
-```
 ### Installation R-Base
 
 ```
@@ -230,8 +224,8 @@ gpg -a --export E298A3A825C0D65DFD57CBB651716619E084DAB9 | sudo apt-key add -
 
 sudo apt-get update
 sudo apt-get -y install r-base
+sudo apt-get -y install libcurl4-gnutls-dev libxml2-dev libssl-dev libudunits2-dev
 
-sudo apt-get -y install libcurl4-gnutls-dev libxml2-dev libssl-dev
 ```
 
 ### Installation R-Studio Server
@@ -250,10 +244,21 @@ sudo apt-get install libgdal-dev
 
 ### Installation R-Packages
 
+Install these packages before installing the shiny server.
+
 ```
 sudo su - -c "R -e \"install.packages('dplyr')\""
-sudo su - -c "R -e \"install.packages('raster')\""
 sudo su - -c "R -e \"install.packages('leaflet')\""
+sudo su - -c "R -e \"install.packages('tidyr')\""
+sudo su - -c "R -e \"install.packages('shinydashboard')\""
+sudo su - -c "R -e \"install.packages('shiny')\""
+sudo su - -c "R -e \"install.packages('lubridate')\""
+sudo su - -c "R -e \"install.packages('plotly')\""
+sudo su - -c "R -e \"install.packages('plotly')\""
+sudo su - -c "R -e \"install.packages('shiny.i18n')\""
+sudo su - -c "R -e \"install.packages('sf')\""
+sudo su - -c "R -e \"install.packages('RCurl')\""
+
 ```
 
 ### Installation R-Shiny Server
@@ -263,12 +268,26 @@ wget https://download3.rstudio.org/ubuntu-18.04/x86_64/shiny-server-1.5.20.1002-
 sudo gdebi shiny-server-1.5.20.1002-amd64.deb
 
 sudo groupadd shiny-apps
-sudo usermod -aG shiny-apps omar
+sudo usermod -aG shiny-apps ${USER}
 sudo usermod -aG shiny-apps shiny
 
 cd /srv/shiny-server
-sudo chown -R omar:shiny-apps .
+sudo chown -R ${USER}:shiny-apps .
 sudo chmod g+w .
+
+```
+### Install Repository
+
+```
+sudo apt-get -y install git
+cd /opt/shiny-server/
+git clone https://github.com/obellprat/WWCS-MeteoSwiss.git
+cd WWCS-MeteoSwiss
+git submodule init
+git submodule update
+
+ln -s /opt/shiny-server/WWCS-MeteoSwiss /srv/shiny-server/
+
 ```
 
 ### Install Python3 / CDO / R
