@@ -260,6 +260,9 @@ sudo su - -c "R -e \"install.packages('sf')\""
 sudo su - -c "R -e \"install.packages('RCurl')\""
 sudo su - -c "R -e \"install.packages('RCurl')\""
 sudo su - -c "R -e \"install.packages('sf')\""
+sudo su - -c "R -e \"install.packages('RMySQL')\""
+sudo su - -c "R -e \"install.packages('readr')\""
+sudo su - -c "R -e \"install.packages('callr')\""
 
 ```
 
