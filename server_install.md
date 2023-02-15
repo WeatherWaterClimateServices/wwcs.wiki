@@ -275,7 +275,9 @@ sudo su - -c "R -e \"install.packages('readr')\""
 sudo su - -c "R -e \"install.packages('callr')\""
 sudo su - -c "R -e \"install.packages('zoo')\""
 sudo su - -c "R -e \"install.packages('tidyverse')\""
-
+sudo su - -c "R -e \"install.packages('tidync')\""
+sudo su - -c "R -e \"install.packages('crch')\""
+sudo su - -c "R -e \"install.packages('SpecsVerification')\""
 
 ```
 
