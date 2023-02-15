@@ -202,6 +202,7 @@ All these file are provided on our [gitlab repository](https://code.wsl.ch/bavay
 
 ## SSL configuration
 The SSL certificate and configuration are provided by [Let's encrypt](https://letsencrypt.org/). This is managed by the [certbot](https://certbot.eff.org/) client:
+ * In case you are running in a virtualized system, you have to either forward ports 80 and 443 to 80 and 443 (respectively) between the host and the guest or rely on DNS TXT record validation (see [Certbot manual](https://eff-certbot.readthedocs.io/en/stable/using.html) in the *Getting Certificates > Manual* section)
  * Install certbot `sudo apt install certbot python3-certbot-nginx`
  * Run certbot `sudo certbot` and answer the questions (allow it to configure all web hosts that are found)
  * Add a cronjob to refresh the certificate once a month
