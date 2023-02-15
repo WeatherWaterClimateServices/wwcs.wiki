@@ -272,6 +272,9 @@ sudo su - -c "R -e \"install.packages('sf')\""
 sudo su - -c "R -e \"install.packages('RMySQL')\""
 sudo su - -c "R -e \"install.packages('readr')\""
 sudo su - -c "R -e \"install.packages('callr')\""
+sudo su - -c "R -e \"install.packages('zoo')\""
+sudo su - -c "R -e \"install.packages('tidyverse')\""
+
 
 ```
 
