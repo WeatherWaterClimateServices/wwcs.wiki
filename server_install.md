@@ -46,7 +46,7 @@ If running on VirtualBox (for example for testing), you have to configure port f
     * select the system, click on *configuration* > *Network*. Then select the proper adapter (most probably *Adapter 1*). Edit the advanced setting *Advanced* > *Port Forwarding* and add a new forwarding rule such as "*http | TCP | 127.0.0.1 | 8080 | 10.0.2.15 | 80*" in order to forward all connections on localhost port 8080 to port 80 of the virtual host 10.0.2.15 (this IP is the virtual host ip that you can find by running `ip a` in its console)
     * add another similar entry for https: "*https | TCP | 127.0.0.1 | 4430 | 10.0.2.15 | 443*"
     * now you can connect to the web server (when it runs!) by giving the *http://localhost:8080* url in your browser navigation bar (as well as *https://localhost:4430* for the https version)
-    * the vm can be started from the command line with `VBoxManage startvm WWCSVM --type headless` and stopped by `VBoxManage controlvm WWCSVM poweroff`. To save a back-up, run `vboxmanage export WWCSVM -o WWCSVM.ova` or importing 'vboxmanage import ubuntu_server_new.ova'.
+    * the vm can be started from the command line with `VBoxManage startvm WWCSVM --type headless` and stopped by `VBoxManage controlvm WWCSVM poweroff`. To save a back-up, run `vboxmanage export WWCSVM -o WWCSVM.ova` or importing 'vboxmanage import ubuntu_server_new.ova'. Please find more on how to run VirtualBox from the command line in the [official documentation](https://www.oracle.com/technical-resources/articles/it-infrastructure/admin-manage-vbox-cli.html)
 
 </details>
 
