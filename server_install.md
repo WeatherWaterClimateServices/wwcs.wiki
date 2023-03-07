@@ -77,6 +77,9 @@ flowchart LR
     * Redirect all incoming traffic on all public interfaces from port 443 to port 4430 `iptables -A PREROUTING -t nat -p tcp --dport 443 -j REDIRECT --to-port 4430` 
     * Redirect all localhost traffic from port 443 to port 4430 `iptables -t nat -I OUTPUT -p tcp -d 127.0.0.1 --dport 443 -j REDIRECT --to-ports 4430`
     * Optional rule: redirect all localhost traffic directed to the public IP (or hostname) of the service `iptables -t nat -I OUTPUT -p tcp -d {hostname.ch} --dport 443 -j REDIRECT --to-ports 4430`
+ 3. Make these rules persitent
+    * Install *iptables-persistent* with `sudo apt install iptables-persistent`
+    * Update persistent iptables with new rules: `sudo iptables-save > /etc/iptables/rules.v4` (for IPv4) or `sudo ip6tables-save > /etc/iptables/rules.v6` (for IPv6)
 
 </details>
 
