@@ -36,9 +36,10 @@ FONTSIZE="16x32"
 ## Optional: virtualized systems
 <details>
 <summary>This only applies to virtualized systems, such as when running within [VirtualBox](https://www.virtualbox.org/)</summary>
-If running on VirtualBox (for example for testing), you have to configure port forwarding in order to be able to ssh to your virtual system:
+If running on VirtualBox (for example for testing), you have to configure port forwarding in order to be able to ssh to your virtual system. Depending on if your are using VirtualBox's GUI or from the command line, this is done differently.
 
- 1. Make sure the virtual system is not running (so shut it down if necessary with `sudo shutdown now`
+### From the Graphical User Interface:
+ 1. Make sure the virtual system is not running (so shut it down if necessary with `sudo shutdown now`)
  2. Port forwarding for ssh
     * select the system, click on *configuration* > *Network*. Then select the proper adapter (most probably *Adapter 1*). Edit the advanced setting *Advanced* > *Port Forwarding* and add a new forwarding rule such as "*ssh | TCP | 127.0.0.1 | 2222 | 10.0.2.15 | 22*" in order to forward all connections on localhost port 2222 to port 22 of the virtual host 10.0.2.15 (this IP is the virtual host ip that you can find by running `ip a` in its console)
     * now you can ssh to the virtual host with `ssh {username}@localhost -p 2222
@@ -46,7 +47,35 @@ If running on VirtualBox (for example for testing), you have to configure port f
     * select the system, click on *configuration* > *Network*. Then select the proper adapter (most probably *Adapter 1*). Edit the advanced setting *Advanced* > *Port Forwarding* and add a new forwarding rule such as "*http | TCP | 127.0.0.1 | 8080 | 10.0.2.15 | 80*" in order to forward all connections on localhost port 8080 to port 80 of the virtual host 10.0.2.15 (this IP is the virtual host ip that you can find by running `ip a` in its console)
     * add another similar entry for https: "*https | TCP | 127.0.0.1 | 4430 | 10.0.2.15 | 443*"
     * now you can connect to the web server (when it runs!) by giving the *http://localhost:8080* url in your browser navigation bar (as well as *https://localhost:4430* for the https version)
-    * the vm can be started from the command line with `VBoxManage startvm WWCSVM --type headless` and stopped by `VBoxManage controlvm WWCSVM poweroff`. To save a back-up, run `vboxmanage export WWCSVM -o WWCSVM.ova` or importing 'vboxmanage import ubuntu_server_new.ova'. Please find more on how to run VirtualBox from the command line in the [official documentation](https://www.oracle.com/technical-resources/articles/it-infrastructure/admin-manage-vbox-cli.html)
+
+### From the Command Line Interface:
+ 1. Preparation
+    * Get the virtual image VM name (if you don't remember it, you can get it with `vboxmanage list vms`)
+    * Make sure the virtual system is not running (so shut it down from outside the virtual system with `VBoxManage controlvm "{VM_name}" poweroff`)
+ 2. Port forwarding configuration
+    * Port forwarding for ssh: `VBoxManage modifyvm "{VM_name}" --natpf1 "ssh,tcp,,2222,,22"`
+    * Port forwarding for the web server `VBoxManage modifyvm "{VM_name}" --natpf1 "http,tcp,,8080,,80"` and `VBoxManage modifyvm "{VM_name}" --natpf1 "http,tcp,,4430,,443"`
+ 3. Restarting and testing
+    * Now restart the VM: `VBoxManage startvm "{VM_name}" --type headless`
+    * now you can connect to the web server (when it runs!) by giving the *http://localhost:8080* url in your browser navigation bar (as well as *https://localhost:4430* for the https version)
+ 4. Please note that you can also save a VM current state with `vboxmanage export WWCSVM -o WWCSVM.ova`, import a saved backup with `vboxmanage import ubuntu_server_new.ova` and much more command line options described in the [official documentation](https://www.oracle.com/technical-resources/articles/it-infrastructure/admin-manage-vbox-cli.html)
+
+### Port forwarding on the host system
+Linux does not allow non-privileged users run processes on ports < 1024. This means that you can not forward port 80 of the guest VM to port 80 of the host. One way to walk around this problem is to redirect traffic (here with [iptables](https://www.frozentux.net/documents/iptables-tutorial/) firewall rules) from the host port 80 to the host port 8080 that itself is forwarded to port 80 of the guest.
+```mermaid
+flowchart LR
+    A(Client - http) --> B[Host:80]
+    B --> |iptables| C[Host:8080]
+    C -->|VirutalBox <br/> port forwarding| D[Guest:80]
+```
+ 1. Redirect http traffic (as *root* or *sudo*)
+    * Redirect all incoming traffic on all public interfaces from port 80 to port 8080 `iptables -A PREROUTING -t nat -p tcp --dport 80 -j REDIRECT --to-port 8080` 
+    * Redirect all localhost traffic from port 80 to port 8080 `iptables -t nat -I OUTPUT -p tcp -d 127.0.0.1 --dport 80 -j REDIRECT --to-ports 8080`
+    * Optional rule: redirect all localhost traffic directed to the public IP (or hostname) of the service `iptables -t nat -I OUTPUT -p tcp -d {hostname.ch} --dport 80 -j REDIRECT --to-ports 8080`
+ 2. Redirect https traffic (as *root* or *sudo*)
+    * Redirect all incoming traffic on all public interfaces from port 443 to port 4430 `iptables -A PREROUTING -t nat -p tcp --dport 443 -j REDIRECT --to-port 4430` 
+    * Redirect all localhost traffic from port 443 to port 4430 `iptables -t nat -I OUTPUT -p tcp -d 127.0.0.1 --dport 443 -j REDIRECT --to-ports 4430`
+    * Optional rule: redirect all localhost traffic directed to the public IP (or hostname) of the service `iptables -t nat -I OUTPUT -p tcp -d {hostname.ch} --dport 443 -j REDIRECT --to-ports 4430`
 
 </details>
 
