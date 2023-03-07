@@ -54,7 +54,8 @@ If running on VirtualBox (for example for testing), you have to configure port f
     * Make sure the virtual system is not running (so shut it down from outside the virtual system with `VBoxManage controlvm "{VM_name}" poweroff`)
  2. Port forwarding configuration
     * Port forwarding for ssh: `VBoxManage modifyvm "{VM_name}" --natpf1 "ssh,tcp,,2222,,22"`
-    * Port forwarding for the web server `VBoxManage modifyvm "{VM_name}" --natpf1 "http,tcp,,8080,,80"` and `VBoxManage modifyvm "{VM_name}" --natpf1 "http,tcp,,4430,,443"`
+    * Port forwarding for the web server `VBoxManage modifyvm "{VM_name}" --natpf1 "http,tcp,,8080,,80"` and `VBoxManage modifyvm "{VM_name}" --natpf1 "https,tcp,,4430,,443"`
+    * You can also delete existing rules with `VBoxManage modifyvm "{VM_name}" --natpf1 delete "{forwarding_rule_name}"`
  3. Restarting and testing
     * Now restart the VM: `VBoxManage startvm "{VM_name}" --type headless`
     * now you can connect to the web server (when it runs!) by giving the *http://localhost:8080* url in your browser navigation bar (as well as *https://localhost:4430* for the https version)
