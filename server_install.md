@@ -240,7 +240,7 @@ The SSL certificate and configuration are provided by [Let's encrypt](https://le
  * Run certbot `sudo certbot` and answer the questions (allow it to configure all web hosts that are found)
  * Add a cronjob to refresh the certificate once a month
     * start crontab in order to add a cron job `crontab -e`
-    * add a new line at the end that reads `0 6 1 * * certbot 2>/dev/null (please make sure there is a line break after it)
+    * add a new line at the end that reads `0 6 1 * * certbot 2>/dev/null` (please make sure there is a line break after it)
     * save your edits
 
 ## Demonstration Dashboard
