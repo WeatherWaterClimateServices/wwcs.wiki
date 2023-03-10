@@ -62,19 +62,25 @@ If running on VirtualBox (for example for testing), you have to configure port f
  4. Please note that you can also save a VM current state with `vboxmanage export WWCSVM -o WWCSVM.ova`, import a saved backup with `vboxmanage import ubuntu_server_new.ova` and much more command line options described in the [official documentation](https://www.oracle.com/technical-resources/articles/it-infrastructure/admin-manage-vbox-cli.html)
 
 ### Port forwarding on the host system
-Linux does not allow non-privileged users run processes on ports < 1024. This means that you can not forward port 80 of the guest VM to port 80 of the host. One way to walk around this problem is to redirect traffic (here with [iptables](https://www.frozentux.net/documents/iptables-tutorial/) firewall rules) from the host port 80 to the host port 8080 that itself is forwarded to port 80 of the guest.
+Linux does not allow non-privileged users run processes on ports < 1024. This means that you can not forward port 80 (for http) of the guest VM to port 80 of the host. One way to walk around this problem is to redirect traffic (here with [iptables](https://www.frozentux.net/documents/iptables-tutorial/) firewall rules) from the host port 80 to the host port 8080 that itself is forwarded to port 80 of the guest. The same also applies to port 443 (for https).
 ```mermaid
 flowchart LR
     A(Client - http) --> B[Host:80]
     B --> |iptables| C[Host:8080]
     C -->|VirutalBox <br/> port forwarding| D[Guest:80]
 ```
+```mermaid
+flowchart LR
+    A(Client - http) --> B[Host:443]
+    B --> |iptables| C[Host:4430]
+    C -->|VirutalBox <br/> port forwarding| D[Guest:443]
+```
  1. Redirect http traffic (as *root* or *sudo*)
-    * Redirect all incoming traffic on all public interfaces from port 80 to port 8080 `iptables -A PREROUTING -t nat -p tcp --dport 80 -j REDIRECT --to-port 8080` 
+    * Redirect all incoming traffic on all public interfaces from port 80 to port 8080 `iptables -A PREROUTING -t nat -p tcp --dport 80 -j REDIRECT --to-port 8080`
     * Redirect all localhost traffic from port 80 to port 8080 `iptables -t nat -I OUTPUT -p tcp -d 127.0.0.1 --dport 80 -j REDIRECT --to-ports 8080`
     * Optional rule: redirect all localhost traffic directed to the public IP (or hostname) of the service `iptables -t nat -I OUTPUT -p tcp -d {hostname.ch} --dport 80 -j REDIRECT --to-ports 8080`
  2. Redirect https traffic (as *root* or *sudo*)
-    * Redirect all incoming traffic on all public interfaces from port 443 to port 4430 `iptables -A PREROUTING -t nat -p tcp --dport 443 -j REDIRECT --to-port 4430` 
+    * Redirect all incoming traffic on all public interfaces from port 443 to port 4430 `iptables -A PREROUTING -t nat -p tcp --dport 443 -j REDIRECT --to-port 4430`
     * Redirect all localhost traffic from port 443 to port 4430 `iptables -t nat -I OUTPUT -p tcp -d 127.0.0.1 --dport 443 -j REDIRECT --to-ports 4430`
     * Optional rule: redirect all localhost traffic directed to the public IP (or hostname) of the service `iptables -t nat -I OUTPUT -p tcp -d {hostname.ch} --dport 443 -j REDIRECT --to-ports 4430`
  3. Make these rules persitent
@@ -87,7 +93,7 @@ flowchart LR
 By default, ssh authenticates users by logins and passwords. This leaves it open to [dictionary attacks](https://en.wikipedia.org/wiki/Dictionary_attack) (although if the logins/passwords are reasonably safe, it should still offer a good security). In order to get very high security, it is recommended to disable passwords authentication and only rely on [public/private keys](https://en.wikipedia.org/wiki/Public-key_cryptography).
 
  1. Setup the public keys of the users who should have ssh access
-    * get the public keys of the users who need to be able to login (a default set of users is provided in the *pubkeys* folder of the repository, see [Getting WWCS server code](#Getting-WWCS-server-code))
+    * get the public keys of the users who need to be able to login (a default set of users is provided in the *pubkeys* folder of the repository, see [Cloning the project repository](#cloning-the-project-repository))
     * in the user's home directory, create a *.ssh* directory belonging to that user with permissions 700 `mkdir .ssh; chmod 700 .ssh`
     * in this directory, create a file named *authorized_keys* with permissions 600 `cd .ssh; touch authorized_keys; chmod 600 authorized_keys`
     * append all public keys of users who should be able to login with this username `cat {public key file} >> authorized_keys`
@@ -184,7 +190,7 @@ This relies on the [Mysqldump](https://simplebackups.com/blog/the-complete-mysql
  1. Dump the data from the existing database `mysqldump -u root --skip-lock-tables --single-transaction --no-create-info wwcs | gzip > wwcs.sql.gz`
  2. Copy the data from the old to the new system `scp {user}@{old system}:/{path}/wwcs.sql.gz /home/{user who cloned the repository}/`
  3. Load the data into the new system `gunzip < /home/{user who cloned the repository}/wwcs.sql.gz | mysql -u root wwcs`. The data loading will take much more time than the dumping on the old system (it needs to perform lost of *insert* statements)
- 
+
 When migrating a live system, it might make sense to perform the following steps in order to minimize down time:
  * Dump the data from the existing database as given in step (1)
  * Load the data into the new system as laid out in step (2) (this might take a long time)
@@ -245,9 +251,9 @@ The SSL certificate and configuration are provided by [Let's encrypt](https://le
 
 ## Demonstration Dashboard
 
-This repository includes a set of routines to automatically retrieve and post-process observation data from the WWCS database and ECMWF forecasts (using access token from MeteoSwiss). The data is then post-processed using a Ensemble Model Output Statistics (EMOS) approach using linear prediction of the observations using different model fields (see Rayjczak et al. 2022, to be submitted). The corrected forecast data is finally presented in an R-Shiny dashboard. 
+This repository includes a set of routines to automatically retrieve and post-process observation data from the WWCS database and ECMWF forecasts (using access token from MeteoSwiss). The data is then post-processed using a Ensemble Model Output Statistics (EMOS) approach using linear prediction of the observations using different model fields (see Rayjczak et al. 2022, to be submitted). The corrected forecast data is finally presented in an R-Shiny dashboard.
 
-The following installations need to made to run the dashboard: 
+The following installations need to made to run the dashboard:
 
 - Install Python3 / CDO / R
 - Install required R and Python libraries
