@@ -249,7 +249,7 @@ The SSL certificate and configuration are provided by [Let's encrypt](https://le
     * add a new line at the end that reads `0 6 1 * * certbot 2>/dev/null` (please make sure there is a line break after it)
     * save your edits
 
-## Demonstration Dashboard
+# Demonstration Dashboard
 
 This repository includes a set of routines to automatically retrieve and post-process observation data from the WWCS database and ECMWF forecasts (using access token from MeteoSwiss). The data is then post-processed using a Ensemble Model Output Statistics (EMOS) approach using linear prediction of the observations using different model fields (see Rayjczak et al. 2022, to be submitted). The corrected forecast data is finally presented in an R-Shiny dashboard.
 
@@ -261,37 +261,24 @@ The following installations need to made to run the dashboard:
 - Install R-Shiny Server at /srv/shiny-server
 - Install CRON-Tabs to automatically prepare the data
 
-## Installation on clean Ubuntu 22.04
+## Installation base packages for R
+We want to install the r-base packages and a few additional libraries and finally [R-Studio Server](https://posit.co/products/open-source/rstudio-server/):
+ 1. In order to get RStudio, you need to add another repository to the system:
+    * Install two helper packages: `sudo apt install --no-install-recommends software-properties-common dirmngr`
+    * Get the repository key that is used to sign the packages and add it to the system: `wget -qO- https://cloud.r-project.org/bin/linux/ubuntu/marutter_pubkey.asc | gpg --dearmor > /etc/apt/trusted.gpg.d/cran_ubuntu.gpg`
+    * Add the repository to the list of known repositories `sudo sh -c 'echo "deb [arch=amd64 signed-by=/etc/apt/trusted.gpg.d/cran_ubuntu.gpg] http://cran.rstudio.com/bin/linux/ubuntu jammy-cran40/" > /etc/apt/sources.list.d/cran_ubuntu.list'`
+    * Get the list of packages provided by this new repository `sudo apt update`
+ 2. Now add the necessary base packages for R:
+    * R-base package `apt -y install r-base`
+    * Other system dependencies `apt -y install libcurl4-gnutls-dev libxml2-dev libssl-dev libudunits2-dev`
+    * The [gdal](https://en.wikipedia.org/wiki/GDAL) libraries `apt -y install gdal-bin libgdal-dev`
+ 3. Finally, install R-Studio Server
+    * Get the package `wget https://download2.rstudio.org/server/jammy/amd64/rstudio-server-2022.12.0-353-amd64.deb`
+    * Manually install the package `sudo dpkg -i rstudio-server-2022.12.0-353-amd64.deb`
 
-### Installation R-Base
+Please be aware that the old way of getting keys with *apt-key* has been [deprecated](https://www.linuxuprising.com/2021/01/apt-key-is-deprecated-how-to-add.html), so it is now strongly recommended to do as laid out at point (1).
 
-```
-sudo sh -c 'echo "deb http://cran.rstudio.com/bin/linux/ubuntu jammy-cran40/" >> /etc/apt/sources.list'
-
---keyserver keyserver.ubuntu.com --recv-key E298A3A825C0D65DFD57CBB651716619E084DAB9
-gpg -a --export E298A3A825C0D65DFD57CBB651716619E084DAB9 | sudo apt-key add -
-
-sudo apt-get update
-sudo apt-get -y install r-base
-sudo apt-get -y install libcurl4-gnutls-dev libxml2-dev libssl-dev libudunits2-dev
-
-```
-
-### Installation R-Studio Server
-
-```
-wget https://download2.rstudio.org/server/jammy/amd64/rstudio-server-2022.12.0-353-amd64.deb
-sudo apt-get install gdebi
-sudo gdebi rstudio-server-2022.12.0-353-amd64.deb
-```
-### Installation GDAL
-
-```
-sudo apt-get -y install gdal-bin
-sudo apt-get install libgdal-dev
-```
-
-### Installation R-Packages
+## Installation R-Packages
 
 Install these packages before installing the shiny server.
 
@@ -320,25 +307,24 @@ sudo su - -c "R -e \"install.packages('SpecsVerification')\""
 
 ```
 
-### Installation R-Shiny Server
+## Installation R-Shiny Server
+In order to run R-Shiny server, it is necessary to get it, install it and configure it properly:
+ 1. Get and install the package
+    * Get the R-Shiny server package: `wget https://download3.rstudio.org/ubuntu-18.04/x86_64/shiny-server-1.5.20.1002-amd64.deb`
+    * Install the package: `sudo dpkg -i shiny-server-1.5.20.1002-amd64.deb`
+ 2. Prepare a new group for R-Shiny apps
+    * Create a new group for *R-Shiny* apps: `sudo groupadd shiny-apps`
+    * Add the existing user *shiny* to this new group: `sudo usermod -aG shiny-apps shiny`
+    * Add the user that will run *R-Shiny* to this new group: `sudo usermod -aG shiny-apps ${USER}`
+ 3. Create a directory for R-Shiny apps and set the proper permissions
+    * Create the directory `sudo mkdir -f /srv/shiny-server`
+    * Set ownership of the directory: `sudo chown -R ${USER}:shiny-apps /srv/shiny-server`
+    * Set permissions: `sudo chmod o-w /srv/shiny-server; sudo chmod g+w /srv/shiny-server`
+
+## Install Repository
 
 ```
-wget https://download3.rstudio.org/ubuntu-18.04/x86_64/shiny-server-1.5.20.1002-amd64.deb
-sudo gdebi shiny-server-1.5.20.1002-amd64.deb
-
-sudo groupadd shiny-apps
-sudo usermod -aG shiny-apps ${USER}
-sudo usermod -aG shiny-apps shiny
-
-cd /srv/shiny-server
-sudo chown -R ${USER}:shiny-apps .
-sudo chmod g+w .
-
-```
-### Install Repository
-
-```
-sudo apt-get -y install git
+sudo apt -y install git
 cd /opt/shiny-server/
 git clone https://github.com/obellprat/WWCS-MeteoSwiss.git
 cd WWCS-MeteoSwiss
@@ -349,12 +335,10 @@ ln -s /opt/shiny-server/WWCS-MeteoSwiss /srv/shiny-server/
 
 ```
 
-### Install Python3 / CDO / R
+## Install Python3 / CDO / R
 
 ```
-sudo apt-get install python3
-sudo apt-get install python3-pip
+sudo apt install python3 python3-pip cdo
 pip install ecmwf-api-client
-sudo apt-get install cdo
 ```
 
