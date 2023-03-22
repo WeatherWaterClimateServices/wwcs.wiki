@@ -198,6 +198,7 @@ When migrating a live system, it might make sense to perform the following steps
  * Dump only the data that is newer from a given ISO formatted date (here *2023-02-14*) from the existing database `mysqldump -u root --skip-lock-tables --single-transaction --where="received > '2023-02-14'" --no-create-info wwcs | gzip > wwcs.sql.gz`
  * Load this data into the new system as laid out in step (2)
  * put the new system online
+ * (Omar: the database can only be migrated a second time when doing this step, since other tables e.g. metadata will have a conflict: duplicate of primary keys)
 
 </details>
 
