@@ -303,7 +303,7 @@ sudo su - -c "R -e \"install.packages('SpecsVerification')\""
 sudo su - -c "R -e \"install.packages('shinyBS')\""
 sudo su - -c "R -e \"install.packages('shinyLP')\""
 sudo su - -c "R -e \"install.packages('shinythemes')\""
-
+sudo su - -c "R -e \"install.packages('exactextractr')\""
 
 ```
 
