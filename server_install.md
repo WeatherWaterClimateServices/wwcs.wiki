@@ -336,11 +336,21 @@ ln -s /opt/shiny-server/WWCS-MeteoSwiss /srv/shiny-server/
 
 ```
 
+
+
 ## Install Python3 / CDO / R
 
 ```
 sudo apt install python3 python3-pip cdo
 pip install ecmwf-api-client
 sudo apt install netcdf-bin
+
 ```
 
+## Install Crontabs for Operationalization
+
+```
+00 10 * * * /srv/shiny-server/wwcs-dashboard/CRON/cronjob_emos.sh
+10 * * * * /srv/shiny-server/wwcs-dashboard/CRON/cronjob_wwcs_data.sh
+00 * * * * /srv/shiny-server/wwcs-dashboard/CRON/cronjob_noaa_data.sh
+```
