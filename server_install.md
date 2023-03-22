@@ -341,5 +341,6 @@ ln -s /opt/shiny-server/WWCS-MeteoSwiss /srv/shiny-server/
 ```
 sudo apt install python3 python3-pip cdo
 pip install ecmwf-api-client
+sudo apt install netcdf-bin
 ```
 
