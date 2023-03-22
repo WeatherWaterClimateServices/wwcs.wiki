@@ -189,7 +189,7 @@ Please note that all database commands that are given here assume that it is pos
 This relies on the [Mysqldump](https://simplebackups.com/blog/the-complete-mysqldump-guide-with-examples/) utility that is normally installed with mysql / mariadb. This currently only works when the old and the new database have the same tables and fields! So, follow these steps:
  1. Dump the data from the existing database `mysqldump -u root --skip-lock-tables --single-transaction --no-create-info wwcs | gzip > wwcs.sql.gz`
  2. Copy the data from the old to the new system `scp {user}@{old system}:/{path}/wwcs.sql.gz /home/{user who cloned the repository}/`
- 3. Load the data into the new system `gunzip < /home/{user who cloned the repository}/wwcs.sql.gz | mysql -u root wwcs`. The data loading will take much more time than the dumping on the old system (it needs to perform lost of *insert* statements)
+ 3. Load the data into the new system `gunzip < /home/{user who cloned the repository}/wwcs.sql.gz | mysql -u root wwcs`. The data loading will take much more time than the dumping on the old system (it needs to perform lost of *insert* statements) (Omar: here the access to the database with the root is working, only through the wwcs user and password)
 
 When migrating a live system, it might make sense to perform the following steps in order to minimize down time:
  * Dump the data from the existing database as given in step (1)
