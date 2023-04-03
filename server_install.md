@@ -190,13 +190,13 @@ Please note that all database commands that are given here assume that it is pos
 This relies on the [Mysqldump](https://simplebackups.com/blog/the-complete-mysqldump-guide-with-examples/) utility that is normally installed with mysql / mariadb. This currently only works when the old and the new database have the same tables and fields! So, follow these steps:
  1. Dump the data from the existing database `mysqldump -u root --skip-lock-tables --single-transaction --no-create-info --insert-ignore wwcs | gzip > wwcs.sql.gz`
  2. Copy the data from the old to the new system `scp {user}@{old system}:/{path}/wwcs.sql.gz /home/{user who cloned the repository}/`
- 3. Load the data into the new system `gunzip < /home/{user who cloned the repository}/wwcs.sql.gz | mysql -u root wwcs`. The data loading will take much more time than the dumping on the old system (it needs to perform lost of *insert* statements) (Omar: here the access to the database with the root is working, only through the wwcs user and password, I have to call instead `mysqldump -u wwcs -p --skip-lock-tables --single-transaction --no-create-info --insert-ignore wwcs | gzip > wwcs.sql5.gz` and `gunzip < /home/omar/wwcs.sql5.gz | sudo mysql -u root wwcs` )
+ 3. Load the data into the new system `gunzip < /home/{user who cloned the repository}/wwcs.sql.gz | mysql -u root wwcs`. The data loading will take much more time than the dumping on the old system (it needs to perform lost of *insert* statements) (Omar: here the access to the database with the root is working, only through the wwcs user and password, I have to call instead `mysqldump -u wwcs -p --skip-lock-tables --single-transaction --no-create-info --insert-ignore wwcs | gzip > wwcs.sql.gz` and `gunzip < /home/{user who cloned the repository}/wwcs.sql.gz | sudo mysql -u root wwcs` )
 
 When migrating a live system, it might make sense to perform the following steps in order to minimize down time:
  * Dump the data from the existing database as given in step (1)
  * Load the data into the new system as laid out in step (2) (this might take a long time)
  * Stop the web server on the old system `sudo systemctl stop nginx`
- * Dump only the data that is newer from a given ISO formatted date (here *2023-02-14*) from the existing database `mysqldump -u root --skip-lock-tables --single-transaction --where="received > '2023-02-14'" --no-create-info --insert-ignore wwcs | gzip > wwcs.sql.gz` (the *--insert-ignore* is here to prevent errors when reloading the same data)
+ * Dump only the data that is newer from a given ISO formatted date (here *2023-02-14*) from the existing database `mysqldump -u root --skip-lock-tables --single-transaction --where="received > '2023-02-14'" --no-create-info --insert-ignore wwcs | gzip > wwcs.sql.gz` (the '--insert-ignore' is here to prevent errors when reloading the same data)
  * Load this data into the new system as laid out in step (2)
  * put the new system online
  * (Omar: the database can only be migrated a second time when doing this step, since other tables e.g. metadata will have a conflict: duplicate of primary keys)
