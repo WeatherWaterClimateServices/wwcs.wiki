@@ -59,8 +59,8 @@ If running on VirtualBox (for example for testing), you have to configure port f
  3. Restarting and testing
     * Now restart the VM: `VBoxManage startvm "{VM_name}" --type headless`
     * now you can connect to the web server (when it runs!) by giving the *http://localhost:8080* url in your browser navigation bar (as well as *https://localhost:4430* for the https version)
- 4. Please note that you can also save a VM current state with `vboxmanage export WWCSVM -o WWCSVM.ova`, import a saved backup with `vboxmanage import ubuntu_server_new.ova` and much more command line options described in the [official documentation](https://www.oracle.com/technical-resources/articles/it-infrastructure/admin-manage-vbox-cli.html)
- 5. Increase network adapter speed: `VBoxManage bandwidthctl "WWCSVM" add "NetworkGroup" --type network --limit 1000` and `VBoxManage modifyvm "WWCSVM" --nicbandwidthgroup1 "NetworkGroup"`
+ 4. Please note that you can also save a VM current state with `vboxmanage export "{VM_name}" -o {VM_name}.ova`, import a saved backup with `vboxmanage import {VM_name}.ova` and much more command line options described in the [official documentation](https://www.oracle.com/technical-resources/articles/it-infrastructure/admin-manage-vbox-cli.html)
+ 5. Increase network adapter speed: `VBoxManage bandwidthctl "{VM_name}" add "NetworkGroup" --type network --limit 1000` and `VBoxManage modifyvm "{VM_name}" --nicbandwidthgroup1 "NetworkGroup"`
 
 ### Port forwarding on the host system
 Linux does not allow non-privileged users run processes on ports < 1024. This means that you can not forward port 80 (for http) of the guest VM to port 80 of the host. One way to walk around this problem is to redirect traffic (here with [iptables](https://www.frozentux.net/documents/iptables-tutorial/) firewall rules) from the host port 80 to the host port 8080 that itself is forwarded to port 80 of the guest. The same also applies to port 443 (for https).
@@ -341,10 +341,8 @@ ln -s /opt/shiny-server/WWCS-MeteoSwiss /srv/shiny-server/
 ## Install Python3 / CDO / R
 
 ```
-sudo apt install python3 python3-pip cdo
+sudo apt install python3 python3-pip cdo netcdf-bin
 pip install ecmwf-api-client
-sudo apt install netcdf-bin
-
 ```
 
 ## Install Crontabs for Operationalization
