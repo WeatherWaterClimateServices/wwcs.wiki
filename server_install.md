@@ -343,6 +343,7 @@ ln -s /opt/shiny-server/WWCS-MeteoSwiss /srv/shiny-server/
 ```
 sudo apt install python3 python3-pip cdo netcdf-bin
 pip install ecmwf-api-client
+sudo apt-get install libeccodes-tools
 ```
 
 ## Install Crontabs for Operationalization
