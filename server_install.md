@@ -174,6 +174,7 @@ The database engine that we use is [MariaDB](https://mariadb.org/), a fork of My
     * create the database with `mysql -u root -e 'CREATE DATABASE wwcs;'`
     * create the structure in the database with `mysql wwcs -u root < /home/{user who cloned the repository}/src/wwcs/database/create.sql`
     * create the *wwcs* user: `mysql -u root -e "CREATE USER 'wwcs'@'localhost' IDENTIFIED BY '{your wwcs password}';"`
+    * create the *observer* user: `mysql -u root -e "CREATE USER 'observer'@'localhost' IDENTIFIED BY 'CaCHTajSQL21.';"`
     * grant the necessary privileges to the *wwcs* user on the *wwcs* database: `mysql -u root -e 'GRANT INSERT, UPDATE, DELETE, SELECT on wwcs.* TO 'wwcs'@'localhost' WITH GRANT OPTION;'`
     * you can check that everything went well by running `mysql wwcs -u wwcs -p -e 'show tables;'` (you will be prompted for the *wwcs* user database password)
  3. Set php database credentials
