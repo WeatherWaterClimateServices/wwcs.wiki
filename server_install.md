@@ -176,6 +176,7 @@ The database engine that we use is [MariaDB](https://mariadb.org/), a fork of My
     * create the *wwcs* user: `mysql -u root -e "CREATE USER 'wwcs'@'localhost' IDENTIFIED BY '{your wwcs password}';"`
     * create the *observer* user: `mysql -u root -e "CREATE USER 'observer'@'localhost' IDENTIFIED BY 'CaCHTajSQL21.';"`
     * grant the necessary privileges to the *wwcs* user on the *wwcs* database: `mysql -u root -e 'GRANT INSERT, UPDATE, DELETE, SELECT on wwcs.* TO 'wwcs'@'localhost' WITH GRANT OPTION;'`
+    * grant the necessary privileges to the *observer* user on the *wwcs* database: `mysql -u root -e 'GRANT SELECT on wwcs.* TO 'observer'@'localhost' WITH GRANT OPTION;'`
     * you can check that everything went well by running `mysql wwcs -u wwcs -p -e 'show tables;'` (you will be prompted for the *wwcs* user database password)
  3. Set php database credentials
     * edit the file php-fpm configuration file */etc/nginx/fastcgi.conf*
