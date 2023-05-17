@@ -310,6 +310,16 @@ sudo su - -c "R -e \"install.packages('exactextractr')\""
 
 ```
 
+
+## Install Python3 / CDO / NetCDF / GDAL / ECMWF-Tools
+
+```
+apt-get install python3 python3-pip curl libudunits2-dev cdo netcdf-bin libeccodes-tools gdal-bin libgdal-dev 
+pip install --no-cache-dir pysheds numpy fiona geojson elevation
+pip install ecmwf-api-client
+
+```
+
 ## Installation R-Shiny Server
 In order to run R-Shiny server, it is necessary to get it, install it and configure it properly:
  1. Get and install the package
@@ -324,34 +334,20 @@ In order to run R-Shiny server, it is necessary to get it, install it and config
     * Set ownership of the directory: `sudo chown -R ${USER}:shiny-apps /srv/shiny-server`
     * Set permissions: `sudo chmod o-w /srv/shiny-server; sudo chmod g+w /srv/shiny-server`
 
-## Install Repository
+## Deploy WWCS-Applications on shiny server
 
 ```
-sudo apt -y install git
-cd /opt/shiny-server/
-git clone https://github.com/obellprat/WWCS-MeteoSwiss.git
-cd WWCS-MeteoSwiss
+cd /src/wwcs
 git submodule init
 git submodule update
+ln -s /opt/shiny-server/WWCS-MeteoSwiss/ /srv/shiny-server/WWCS-MeteoSwiss
 
-ln -s /opt/shiny-server/WWCS-MeteoSwiss /srv/shiny-server/
-
-```
-
-
-
-## Install Python3 / CDO / R
-
-```
-sudo apt install python3 python3-pip cdo netcdf-bin
-pip install ecmwf-api-client
-sudo apt-get install libeccodes-tools
 ```
 
 ## Install Crontabs for Operationalization
 
 ```
-00 10 * * * /srv/shiny-server/wwcs-dashboard/CRON/cronjob_emos.sh
-10 * * * * /srv/shiny-server/wwcs-dashboard/CRON/cronjob_wwcs_data.sh
-00 * * * * /srv/shiny-server/wwcs-dashboard/CRON/cronjob_noaa_data.sh
+00 10 * * * /srv/shiny-server/WWCS-MeteoSwiss/dashboard/CRON/cronjob_emos.sh
+10 * * * * /srv/shiny-server/WWCS-MeteoSwiss/dashboard/CRON/cronjob_wwcs_data.sh
+00 * * * * /srv/shiny-server/WWCS-MeteoSwiss/dashboard/CRON/cronjob_noaa_data.sh
 ```
