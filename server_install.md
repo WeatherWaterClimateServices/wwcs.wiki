@@ -253,9 +253,11 @@ The SSL certificate and configuration are provided by [Let's encrypt](https://le
     * add a new line at the end that reads `0 6 1 * * certbot 2>/dev/null` (please make sure there is a line break after it)
     * save your edits
 
-# Demonstration Dashboard
+# Installation of WWCS applications
 
-This repository includes a set of routines to automatically retrieve and post-process observation data from the WWCS database and ECMWF forecasts (using access token from MeteoSwiss). The data is then post-processed using a Ensemble Model Output Statistics (EMOS) approach using linear prediction of the observations using different model fields (see Rayjczak et al. 2022, to be submitted). The corrected forecast data is finally presented in an R-Shiny dashboard.
+This repository includes a set of routines to automatically retrieve and post-process observation data from the WWCS database and ECMWF forecasts. The data is then post-processed using a Ensemble Model Output Statistics (EMOS) approach using linear prediction of the observations using different model fields (see Rayjczak et al. 2022, to be submitted). The post-processing is also done at locations where there is no station using the global EMOS approach (gEMOS) including geospatial indicators such as topographic position index (TPI).
+
+Using the post-processed forecast a number of service applications are available: 1) A forecasting dashboard that shows the post-processed forecasts and weather icons on these locations, 2) A platform for early warning of heat and cold waves, 3) A irrigation scheduler for crops and 4) A platform to inform planting and harvesting of potatoes and wheat. All applications can be accessed through the main page `wwcs.tj/home'.
 
 The following installations need to made to run the dashboard:
 
