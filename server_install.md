@@ -51,7 +51,7 @@ If running on VirtualBox (for example for testing), you have to configure port f
 ### From the Command Line Interface:
  1. Preparation
     * Get the virtual image VM name (if you don't remember it, you can get it with `vboxmanage list vms`)
-    * Make sure the virtual system is not running (so shut it down from outside the virtual system with `VBoxManage controlvm "{VM_name}" poweroff`)
+    * Make sure the virtual system is not running, shut it down from outside the virtual system with `VBoxManage controlvm "{VM_name}" acpipowerbutton` (avoid `poweroff` because data may be lost)
  2. Port forwarding configuration
     * Port forwarding for ssh: `VBoxManage modifyvm "{VM_name}" --natpf1 "ssh,tcp,,2222,,22"`
     * Port forwarding for the web server `VBoxManage modifyvm "{VM_name}" --natpf1 "http,tcp,,8080,,80"` and `VBoxManage modifyvm "{VM_name}" --natpf1 "https,tcp,,4430,,443"`
