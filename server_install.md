@@ -88,6 +88,21 @@ flowchart LR
     * Install *iptables-persistent* with `sudo apt install iptables-persistent`
     * Update persistent iptables with new rules: `sudo iptables-save > /etc/iptables/rules.v4` (for IPv4) or `sudo ip6tables-save > /etc/iptables/rules.v6` (for IPv6)
 
+### Autostart at boot
+
+To automatically start the virtual machine when the server boots, add the
+`/etc/systemd/system/vbox_wwcs.service` service file. The contents of this file are
+available as well in the repo, in `ServerSetup/systemd/vbox_wwcs.service`.
+
+Then, to start/stop the virtual machine with systemd:
+
+    systemctl start vbox_wwcs
+    systemctl stop vbox_wwcs
+
+To enable the service so it runs at boot:
+
+    systemctl enable vbox_wwcs
+
 </details>
 
 ## Securing ssh access
