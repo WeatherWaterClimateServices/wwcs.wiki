@@ -185,10 +185,10 @@ The database engine that we use is [MariaDB](https://mariadb.org/), a fork of My
     * install mariadb-server: `sudo apt install mariadb-server`
     * install the mysql plugin for php: `sudo apt install php-mysql`
     * secure the database: run `sudo mysql_secure_installation` and answer the questions (if you set a root password, do not forget to write it down somewhere!)
- 2. Create the WWCS database and user
-    * create the database with `mysql -u root -e 'CREATE DATABASE wwcs;'`
-    * create the structure in the database with `mysql wwcs -u root < /home/{user who cloned the repository}/src/wwcs/database/create.sql`
+ 2. Create the databasses and users
     * create the *wwcs* user: `mysql -u root -e "CREATE USER 'wwcs'@'localhost' IDENTIFIED BY '{your wwcs password}';"`
+    * create the databases with `mysql -u root -p < 0000_init.sql` (from the ServerSetup/MySQL folder)
+    * apply the database updates available in the same folder, in order: `mysql -u root -p < 0001_climavue50.sql` etc.
     * create the *observer* user: `mysql -u root -e "CREATE USER 'observer'@'localhost' IDENTIFIED BY 'CaCHTajSQL21.';"`
     * grant the necessary privileges to the *wwcs* user on the *wwcs* database: `mysql -u root -e 'GRANT INSERT, UPDATE, DELETE, SELECT on wwcs.* TO 'wwcs'@'localhost' WITH GRANT OPTION;'`
     * grant the necessary privileges to the *observer* user on the *wwcs* database: `mysql -u root -e 'GRANT SELECT on wwcs.* TO 'observer'@'localhost' WITH GRANT OPTION;'`
