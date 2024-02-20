@@ -55,6 +55,7 @@ If running on VirtualBox (for example for testing), you have to configure port f
  2. Port forwarding configuration
     * Port forwarding for ssh: `VBoxManage modifyvm "{VM_name}" --natpf1 "ssh,tcp,,2222,,22"`
     * Port forwarding for the web server `VBoxManage modifyvm "{VM_name}" --natpf1 "http,tcp,,8080,,80"` and `VBoxManage modifyvm "{VM_name}" --natpf1 "https,tcp,,4430,,443"`
+    * Port forwarding MySQL `VBoxManage modifyvm "{VM_name}" --natpf1 "mysql,tcp,,3306,,3306"`
     * You can also delete existing rules with `VBoxManage modifyvm "{VM_name}" --natpf1 delete "{forwarding_rule_name}"`
  3. Restarting and testing
     * Now restart the VM: `VBoxManage startvm "{VM_name}" --type headless`
@@ -198,6 +199,12 @@ The database engine that we use is [MariaDB](https://mariadb.org/), a fork of My
         * uncomment the lines containing the placeholders for the database credentials (two lines define the WWCS_username and the WWCS_passwd environment variables)
         * write the wwcs database user (*wwcs*) and password to replace the placeholders (don't forget to keep the semi-column at the end of the line!)
     * For cron jobs running php (such as for parsing the submitted data), you need to export the variables before calling php:`export WWCS_username="XXX"; export WWCS_passwd="XXX"; /usr/bin/php -f /var/www/html/parse_data.php`
+
+If you need access to the database from the outside, then add the `/etc/mysql/mariadb.conf.d/99-bind.cnf` file with the content:
+
+    [mysqld]
+    skip-networking=0
+    skip-bind-address
 
 Please note that all database commands that are given here assume that it is possible to connect to the database without password from the local system (going through socket). If this is not the case, add the *-p* option that will then prompt you for your database password.
 
