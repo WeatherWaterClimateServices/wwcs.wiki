@@ -281,13 +281,6 @@ This repository includes a set of routines to automatically retrieve and post-pr
 
 Using the post-processed forecast a number of service applications are available: 1) A forecasting dashboard that shows the post-processed forecasts and weather icons on these locations, 2) A platform for early warning of heat and cold waves, 3) A irrigation scheduler for crops and 4) A platform to inform planting and harvesting of potatoes and wheat. All applications can be accessed through the main page `wwcs.tj/home'.
 
-The following installations need to made to run the dashboard:
-
-- Install Python3 / CDO / R
-- Install required R and Python libraries
-- Setup the ECMWF Python API with access token
-- Install R-Shiny Server at /srv/shiny-server
-- Install CRON-Tabs to automatically prepare the data
 
 ## Installation base packages for R
 We want to install the r-base packages and a few additional libraries and finally [R-Studio Server](https://posit.co/products/open-source/rstudio-server/):
@@ -323,10 +316,12 @@ In order to run R-Shiny server, it is necessary to get it, install it and config
     * Set permissions: `sudo chmod o-w /srv/shiny-server; sudo chmod g+w /srv/shiny-server`
 
 
-## Deploy WWCS Applications through an installer script (run as root!). The scripts install all required depencencies on R and Python libraries and installs the applications with required CRON jobs. 
+## Deploy WWCS Applications 
 
+The installation requires running a insaller script as root(!) `sudo ./setup_wwcs.sh`. The scripts performs the following tasks: 
 
-```
-sudo ./setup_wwcs.sh
+- Deployment of applications for shiny-server
+- Install required R and Python libraries
+- Setup the ECMWF Python API with access token
+- Install CRON-Tabs to automatically prepare the data
 
-```
