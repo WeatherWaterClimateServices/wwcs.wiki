@@ -325,3 +325,4 @@ The installation requires running a insaller script as root(!) `sudo ./setup_wwc
 - Setup the ECMWF Python API with access token
 - Install CRON-Tabs to automatically prepare the data
 
+Installing all the packages will take considerable time.
