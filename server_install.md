@@ -306,45 +306,9 @@ We want to install the r-base packages and a few additional libraries and finall
 
 Please be aware that the old way of getting keys with *apt-key* has been [deprecated](https://www.linuxuprising.com/2021/01/apt-key-is-deprecated-how-to-add.html), so it is now strongly recommended to do as laid out at point (1).
 
-## Installation R-Packages
-
-Install these packages before installing the shiny server.
-
-```
-sudo su - -c "R -e \"install.packages('leaflet')\""
-sudo su - -c "R -e \"install.packages('tidyverse')\""
-sudo su - -c "R -e \"install.packages('tidync')\""
-sudo su - -c "R -e \"install.packages('shinydashboard')\""
-sudo su - -c "R -e \"install.packages('shiny')\""
-sudo su - -c "R -e \"install.packages('lubridate')\""
-sudo su - -c "R -e \"install.packages('plotly')\""
-sudo su - -c "R -e \"install.packages('shiny.i18n')\""
-sudo su - -c "R -e \"install.packages('sf')\""
-sudo su - -c "R -e \"install.packages('sf')\""
-sudo su - -c "R -e \"install.packages('RCurl')\""
-sudo su - -c "R -e \"install.packages('RMySQL')\""
-sudo su - -c "R -e \"install.packages('callr')\""
-sudo su - -c "R -e \"install.packages('zoo')\""
-sudo su - -c "R -e \"install.packages('crch')\""
-sudo su - -c "R -e \"install.packages('SpecsVerification')\""
-sudo su - -c "R -e \"install.packages('shinyBS')\""
-sudo su - -c "R -e \"install.packages('shinyLP')\""
-sudo su - -c "R -e \"install.packages('shinythemes')\""
-sudo su - -c "R -e \"install.packages('exactextractr')\""
-
-```
-
-
-## Install Python3 / CDO / NetCDF / GDAL / ECMWF-Tools
-
-```
-apt-get install python3 python3-pip curl libudunits2-dev cdo netcdf-bin libeccodes-tools gdal-bin libgdal-dev 
-pip install --no-cache-dir pysheds numpy fiona geojson elevation
-pip install ecmwf-api-client
-
-```
 
 ## Installation R-Shiny Server
+
 In order to run R-Shiny server, it is necessary to get it, install it and configure it properly:
  1. Get and install the package
     * Get the R-Shiny server package: `wget https://download3.rstudio.org/ubuntu-18.04/x86_64/shiny-server-1.5.20.1002-amd64.deb`
@@ -358,20 +322,11 @@ In order to run R-Shiny server, it is necessary to get it, install it and config
     * Set ownership of the directory: `sudo chown -R ${USER}:shiny-apps /srv/shiny-server`
     * Set permissions: `sudo chmod o-w /srv/shiny-server; sudo chmod g+w /srv/shiny-server`
 
-## Deploy WWCS-Applications on shiny server
+
+## Deploy WWCS Applications through an installer script (run as root!). The scripts install all required depencencies on R and Python libraries and installs the applications with required CRON jobs. 
+
 
 ```
-cd /src/wwcs
-git submodule init
-git submodule update
-ln -s /opt/shiny-server/WWCS-MeteoSwiss/ /srv/shiny-server/WWCS-MeteoSwiss
+sudo ./setup_wwcs.sh
 
-```
-
-## Install Crontabs for Operationalization
-
-```
-00 10 * * * /srv/shiny-server/WWCS-MeteoSwiss/dashboard/CRON/cronjob_emos.sh
-10 * * * * /srv/shiny-server/WWCS-MeteoSwiss/dashboard/CRON/cronjob_wwcs_data.sh
-00 * * * * /srv/shiny-server/WWCS-MeteoSwiss/dashboard/CRON/cronjob_noaa_data.sh
 ```
