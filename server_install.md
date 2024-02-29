@@ -297,8 +297,6 @@ We want to install the r-base packages and a few additional libraries and finall
     * Get the package `wget https://download2.rstudio.org/server/jammy/amd64/rstudio-server-2022.12.0-353-amd64.deb`
     * Manually install the package `sudo dpkg -i rstudio-server-2022.12.0-353-amd64.deb`
 
-Please be aware that the old way of getting keys with *apt-key* has been [deprecated](https://www.linuxuprising.com/2021/01/apt-key-is-deprecated-how-to-add.html), so it is now strongly recommended to do as laid out at point (1).
-
 
 ## Installation R-Shiny Server
 
@@ -315,7 +313,6 @@ In order to run R-Shiny server, it is necessary to get it, install it and config
     * Set ownership of the directory: `sudo chown -R ${USER}:shiny-apps /srv/shiny-server`
     * Set permissions: `sudo chmod o-w /srv/shiny-server; sudo chmod g+w /srv/shiny-server`
 
-
 ## Deploy WWCS Applications 
 
 The installation requires running a insaller script as root(!) `sudo ./setup_wwcs.sh`. The scripts performs the following tasks: 
@@ -326,3 +323,8 @@ The installation requires running a insaller script as root(!) `sudo ./setup_wwc
 - Install CRON-Tabs to automatically prepare the data
 
 Installing all the packages will take considerable time.
+
+## Port forwarding and nginx configuration
+
+1. Port forwarding for the web server
+    * select the system, click on *configuration* > *Network*. Then select the proper adapter (most probably *Adapter 1*). Edit the advanced setting *Advanced* > *Port Forwarding* and add a new forwarding rule such as "*http | TCP | 127.0.0.1 | 8080 | 10.0.2.15 | 80*" in order to forward all connections on localhost port 8080 to port 80 of the virtual host 10.0.2.15 (this IP is the virtual host ip that you can find by running `ip a` in its console)
