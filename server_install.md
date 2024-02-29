@@ -328,3 +328,4 @@ Installing all the packages will take considerable time.
     * Port forwarding for shiny-server: `VBoxManage modifyvm "{VM_name}" --natpf1 "ssh,tcp,,3838,,3838"`
     * Port forwarding for rstudio-server: `VBoxManage modifyvm "{VM_name}" --natpf1 "ssh,tcp,,7878,,7878"`
 
+To access the applications through a direct address the nginx configuration as stored in the ServerSetup folder (conf.d) has to be deployed. This configuration includes the direct access to all applications. 
