@@ -318,7 +318,17 @@ The installation requires running a insaller script as root(!) `sudo ./setup_wwc
 Installing all the packages will take considerable time.
 
 ## Port forwarding and nginx configuration
+
+The following ports have to forwarded for shiny-server to access the webapplications. The forwarding of the rstudio-server is only needed if you work with it. 
+
     * Port forwarding for shiny-server: `VBoxManage modifyvm "{VM_name}" --natpf1 "ssh,tcp,,3838,,3838"`
     * Port forwarding for rstudio-server: `VBoxManage modifyvm "{VM_name}" --natpf1 "ssh,tcp,,7878,,7878"`
 
-To access the applications through a direct address the nginx configuration as stored in the ServerSetup folder (conf.d) has to be deployed. This configuration includes the direct access to all applications. 
+
+## Nginx page forwarding for direct access
+
+To access the applications through a direct address the nginx configuration as stored in the ServerSetup folder (wwcs.conf) has to be deployed. This configuration includes the direct access to all applications. 
+
+    * Deploy nginx configuration `cp wwcs/ServerSetup/nginx/wwcs.conf /etc/nginx/conf.d/`
+    * Restart nginx server: `sudo systemctl restart nginx`
+
