@@ -332,3 +332,44 @@ To access the applications through a direct address the nginx configuration as s
     * Deploy nginx configuration `cp wwcs/ServerSetup/nginx/wwcs.conf /etc/nginx/conf.d/`
     * Restart nginx server: `sudo systemctl restart nginx`
 
+# Deployment of Python APIs
+
+A series of APIs are needed to manage the data transfer of the low-cost stations (replacement of .php routines) and to exchange the information of the WWC Services. The scripts are stored in the folder 'wwcs/ServerBackend/IntoTheDB'. 
+
+A number of python libraries are required to operate the APIs. Make sure that 'python3' is already installed (previous step, WWCS deployment). 
+
+Call the following installation of packages: 
+
+```
+pip install flask_mysqldb
+pip install json
+pip install locust
+pip install pytest
+pip install os
+pip install pandas
+pip install flask
+pip install MySQLdb
+pip install datetime
+pip install requests
+pip install socket
+pip install ast
+pip install hashlib
+pip install traceback
+pip install csv
+pip install time
+pip install subprocess
+pip install sys
+pip install gevent.pywsgi
+pip install logging
+pip install xarray
+pip install contextlib
+pip install httpx
+```
+
+After that, to deploy the APIs, follow the next steps: 
+
+ * Copy the service files to the following path `sudo cp wwcs/ServerSetup/systemd/*service /etc/systemd/system`
+ * Modify the files such that the 'WorkingDirectory', 'ExecStart' and 'User' align with paths where the repository has been cloned and with which user the system is running
+ * Start the services individually e.g. `sudo systemctl start wwcsapi` and verify that it's has started properly `sudo systemctl status wwcsapi`. Otherwise check if all required libraries are installed.
+ * Once the service is running call e.g. `sudo systemctl enable wwcsapi` to ensure that the service starts automatically if the server is rebooted. Repeat the procedure for all required APIs. 
+
