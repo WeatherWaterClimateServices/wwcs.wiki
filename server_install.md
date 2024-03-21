@@ -341,29 +341,7 @@ A number of python libraries are required to operate the APIs. Make sure that 'p
 Call the following installation of packages: 
 
 ```
-pip install flask_mysqldb
-pip install json
-pip install locust
-pip install pytest
-pip install os
-pip install pandas
-pip install flask
-pip install MySQLdb
-pip install datetime
-pip install requests
-pip install socket
-pip install ast
-pip install hashlib
-pip install traceback
-pip install csv
-pip install time
-pip install subprocess
-pip install sys
-pip install gevent.pywsgi
-pip install logging
-pip install xarray
-pip install contextlib
-pip install httpx
+pip install -r requirements.txt
 ```
 
 After that, to deploy the APIs, follow the next steps: 
