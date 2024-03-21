@@ -268,6 +268,25 @@ The SSL certificate and configuration are provided by [Let's encrypt](https://le
     * add a new line at the end that reads `0 6 1 * * certbot 2>/dev/null` (please make sure there is a line break after it)
     * save your edits
 
+## Deployment of Python APIs
+
+A series of APIs are needed to manage the data transfer of the low-cost stations (replacement of .php routines) and to exchange the information of the WWC Services. The scripts are stored in the folder 'wwcs/ServerBackend/IntoTheDB'. 
+
+A number of python libraries are required to operate the APIs. Make sure that 'python3' is already installed (previous step, WWCS deployment). 
+
+Call the following installation of packages (should be included into a virtual environment in the future): 
+
+```
+pip install -r requirements.txt
+```
+
+After that, to deploy the APIs, follow the next steps: 
+
+ * Copy the service files to the following path `sudo cp wwcs/ServerSetup/systemd/*service /etc/systemd/system`
+ * Modify the files such that the 'WorkingDirectory', 'ExecStart' and 'User' align with paths where the repository has been cloned and with which user the system is running
+ * Start the services individually e.g. `sudo systemctl start wwcsapi` and verify that it's has started properly `sudo systemctl status wwcsapi`. Otherwise check if all required libraries are installed.
+ * Once the service is running call e.g. `sudo systemctl enable wwcsapi` to ensure that the service starts automatically if the server is rebooted. Repeat the procedure for all required APIs. 
+
 # Installation of WWCS applications
 
 This repository includes a set of routines to automatically retrieve and post-process observation data from the WWCS database and ECMWF forecasts. The data is then post-processed using a Ensemble Model Output Statistics (EMOS) approach using linear prediction of the observations using different model fields (see Rayjczak et al. 2022, to be submitted). The post-processing is also done at locations where there is no station using the global EMOS approach (gEMOS) including geospatial indicators such as topographic position index (TPI).
@@ -332,22 +351,5 @@ To access the applications through a direct address the nginx configuration as s
     * Deploy nginx configuration `cp wwcs/ServerSetup/nginx/wwcs.conf /etc/nginx/conf.d/`
     * Restart nginx server: `sudo systemctl restart nginx`
 
-# Deployment of Python APIs
 
-A series of APIs are needed to manage the data transfer of the low-cost stations (replacement of .php routines) and to exchange the information of the WWC Services. The scripts are stored in the folder 'wwcs/ServerBackend/IntoTheDB'. 
-
-A number of python libraries are required to operate the APIs. Make sure that 'python3' is already installed (previous step, WWCS deployment). 
-
-Call the following installation of packages (should be included into a virtual environment in the future): 
-
-```
-pip install -r requirements.txt
-```
-
-After that, to deploy the APIs, follow the next steps: 
-
- * Copy the service files to the following path `sudo cp wwcs/ServerSetup/systemd/*service /etc/systemd/system`
- * Modify the files such that the 'WorkingDirectory', 'ExecStart' and 'User' align with paths where the repository has been cloned and with which user the system is running
- * Start the services individually e.g. `sudo systemctl start wwcsapi` and verify that it's has started properly `sudo systemctl status wwcsapi`. Otherwise check if all required libraries are installed.
- * Once the service is running call e.g. `sudo systemctl enable wwcsapi` to ensure that the service starts automatically if the server is rebooted. Repeat the procedure for all required APIs. 
 
