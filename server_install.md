@@ -263,10 +263,12 @@ The SSL certificate and configuration are provided by [Let's encrypt](https://le
  * In case you are running in a virtualized system, you have to either forward ports 80 and 443 to 80 and 443 (respectively) between the host and the guest or rely on DNS TXT record validation (see [Certbot manual](https://eff-certbot.readthedocs.io/en/stable/using.html) in the *Getting Certificates > Manual* section)
  * Install certbot `sudo apt install certbot python3-certbot-nginx`
  * Run certbot `sudo certbot` and answer the questions (allow it to configure all web hosts that are found)
- * Add a cronjob to refresh the certificate once a month
-    * start crontab in order to add a cron job `crontab -e`
-    * add a new line at the end that reads `0 6 1 * * certbot 2>/dev/null` (please make sure there is a line break after it)
-    * save your edits
+
+Debian configuration includes a systemd timer and a cron file that both renew the
+certificates. This is redundant and adds clutter to the logs, so we comment out the
+cron job:
+ * Edit the `/etc/cron.d/certbot` file and comment out the job: `#0 */12 * * * [...]`
+The state of the timer can be verified with `systemctl status certbot.timer`
 
 ## Deployment of Python APIs
 
