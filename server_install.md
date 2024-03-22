@@ -329,7 +329,16 @@ In order to run R-Shiny server, it is necessary to get it, install it and config
 
 ## Deploy WWCS Applications 
 
-The installation requires running a insaller script as root(!) `sudo ./setup_wwcs.sh`. The scripts performs the following tasks: 
+The installation requires running an insaller script as root. 
+
+```
+sudo apt-get install yq  
+sudo chmod a+x setup_wwcs.sh
+sudo ./setup_wwcs.sh
+
+```
+
+The scripts performs the following tasks: 
 
 - Deployment of applications for shiny-server
 - Install required R and Python libraries
