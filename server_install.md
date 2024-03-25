@@ -332,7 +332,10 @@ In order to run R-Shiny server, it is necessary to get it, install it and config
 The installation requires running an insaller script as root. 
 
 ```
-sudo apt-get install yq  
+sudo add-apt-repository ppa:rmescandon/yq
+sudo apt update
+sudo apt install yq -y
+
 sudo chmod a+x setup_wwcs.sh
 sudo ./setup_wwcs.sh
 
