@@ -1,1 +1,1 @@
-This page document how to assemble the physical stations from their parts. 
+This page documents how to assemble the physical stations from their parts. 
