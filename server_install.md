@@ -198,6 +198,18 @@ The database engine that we use is [MariaDB](https://mariadb.org/), a fork of My
         * uncomment the lines containing the placeholders for the database credentials (two lines define the WWCS_username and the WWCS_passwd environment variables)
         * write the wwcs database user (*wwcs*) and password to replace the placeholders (don't forget to keep the semi-column at the end of the line!)
     * For cron jobs running php (such as for parsing the submitted data), you need to export the variables before calling php:`export WWCS_username="XXX"; export WWCS_passwd="XXX"; /usr/bin/php -f /var/www/html/parse_data.php`
+ 4. Create a view command for the Machines table so that it automatically concatenates the different loggers that have been operating on a specific site: 
+```
+CREATE OR REPLACE VIEW v_machineobs AS
+SELECT
+    D.siteID,
+    S.*
+FROM
+    MachineObs S
+    INNER JOIN MachineAtSite D ON D.loggerID = S.loggerID
+        AND S.timestamp >= COALESCE(D.startDate, now())
+        AND S.timestamp <= COALESCE(D.endDate, now());
+```
 
 Please note that all database commands that are given here assume that it is possible to connect to the database without password from the local system (going through socket). If this is not the case, add the *-p* option that will then prompt you for your database password.
 
