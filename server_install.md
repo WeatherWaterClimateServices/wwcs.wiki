@@ -339,15 +339,17 @@ In order to run R-Shiny server, it is necessary to get it, install it and config
     * Set ownership of the directory: `sudo chown -R ${USER}:shiny-apps /srv/shiny-server`
     * Set permissions: `sudo chmod o-w /srv/shiny-server; sudo chmod g+w /srv/shiny-server`
 
+## Configure WWCS Applications 
+
+* Inside the configuration file 'config.yaml' different parameters for the WWCS application are defined. It is important to define these first before running the installation script since topographic information will be dowloaded according this information. 
+
+* Define in the installer script 'setup_wwcs.sh' the services you want to deploy and under which user the crontabs shall be executed. The retrieval of ECMWF data can not be done by the root. 
+
 ## Deploy WWCS Applications 
 
 The installation requires running an insaller script as root. 
 
 ```
-sudo add-apt-repository ppa:rmescandon/yq
-sudo apt update
-sudo apt install yq -y
-
 sudo chmod a+x setup_wwcs.sh
 sudo ./setup_wwcs.sh
 
