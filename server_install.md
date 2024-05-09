@@ -364,9 +364,7 @@ The scripts performs the following tasks:
 - Setup the ECMWF Python API with access token
 - Install CRON-Tabs to automatically prepare the data
 
-* Installing all the packages will take considerable time and requires a minimum of 8 GB of RAM to process the topographic indices. 
-
-* After the installation, the script "cronjob_emos.sh" will download the forecast information. By default this will retrive the forecast information of the last 30 days which may take multiple days to retrieve to the ECMWF queuing system. You have to check if all cronjobs run through without an error to ensure that the individual service can run. 
+Installing all the packages will take considerable time and requires a minimum of 8 GB of RAM to process the topographic indices. After the installation, the script "cronjob_emos.sh" will download the forecast information. By default this will retrive the forecast information of the last 30 days which may take multiple days to retrieve to the ECMWF queuing system. You have to check if all cronjobs run through without an error to ensure that the individual service can run. 
 
 ## Nginx page forwarding for direct access
 
