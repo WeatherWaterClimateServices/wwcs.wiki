@@ -345,6 +345,8 @@ In order to run R-Shiny server, it is necessary to get it, install it and config
 
 * Define in the installer script 'setup_wwcs.sh' the services you want to deploy and under which user the crontabs shall be executed. The retrieval of ECMWF data can not be done by the root. 
 
+* The installer currently requires a folder containing the MeteoSwiss weather icons. These can not be shared through the git repository and have to be copied manually to the installation folder. A future version should use an open-source solution for this. 
+
 ## Deploy WWCS Applications 
 
 The installation requires running an insaller script as root. 
@@ -362,7 +364,9 @@ The scripts performs the following tasks:
 - Setup the ECMWF Python API with access token
 - Install CRON-Tabs to automatically prepare the data
 
-Installing all the packages will take considerable time.
+* Installing all the packages will take considerable time and requires a minimum of 8 GB of RAM to process the topographic indices. 
+
+* After the installation, the script "cronjob_emos.sh" will download the forecast information. By default this will retrive the forecast information of the last 30 days which may take multiple days to retrieve to the ECMWF queuing system. You have to check if all cronjobs run through without an error to ensure that the individual service can run. 
 
 ## Nginx page forwarding for direct access
 
