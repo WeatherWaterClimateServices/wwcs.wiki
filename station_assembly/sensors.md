@@ -1,1 +1,0 @@
-This page shows the list of all the sensors that have been tested on the Lilygo T-SIM7000G board.
