@@ -7,9 +7,13 @@ Sensors approved:
 
 [Datasheet](https://files.seeedstudio.com/wiki/Grove_Ultrasonic_Ranger/res/Grove-Ultrasonic_Ranger_WiKi.pdf)
 
+Next steps: test temperature dependency of distance measurement in the cold lab (temperature dependency of sound travel velocity and of the measuring unit). If established necessary, correct the distance measurement with temperature measurement of BME280 sensor.
+
 - VL53L0X Laser rangefinder
 
 [Datasheet](https://www.google.com/url?sa=t&source=web&rct=j&opi=89978449&url=https://www.st.com/resource/en/datasheet/vl53l0x.pdf&ved=2ahUKEwis_aTS-8GGAxWc_rsIHReqAT8QFnoECBIQAQ&usg=AOvVaw2D772P0Ms66VJ7lbKKynB-)
+
+Next steps: same as for Grove ultrasonic distance sensor.
 
 Sensors not approved:
 - HC-SR04 Ultrasonic Distance sensor: needs 5V operating voltage
@@ -21,11 +25,15 @@ Sensors approved:
 
 [Datasheet](https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/2107/SEN0193_Web.pdf)
 
+Next steps: test the sensor in soil.
+
 Sensor not approved:
 - Grove Moisture sensor: this is a resistive soil moisture sensor, it is not resistant to corrosion and therefore not durable for long-term outside use.
 
 **Surface temperature measurement**
 - MLX90614 Non-Contact Infrared Temperature Sensor (GY-906 IR)
+
+Next steps: calibrate the 'Ambient measurement' of the sensor with a separate precise thermometer.
 
 [Datasheet](https://cdn-reichelt.de/documents/datenblatt/A300/SEN-IR-TEMP_MANUAL_2022-04-27.pdf)
 
@@ -35,6 +43,8 @@ Sensors approved:
 - Adafruit TSL2591 - High Dynamic Range Digital Light Sensor
 
 [Datasheet](https://cdn-shop.adafruit.com/datasheets/TSL25911_Datasheet_EN_v1.pdf)
+
+Next steps: Oversaturate the sensor by placing it perpendicularly to the sunbeam 
 
 Sensors not approved:
 - BH1750 Ambient Light sensor: measures only illuminance (Lux). It is not possible to derive irradiance from illuminance.
