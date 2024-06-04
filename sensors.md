@@ -44,7 +44,7 @@ Sensors approved:
 
 [Datasheet](https://cdn-shop.adafruit.com/datasheets/TSL25911_Datasheet_EN_v1.pdf)
 
-Next steps: Oversaturate the sensor by placing it perpendicularly to the sunbeam 
+Next steps: Oversaturate the sensor by placing it perpendicularly to the sunbeam to get the highest measurable value (full spectrum and IR) (already done). Test how many layers of obscuring are needed to not reach oversaturation of the measurement unit in full sunlight (already done). Calibrate the sensor using simultaneous irradiance measurements of a weather station. Correct for the temperature dependency of the measurement (in the cold lab).
 
 Sensors not approved:
 - BH1750 Ambient Light sensor: measures only illuminance (Lux). It is not possible to derive irradiance from illuminance.
