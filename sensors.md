@@ -9,7 +9,7 @@ Sensors approved:
 
 - VL53L0X Laser rangefinder
 
-PDF Datasheet
+[Datasheet](https://www.google.com/url?sa=t&source=web&rct=j&opi=89978449&url=https://www.st.com/resource/en/datasheet/vl53l0x.pdf&ved=2ahUKEwis_aTS-8GGAxWc_rsIHReqAT8QFnoECBIQAQ&usg=AOvVaw2D772P0Ms66VJ7lbKKynB-)
 
 Sensors not approved:
 - HC-SR04 Ultrasonic Distance sensor: needs 5V operating voltage
