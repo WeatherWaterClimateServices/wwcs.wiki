@@ -4,7 +4,12 @@ The following sensors have been tested on the Lilygo T-SIM7000G board. The Lilyg
 
 Sensors approved:
 - Grove Ultrasonic Distance sensor v2.0
+
+[Datasheet](https://files.seeedstudio.com/wiki/Grove_Ultrasonic_Ranger/res/Grove-Ultrasonic_Ranger_WiKi.pdf)
+
 - VL53L0X Laser rangefinder
+
+PDF Datasheet
 
 Sensors not approved:
 - HC-SR04 Ultrasonic Distance sensor: needs 5V operating voltage
@@ -14,16 +19,22 @@ Sensors not approved:
 Sensors approved:
 - Capacitive Soil Moisture sensor v1.2
 
+[Datasheet](https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/2107/SEN0193_Web.pdf)
+
 Sensor not approved:
 - Grove Moisture sensor: this is a resistive soil moisture sensor, it is not resistant to corrosion and therefore not durable for long-term outside use.
 
 **Surface temperature measurement**
 - MLX90614 Non-Contact Infrared Temperature Sensor (GY-906 IR)
 
+[Datasheet](https://cdn-reichelt.de/documents/datenblatt/A300/SEN-IR-TEMP_MANUAL_2022-04-27.pdf)
+
 **Irradiance measurement/light sensors**
 
 Sensors approved:
 - Adafruit TSL2591 - High Dynamic Range Digital Light Sensor
+
+[Datasheet](https://cdn-shop.adafruit.com/datasheets/TSL25911_Datasheet_EN_v1.pdf)
 
 Sensors not approved:
 - BH1750 Ambient Light sensor: measures only illuminance (Lux). It is not possible to derive irradiance from illuminance.
