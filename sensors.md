@@ -4,9 +4,7 @@ The following sensors have been tested on the Lilygo T-SIM7000G board. The Lilyg
 * ✓ Sensors approved:
      - Grove Ultrasonic Distance sensor v2.0, [Datasheet](https://files.seeedstudio.com/wiki/Grove_Ultrasonic_Ranger/res/Grove-Ultrasonic_Ranger_WiKi.pdf). Next steps: test temperature dependency of distance measurement in the cold lab (temperature dependency of sound travel velocity and of the measuring unit). If established necessary, correct the distance measurement with temperature measurement of BME280 sensor. Price: CHF 5.65
      - VL53L0X Laser rangefinder, [Datasheet](https://www.google.com/url?sa=t&source=web&rct=j&opi=89978449&url=https://www.st.com/resource/en/datasheet/vl53l0x.pdf&ved=2ahUKEwis_aTS-8GGAxWc_rsIHReqAT8QFnoECBIQAQ&usg=AOvVaw2D772P0Ms66VJ7lbKKynB-). Next steps: same as for Grove ultrasonic distance sensor. Price: $10.00
-
-* 5V sensor:
-   - HC-SR04 Ultrasonic Distance sensor: needs 5V operating voltage. Price: $6.00
+   - HC-SR04 Ultrasonic Distance sensor: needs 5V operating voltage. [Datasheet](https://cdn.sparkfun.com/datasheets/Sensors/Proximity/HCSR04.pdf) . Price: $6.00
 
 ## Soil Moisture measurement
 * ✓ Sensors approved:
@@ -27,6 +25,6 @@ The following sensors have been tested on the Lilygo T-SIM7000G board. The Lilyg
    - BH1750 Ambient Light sensor: measures only illuminance (Lux). It is not possible to derive irradiance from illuminance. Price: $6.00
 
 ## Rain Gauge
-* Sensors approved:
+* ✓ Sensors approved:
     - Class Hall Magnetic Sensor(SE054): needs 5V operating voltage. [Datasheet](https://asset.conrad.com/media10/add/160267/c1/-/en/001485327DS01/datenblatt-1485327-iduino-1485327-hallsensor-passend-fuer-einplatinen-computer-arduino-1-st.pdf) . Price: CHF 2.45
 
