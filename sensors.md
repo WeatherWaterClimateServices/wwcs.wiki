@@ -1,11 +1,11 @@
-The following sensors have been tested on the Lilygo T-SIM7000G board. The Lilygoboard has no 5V output pin, so all the sensor that have an operating voltage of 5V cannot be used directly with this board, and have therefore been excluded. The approved sensors all work with 3.3V (or more).
+The following sensors have been tested on the Lilygo T-SIM7000G board. The Lilygoboard has no 5V output pin, so all the sensor that have an operating voltage of 5V cannot be used directly with this board. However, they were still tested as the custom boards have a 5V pin. On the Lilygo board, the VIN_5V pin gives a 5V output when it's connected to a power supply via the USB-C port. More testing has been done anyways on the sensors that work with a 3.3V power supply.
 
 ## Snow height measurement
 * ✓ Sensors approved:
      - Grove Ultrasonic Distance sensor v2.0, [Datasheet](https://files.seeedstudio.com/wiki/Grove_Ultrasonic_Ranger/res/Grove-Ultrasonic_Ranger_WiKi.pdf). Next steps: test temperature dependency of distance measurement in the cold lab (temperature dependency of sound travel velocity and of the measuring unit). If established necessary, correct the distance measurement with temperature measurement of BME280 sensor.
      - VL53L0X Laser rangefinder, [Datasheet](https://www.google.com/url?sa=t&source=web&rct=j&opi=89978449&url=https://www.st.com/resource/en/datasheet/vl53l0x.pdf&ved=2ahUKEwis_aTS-8GGAxWc_rsIHReqAT8QFnoECBIQAQ&usg=AOvVaw2D772P0Ms66VJ7lbKKynB-). Next steps: same as for Grove ultrasonic distance sensor.
 
-* ✘ Sensors not approved:
+* 5V sensor:
    - HC-SR04 Ultrasonic Distance sensor: needs 5V operating voltage
 
 ## Soil Moisture measurement
@@ -27,6 +27,6 @@ The following sensors have been tested on the Lilygo T-SIM7000G board. The Lilyg
    - BH1750 Ambient Light sensor: measures only illuminance (Lux). It is not possible to derive irradiance from illuminance.
 
 ## Rain Gauge
-* ✘ Sensors not approved:
+* Sensors approved:
     - Class Hall Magnetic Sensor(SE054): needs 5V operating voltage
 
