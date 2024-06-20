@@ -19,7 +19,7 @@ The following sensors have been tested on the Lilygo T-SIM7000G board. The Lilyg
 
 ## Irradiance measurement/light sensors
 * ✓ Sensors approved:
-    - Adafruit TSL2591 - High Dynamic Range Digital Light Sensor, [Datasheet](https://cdn-shop.adafruit.com/datasheets/TSL25911_Datasheet_EN_v1.pdf). Next steps: Oversaturate the sensor by placing it perpendicularly to the sunbeam to get the highest measurable value (full spectrum and IR) (already done). Test how many layers of obscuring are needed to not reach oversaturation of the measurement unit in full sunlight (already done). Calibrate the sensor using simultaneous irradiance measurements of a weather station. Correct for the temperature dependency of the measurement (in the cold lab). Price: CHF 16.95
+    - Adafruit TSL2591 - High Dynamic Range Digital Light Sensor, [Datasheet](https://cdn-shop.adafruit.com/datasheets/TSL25911_Datasheet_EN_v1.pdf). Next steps: Oversaturate the sensor by placing it perpendicularly to the sunbeam to get the highest measurable value (full spectrum and IR) (already done). Test how many layers of obscuring are needed to not reach oversaturation of the measurement unit in full sunlight (already done). Calibrate the sensor using simultaneous irradiance measurements of a weather station. Correct for the temperature dependency of the measurement (in the cold lab? How is it possible to have the exact same light source inside the lab and outside -> build a black box with a hole for a light?). Price: CHF 16.95
 
 * ✘ Sensors not approved:
    - BH1750 Ambient Light sensor: measures only illuminance (Lux). It is not possible to derive irradiance from illuminance. Price: $6.00
