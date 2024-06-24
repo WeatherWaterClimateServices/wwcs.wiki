@@ -6,5 +6,6 @@
    1. [Server Installation](server_install)
    2. [Station Assembly](station_assembly)
    3. [Sensors](sensors)
+   4. [Arduino sketch of sensors](arduino_sketch_of_sensors)
 4. [News](news)
 5. [Contributing](contributing)
