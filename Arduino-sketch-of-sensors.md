@@ -1,0 +1,1 @@
+This page includes the code for the new sensors, some problems and bugs encountered and general information relative to the programming of the weather station.
