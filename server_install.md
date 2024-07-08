@@ -190,16 +190,15 @@ The database engine that we use is [MariaDB](https://mariadb.org/), a fork of My
     * create the databases with `mysql -u root -p < 0000_init.sql` (from the ServerSetup/MySQL folder)
     * apply the database updates available in the same folder, in order: `mysql -u root -p < 0001_climavue50.sql` etc.
     * create the *observer* user: `mysql -u root -e "CREATE USER 'observer'@'localhost' IDENTIFIED BY 'CaCHTajSQL21.';"`
-    * grant the necessary privileges to the *wwcs* user on the *wwcs* database: `mysql -u root -e 'GRANT INSERT, UPDATE, DELETE, SELECT on wwcs.* TO 'wwcs'@'localhost' WITH GRANT OPTION;'`
+    * grant the necessary privileges to the *wwcs* user on the different databases: 
+    * ```mysql -u root -e 'GRANT INSERT, UPDATE, DELETE, SELECT on wwcs.* TO 'wwcs'@'localhost' WITH GRANT OPTION;```
     * grant the necessary privileges to the *observer* user on the *wwcs* database: `mysql -u root -e 'GRANT SELECT on wwcs.* TO 'observer'@'localhost' WITH GRANT OPTION;'`
     * you can check that everything went well by running `mysql wwcs -u wwcs -p -e 'show tables;'` (you will be prompted for the *wwcs* user database password)
- 3. Set php database credentials
-    * edit the file php-fpm configuration file */etc/nginx/fastcgi.conf*
-        * uncomment the lines containing the placeholders for the database credentials (two lines define the WWCS_username and the WWCS_passwd environment variables)
-        * write the wwcs database user (*wwcs*) and password to replace the placeholders (don't forget to keep the semi-column at the end of the line!)
-    * For cron jobs running php (such as for parsing the submitted data), you need to export the variables before calling php:`export WWCS_username="XXX"; export WWCS_passwd="XXX"; /usr/bin/php -f /var/www/html/parse_data.php`
  4. Create a view command for the Machines table so that it automatically concatenates the different loggers that have been operating on a specific site: 
+
 ```
+use Machines;
+
 CREATE OR REPLACE VIEW v_machineobs AS
 SELECT
     D.siteID,
