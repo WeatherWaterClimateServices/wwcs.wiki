@@ -195,8 +195,7 @@ The database engine that we use is [MariaDB](https://mariadb.org/), a fork of My
     * grant the necessary privileges to the *observer* user on the *wwcs* database: `mysql -u root -e 'GRANT SELECT on wwcs.* TO 'observer'@'localhost' WITH GRANT OPTION;'`
     * you can check that everything went well by running `mysql wwcs -u wwcs -p -e 'show tables;'` (you will be prompted for the *wwcs* user database password)
  4. Create a view command for the Machines table so that it automatically concatenates the different loggers that have been operating on a specific site: 
-
-```
+* Install the view v_machineobs ```
 use Machines;
 CREATE OR REPLACE VIEW v_machineobs AS
 SELECT
