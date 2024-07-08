@@ -191,15 +191,13 @@ The database engine that we use is [MariaDB](https://mariadb.org/), a fork of My
     * apply the database updates available in the same folder, in order: `mysql -u root -p < 0001_climavue50.sql` etc.
     * create the *observer* user: `mysql -u root -e "CREATE USER 'observer'@'localhost' IDENTIFIED BY 'CaCHTajSQL21.';"`
     * grant the necessary privileges to the *wwcs* user on the different databases: 
-    * ```mysql -u root -e 'GRANT INSERT, UPDATE, DELETE, SELECT on Machines.* TO 'wwcs'@'localhost' WITH GRANT OPTION; mysql -u root -e 'GRANT INSERT, UPDATE, DELETE, SELECT on SitesHumans.* TO 'wwcs'@'localhost' WITH GRANT OPTION; mysql -u root -e 'GRANT INSERT, UPDATE, DELETE, SELECT on WWCServices.* TO 'wwcs'@'localhost' WITH GRANT OPTION;
- ```
+    * ```mysql -u root -e 'GRANT INSERT, UPDATE, DELETE, SELECT on Machines.* TO 'wwcs'@'localhost' WITH GRANT OPTION;' mysql -u root -e 'GRANT INSERT, UPDATE, DELETE, SELECT on SitesHumans.* TO 'wwcs'@'localhost' WITH GRANT OPTION;' mysql -u root -e 'GRANT INSERT, UPDATE, DELETE, SELECT on WWCServices.* TO 'wwcs'@'localhost' WITH GRANT OPTION;'```
     * grant the necessary privileges to the *observer* user on the *wwcs* database: `mysql -u root -e 'GRANT SELECT on wwcs.* TO 'observer'@'localhost' WITH GRANT OPTION;'`
     * you can check that everything went well by running `mysql wwcs -u wwcs -p -e 'show tables;'` (you will be prompted for the *wwcs* user database password)
  4. Create a view command for the Machines table so that it automatically concatenates the different loggers that have been operating on a specific site: 
 
 ```
 use Machines;
-
 CREATE OR REPLACE VIEW v_machineobs AS
 SELECT
     D.siteID,
