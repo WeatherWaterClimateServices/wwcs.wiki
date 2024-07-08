@@ -278,11 +278,8 @@ A series of APIs are needed to manage the data transfer of the low-cost stations
 
 A number of python libraries are required to operate the APIs. Make sure that 'python3' is already installed (previous step, WWCS deployment). 
 
-Call the following installation of packages (should be included into a virtual environment in the future): 
-
-```
-pip install -r requirements.txt
-```
+Call the following installation of packages (should be included into a virtual environment in the future): ```sudo apt install gunicorn; 
+sudo pip3 install -r requirements.txt```
 
 After that, to deploy the APIs, follow the next steps: 
 
