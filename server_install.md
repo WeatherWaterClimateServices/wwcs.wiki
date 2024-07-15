@@ -338,7 +338,7 @@ packages <- names(lockfile$Packages)
 r <- paste0('\"', paste(packages, collapse = '\", \"'), '\"')
 cat(r, file = 'packages.txt')"
 ```
-* Store packages into an enironment variable `packages=$(cat packages.txt)`
+* Store packages into an enironment variable `packages=$(cat packages.txt)
 * Install all packages using the binary files 
 ```Rscript -e "install.packages(c($packages), 
    destdir = '/usr/local/lib/R/site-library', HTTPUserAgent = sprintf(
