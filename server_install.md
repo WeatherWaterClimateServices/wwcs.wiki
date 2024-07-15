@@ -280,7 +280,7 @@ Using the post-processed forecast a number of service applications are available
 We want to install the r-base packages and a few additional libraries and finally [R-Studio Server](https://posit.co/products/open-source/rstudio-server/):
  1. In order to get RStudio, you need to add another repository to the system:
     * Install two helper packages: `sudo apt install --no-install-recommends software-properties-common dirmngr`
-    * Get the repository key that is used to sign the packages and add it to the system: `wget -qO- https://cloud.r-project.org/bin/linux/ubuntu/marutter_pubkey.asc | gpg --dearmor > /etc/apt/trusted.gpg.d/cran_ubuntu.gpg`
+    * Get the repository key that is used to sign the packages and add it to the system: `sudo wget -qO- https://cloud.r-project.org/bin/linux/ubuntu/marutter_pubkey.asc | gpg --dearmor > /etc/apt/trusted.gpg.d/cran_ubuntu.gpg`
     * Add the repository to the list of known repositories `sudo sh -c 'echo "deb [arch=amd64 signed-by=/etc/apt/trusted.gpg.d/cran_ubuntu.gpg] http://cran.rstudio.com/bin/linux/ubuntu jammy-cran40/" > /etc/apt/sources.list.d/cran_ubuntu.list'`
     * Get the list of packages provided by this new repository `sudo apt update`
  2. Now add the necessary base packages for R:
@@ -288,7 +288,7 @@ We want to install the r-base packages and a few additional libraries and finall
     * Other system dependencies `apt -y install libcurl4-gnutls-dev libxml2-dev libssl-dev libudunits2-dev`
     * The [gdal](https://en.wikipedia.org/wiki/GDAL) libraries `apt -y install gdal-bin libgdal-dev`
  3. Finally, install R-Studio Server
-    * Get the package `wget https://download2.rstudio.org/server/jammy/amd64/rstudio-server-2022.12.0-353-amd64.deb`
+    * Get the package `sudo wget https://download2.rstudio.org/server/jammy/amd64/rstudio-server-2022.12.0-353-amd64.deb`
     * Manually install the package `sudo dpkg -i rstudio-server-2022.12.0-353-amd64.deb`
 
 
@@ -296,8 +296,8 @@ We want to install the r-base packages and a few additional libraries and finall
 
 In order to run R-Shiny server, it is necessary to get it, install it and configure it properly:
  1. Get and install the package
-    * Get the R-Shiny server package: `wget https://download3.rstudio.org/ubuntu-18.04/x86_64/shiny-server-1.5.20.1002-amd64.deb`
-    * Install the package: `sudo dpkg -i shiny-server-1.5.20.1002-amd64.deb`
+    * Get the R-Shiny server package: `sudo wget https://download3.rstudio.org/ubuntu-18.04/x86_64/shiny-server-1.5.22.1017-amd64.deb`
+    * Install the package: `sudo dpkg -i shiny-server-1.5.22.1017-amd64.deb`
  2. Prepare a new group for R-Shiny apps
     * Create a new group for *R-Shiny* apps: `sudo groupadd shiny-apps`
     * Add the existing user *shiny* to this new group: `sudo usermod -aG shiny-apps shiny`
