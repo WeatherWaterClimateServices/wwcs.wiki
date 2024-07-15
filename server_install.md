@@ -52,7 +52,7 @@ This only applies to virtualized systems, such as when running within [VirtualBo
 
 </summary>
 
- If running on VirtualBox (for example for testing), you have to configure port forwarding in order to be able to ssh to your virtual system. Depending on if your are using VirtualBox's GUI or from the command line, this is done differently. When running on Ubuntu you have to make sure that the native kernel for virtual machines is not running. Otherwise it has to be switched off with \\\`sudo rmmod kvm_intel kvm\\\`. To make sure that this change is permanent add "blacklist kvm-intel" to the following line to the file \\\` \\\`/etc/modprobe.d/blacklist.conf\\\`.
+ If running on VirtualBox (for example for testing), you have to configure port forwarding in order to be able to ssh to your virtual system. Depending on if your are using VirtualBox's GUI or from the command line, this is done differently. When running on Ubuntu you have to make sure that the native kernel for virtual machines is not running. Otherwise it has to be switched off with \\\\\\\\\\\\\\\`sudo rmmod kvm_intel kvm\\\\\\\\\\\\\\\`. To make sure that this change is permanent add "blacklist kvm-intel" to the following line to the file \\\\\\\\\\\\\\\` \\\\\\\\\\\\\\\`/etc/modprobe.d/blacklist.conf\\\\\\\\\\\\\\\`.
 
 ### From the Graphical User Interface:
 
@@ -345,35 +345,42 @@ In order to run R-Shiny server, it is necessary to get it, install it and config
 
 ## Install required all base libraries, R and Python packages
 
-* The following system librarieries are required for the WWCS `apt-get install curl libudunits2-dev cdo netcdf-bin libeccodes-tools gdal-bin libgdal-dev`
-* Go to the source directory of WWCS-MeteoSwiss for the installation of R and Python packages
-* Store the R-packages into an enironment variable `packages=$(cat requirements_R.txt)`
-* Install all packages using the binary files `Rscript -e "install.packages(c($packages), destdir = '/usr/local/lib/R/site-library', HTTPUserAgent = sprintf( 'R/%s R (%s)', getRversion(), paste( getRversion(), R.version['platform'], R.version['arch'], R.version['os'] )), repos = c(CRAN = 'https://packagemanager.posit.co/cran/__linux__/jammy/latest'))"`
-* For python, simply run `sudo pip3 install -r requirements_python.txt`
+1. The following system librarieries are required for the WWCS `apt-get install curl libudunits2-dev cdo netcdf-bin libeccodes-tools gdal-bin libgdal-dev`
+2. For the installation of R and python packages g o to the source directory of WWCS-MeteoSwiss for the installation of R and Python packages `${USER}/src/wwcs/ServerBackend/WWCS-MeteoSwiss`
+3. Installation of R-packages
+   * Store the R-packages into an enironment variable `packages=$(cat requirements_R.txt)`
+   * Install all packages using the binary files `Rscript -e "install.packages(c($packages), destdir = '/usr/local/lib/R/site-library', HTTPUserAgent = sprintf( 'R/%s R (%s)', getRversion(), paste( getRversion(), R.version['platform'], R.version['arch'], R.version['os'] )), repos = c(CRAN = 'https://packagemanager.posit.co/cran/__linux__/jammy/latest'))"`
+4. For python, simply run `sudo pip3 install -r requirements_python.txt`
 
 ## Deploy WWCS Applications
 
 The following steps deploy the shiny applications and prepare their external files
 
-* Create the folder /opt/shiny-server/ if this does not yet exist `mkdir -p /opt/shiny-server/`
-* Copy the WWCS-MeteoSwiss `cp -r ../WWCS-MeteoSwiss /opt/shiny-server/; cd /opt/shiny-server/WWCS-MeteoSwiss`
-* Link wwcs projects to shiny-server folder `for wwc in "${wwcs[@]}"; do if [ -L /srv/shiny-server/$wwc ]; then rm /srv/shiny-server/$wwc fi ln -s /opt/shiny-server/$wwc/ /srv/shiny-server/$wwc done`
-* Inside the configuration file 'config.yaml' different parameters for the WWCS application are defined. It is important to define these first before running the following steps preparing the external data for the WWCS.
-* Prepare geographic boundary data for the defined country in 'config.yaml' \```mkdir -p /opt/shiny-server/WWCS-MeteoSwiss/boundaries`` and then run`` Rscript -e "source('prepare_country_data.R')"\`
-* Next, the digital elevation data (SRTM3) for the selected country has to be retrieved. This process will take considerable amount of time and requires a minimum amount of 8 GB of RAM `python3 /opt/shiny-server/WWCS-MeteoSwiss/dashboard/CRON/gEMOS/prepare_topo_descriptors.py`
-* Deploy weather icons required for the meteogram (currently those from MeteoSwiss hosted, but has to be removed if made public) `unzip weather_icons.zip -d /opt/shiny-server/WWCS-MeteoSwiss/appdata/`
-* Store ECMWF key in home directory (currently one from MeteoSwiss is required, can become obsolete if only the open-source channel is used in the future (can not be done as root). \``echo '{ "url" : "https://api.ecmwf.int/v1", "key" : "4749b3a09e45c432b05a705f151e3d6d", "email" : "omar.bellprat@meteoswiss.ch" }' > ${USER}/.ecmwfapirc`
-* Finally, the cronjobs to perform the automatic service calculations have to be installed, by running `crontab -e` and installing the following lines. **Note:** The key process is the cronjob_emos, which is launched at an approximate time when the ECMWF predictions starting at 00:00 become available (around 8 am UTC). The hour when it should be launched would hence vary depending what the local time is. 
+1. Link WWCS shiny applications folders
+   * Create the folder /opt/shiny-server/ if this does not exist `mkdir -p /opt/shiny-server/`
+   * Copy the WWCS-MeteoSwiss `cp -r ../WWCS-MeteoSwiss /opt/shiny-server/; cd /opt/shiny-server/WWCS-MeteoSwiss`
+   * Link wwcs projects to shiny-server folder. Define first in an environment variable in the shell which services should be served `wwcs=("dashboard" "ews" "api" "harvest" "home" "irrigation" "planting" "status")` . 
+   * Then link the those into the shiny-server environment folder `for wwc in "${wwcs[@]}"; do if [ -L /srv/shiny-server/$wwc ]; then rm /srv/shiny-server/$wwc fi ln -s /opt/shiny-server/$wwc/ /srv/shiny-server/$wwc done`
+2. After deploying the WWCS applications you need to specificy the configuration file **'config.yaml'** which is in the parent directory /opt/shiny-server/WWCS-MeteoSwiss. Here different parameters for the WWCS application are defined and it is critical to set these first before running the following steps preparing the external data for the WWCS.
+3. Prepare geographic boundary data for the defined country in 'config.yaml'. 
+   * Create first the boundary and application folder `mkdir -p /opt/shiny-server/WWCS-MeteoSwiss/boundaries; mkdir -p /opt/shiny-server/WWCS-MeteoSwiss/appdata` 
+   * Then run the preparation script `Rscript -e "source('prepare_country_data.R')"`
+4. Next, the digital elevation data (SRTM3) for the selected country has to be retrieved. This process will take considerable amount of time and requires a minimum amount of 8 GB of RAM 
+   * Execute the following script to prepare the topographic descriptors `python3 /opt/shiny-server/WWCS-MeteoSwiss/dashboard/CRON/gEMOS/prepare_topo_descriptors.py`
+5. Further external files are the weather icons for the meteogram (currently those from MeteoSwiss hosted, but has to be removed if made public) 
+   * Unzip these into the application data folder `unzip weather_icons.zip -d /opt/shiny-server/WWCS-MeteoSwiss/appdata/`
+6. Store ECMWF key in home directory (currently one from MeteoSwiss is required, can become obsolete if only the open-source channel is used in the future (can not be done as root). \``echo '{ "url" : "https://api.ecmwf.int/v1", "key" : "4749b3a09e45c432b05a705f151e3d6d", "email" : "omar.bellprat@meteoswiss.ch" }' > ${USER}/.ecmwfapirc`
+7. Finally, the cronjobs to perform the automatic service calculations have to be installed, by running `crontab -e` and installing the following lines. **Note:** The key process is the cronjob_emos, which is launched at an approximate time when the ECMWF predictions starting at 00:00 become available (around 8 am UTC). The hour when it should be launched would hence vary depending what the local time is.
 
-  ```shell
-  echo "0 14 * * * /srv/shiny-server/dashboard/CRON/cronjob_emos.sh > /dev/null" >> mycron
-  echo "10 * * * * /srv/shiny-server/dashboard/CRON/cronjob_wwcs_data.sh > /dev/null" >> mycron
-  echo "0 23 * * * /srv/shiny-server/planting/CRON/cronjob_plantharvest.sh > /dev/null" >> mycron
-  echo "0 1 * * * /srv/shiny-server/wwcs-irrigation/CRON/cronjob_irrigation.sh > /dev/null" >> mycron
-  
-  ```
+   ```shell
+   echo "0 14 * * * /srv/shiny-server/dashboard/CRON/cronjob_emos.sh > /dev/null" >> mycron
+   echo "10 * * * * /srv/shiny-server/dashboard/CRON/cronjob_wwcs_data.sh > /dev/null" >> mycron
+   echo "0 23 * * * /srv/shiny-server/planting/CRON/cronjob_plantharvest.sh > /dev/null" >> mycron
+   echo "0 1 * * * /srv/shiny-server/wwcs-irrigation/CRON/cronjob_irrigation.sh > /dev/null" >> mycron
+   
+   ```
 
-After the installation, the script "cronjob_emos.sh" will download the forecast information. By default this will retrive the forecast information of the last 30 days which may take multiple days to retrieve to the ECMWF queuing system. You have to check if all cronjobs run through without an error to ensure that the individual service can run. **Note:** A useful and light weight tool to monitor the cronjobs is https://healthchecks.io/ which allows to add a ping to each cronjob and have an e-mail trigger as well as an overview page to manage the jobs. 
+After the installation, the script "cronjob_emos.sh" will download the forecast information. By default this will retrive the forecast information of the last 30 days which may take multiple days to retrieve to the ECMWF queuing system. You have to check if all cronjobs run through without an error to ensure that the individual service can run. **Note:** A useful and light weight tool to monitor the cronjobs is https://healthchecks.io/ which allows to add a ping to each cronjob and have an e-mail trigger as well as an overview page to manage the jobs.
 
 ## Nginx page forwarding for direct access
 
