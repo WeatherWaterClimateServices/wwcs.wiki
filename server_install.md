@@ -342,10 +342,11 @@ r <- paste0('\"', paste(packages, collapse = '\", \"'), '\"');
 cat(r, file = 'packages.txt')"
 ```
 
-* Store packages into an enironment variable `packages=$(cat packages.txt)
+* Store packages into an enironment variable `packages=$(cat packages.txt)`
 * Install all packages using the binary files 
 ```Rscript -e "install.packages(c($packages), 
-   destdir = '/usr/local/lib/R/site-library', HTTPUserAgent = sprintf(
+   destdir = '/usr/local/lib/R/site-library', 
+   HTTPUserAgent = sprintf(
    "R/%s R (%s)", 
    getRversion(), 
    paste(
@@ -353,8 +354,8 @@ cat(r, file = 'packages.txt')"
      R.version["platform"], 
      R.version["arch"], 
      R.version["os"]
-   )
- ), repos = c(CRAN = "https://packagemanager.posit.co/cran/__linux__/jammy/latest"))"
+      )), 
+   repos = c(CRAN = "https://packagemanager.posit.co/cran/__linux__/jammy/latest"))"
 ```
 
 
