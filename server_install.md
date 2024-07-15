@@ -331,15 +331,17 @@ done`
 
 
 * Installing all required R-packages from renv.lock file of each project. First install jsonlite `Rscript -e "install.packages('jsonlite')`. 
-* Write all dependend packages into the packages.txt (work around, since renv::restore() did not work) `Rscript -e "
+* Write all dependend packages into the packages.txt (work around, since renv::restore() did not work) ```Rscript -e "
 library(jsonlite)
 lockfile <- fromJSON('renv.lock')
 packages <- names(lockfile$Packages)
 r <- paste0('\"', paste(packages, collapse = '\", \"'), '\"')
-cat(r, file = 'packages.txt')
-`
+cat(r, file = 'packages.txt')"
+```
 * Store packages into an enironment variable `packages=$(cat packages.txt)`
-* Install all packages using the binary files `Rscript -e "install.packages(c($packages), destdir = '/usr/local/lib/R/site-library', HTTPUserAgent = sprintf(
+* Install all packages using the binary files 
+```Rscript -e "install.packages(c($packages), 
+   destdir = '/usr/local/lib/R/site-library', HTTPUserAgent = sprintf(
    "R/%s R (%s)", 
    getRversion(), 
    paste(
@@ -349,8 +351,7 @@ cat(r, file = 'packages.txt')
      R.version["os"]
    )
  ), repos = c(CRAN = "https://packagemanager.posit.co/cran/__linux__/jammy/latest"))"
-
-
+```
 
 
 The scripts performs the following tasks: 
