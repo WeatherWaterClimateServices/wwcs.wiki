@@ -317,13 +317,41 @@ In order to run R-Shiny server, it is necessary to get it, install it and config
 
 ## Deploy WWCS Applications 
 
-The installation requires running an insaller script as root. 
+The following steps deploy the shiny applications and prepare their external files
 
-```
-sudo chmod a+x setup_wwcs.sh
-sudo ./setup_wwcs.sh
+* Create the folder /opt/shiny-server/ if this does not yet exist `mkdir -p /opt/shiny-server/`
+* Copy the WWCS-MeteoSwiss folder to /opt/shiny-server/ `cp -r ../WWCS-MeteoSwiss /opt/shiny-server/; 
+cd /opt/shiny-server/WWCS-MeteoSwiss`
+* Link wwcs projects to shiny-server folder `for wwc in "${wwcs[@]}"; do
+    if [ -L /srv/shiny-server/$wwc ]; then
+        rm /srv/shiny-server/$wwc
+    fi
+    ln -s /opt/shiny-server/$wwc/ /srv/shiny-server/$wwc
+done`
 
-```
+
+* Installing all required R-packages from renv.lock file of each project. First install jsonlite `Rscript -e "install.packages('jsonlite')`. 
+* Write all dependend packages into the packages.txt (work around, since renv::restore() did not work) `Rscript -e "
+library(jsonlite)
+lockfile <- fromJSON('renv.lock')
+packages <- names(lockfile$Packages)
+r <- paste0('\"', paste(packages, collapse = '\", \"'), '\"')
+cat(r, file = 'packages.txt')
+`
+* Store packages into an enironment variable `packages=$(cat packages.txt)`
+* Install all packages using the binary files `Rscript -e "install.packages(c($packages), destdir = '/usr/local/lib/R/site-library', HTTPUserAgent = sprintf(
+   "R/%s R (%s)", 
+   getRversion(), 
+   paste(
+     getRversion(), 
+     R.version["platform"], 
+     R.version["arch"], 
+     R.version["os"]
+   )
+ ), repos = c(CRAN = "https://packagemanager.posit.co/cran/__linux__/jammy/latest"))"
+
+
+
 
 The scripts performs the following tasks: 
 
