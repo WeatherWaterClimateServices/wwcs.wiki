@@ -362,13 +362,9 @@ The following steps deploy the shiny applications and prepare their external fil
    * Link wwcs projects to shiny-server folder. Define first in an environment variable in the shell which services should be served `wwcs=("dashboard" "ews" "api" "harvest" "home" "irrigation" "planting" "status")` . 
    * Then link the those into the shiny-server environment folder `for wwc in "${wwcs[@]}"; do if [ -L /srv/shiny-server/$wwc ]; then rm /srv/shiny-server/$wwc fi ln -s /opt/shiny-server/$wwc/ /srv/shiny-server/$wwc done`
 2. After deploying the WWCS applications you need to specificy the configuration file **'config.yaml'** which is in the parent directory /opt/shiny-server/WWCS-MeteoSwiss. Here different parameters for the WWCS application are defined and it is critical to set these first before running the following steps preparing the external data for the WWCS.
-3. Prepare geographic boundary data for the defined country in 'config.yaml'. 
-   * Create first the boundary and application folder `mkdir -p /opt/shiny-server/WWCS-MeteoSwiss/boundaries; mkdir -p /opt/shiny-server/WWCS-MeteoSwiss/appdata` 
-   * Then run the preparation script `Rscript -e "source('prepare_country_data.R')"`
-4. Next, the digital elevation data (SRTM3) for the selected country has to be retrieved. This process will take considerable amount of time and requires a minimum amount of 8 GB of RAM 
-   * Execute the following script to prepare the topographic descriptors `python3 /opt/shiny-server/WWCS-MeteoSwiss/dashboard/CRON/gEMOS/prepare_topo_descriptors.py`
-5. Further external files are the weather icons for the meteogram (currently those from MeteoSwiss hosted, but has to be removed if made public) 
-   * Unzip these into the application data folder `unzip weather_icons.zip -d /opt/shiny-server/WWCS-MeteoSwiss/appdata/`
+3. Prepare geographic boundary data for the defined country in 'config.yaml'. Create first the boundary and application folder `mkdir -p /opt/shiny-server/WWCS-MeteoSwiss/boundaries; mkdir -p /opt/shiny-server/WWCS-MeteoSwiss/appdata`. Then run the preparation script `Rscript -e "source('prepare_country_data.R')"`
+4. Next, the digital elevation data (SRTM3) for the selected country has to be retrieved. This process will take considerable amount of time and requires a minimum amount of 8 GB of RAM. Execute the following script to prepare the topographic descriptors `python3 /opt/shiny-server/WWCS-MeteoSwiss/dashboard/CRON/gEMOS/prepare_topo_descriptors.py`
+5. Further external files are the weather icons for the meteogram (currently those from MeteoSwiss hosted, but has to be removed if made public) Unzip these into the application data folder `unzip weather_icons.zip -d /opt/shiny-server/WWCS-MeteoSwiss/appdata/`
 6. Store ECMWF key in home directory (currently one from MeteoSwiss is required, can become obsolete if only the open-source channel is used in the future (can not be done as root). \``echo '{ "url" : "https://api.ecmwf.int/v1", "key" : "4749b3a09e45c432b05a705f151e3d6d", "email" : "omar.bellprat@meteoswiss.ch" }' > ${USER}/.ecmwfapirc`
 7. Finally, the cronjobs to perform the automatic service calculations have to be installed, by running `crontab -e` and installing the following lines. **Note:** The key process is the cronjob_emos, which is launched at an approximate time when the ECMWF predictions starting at 00:00 become available (around 8 am UTC). The hour when it should be launched would hence vary depending what the local time is.
 
@@ -379,7 +375,6 @@ The following steps deploy the shiny applications and prepare their external fil
    echo "0 1 * * * /srv/shiny-server/wwcs-irrigation/CRON/cronjob_irrigation.sh > /dev/null" >> mycron
    
    ```
-
 After the installation, the script "cronjob_emos.sh" will download the forecast information. By default this will retrive the forecast information of the last 30 days which may take multiple days to retrieve to the ECMWF queuing system. You have to check if all cronjobs run through without an error to ensure that the individual service can run. **Note:** A useful and light weight tool to monitor the cronjobs is https://healthchecks.io/ which allows to add a ping to each cronjob and have an e-mail trigger as well as an overview page to manage the jobs.
 
 ## Nginx page forwarding for direct access
