@@ -10,7 +10,8 @@ When performing the distribution installation, there is no need to install any s
 
 <details>
 <summary>Some packages that are optional but can make your life easier</summary>
-The following packages are not strictly necessary but provide a better user experience when working on the system.
+
+ The following packages are not strictly necessary but provide a better user experience when working on the system.
 
 ```
 apt install joe
@@ -51,8 +52,7 @@ FONTSIZE="16x32"
 This only applies to virtualized systems, such as when running within [VirtualBox](https://www.virtualbox.org/)
 
 </summary>
-
- If running on VirtualBox (for example for testing), you have to configure port forwarding in order to be able to ssh to your virtual system. Depending on if your are using VirtualBox's GUI or from the command line, this is done differently. When running on Ubuntu you have to make sure that the native kernel for virtual machines is not running. Otherwise it has to be switched off with \\\\\\\\\\\\\\\`sudo rmmod kvm_intel kvm\\\\\\\\\\\\\\\`. To make sure that this change is permanent add "blacklist kvm-intel" to the following line to the file \\\\\\\\\\\\\\\` \\\\\\\\\\\\\\\`/etc/modprobe.d/blacklist.conf\\\\\\\\\\\\\\\`.
+If running on VirtualBox (for example for testing), you have to configure port forwarding in order to be able to ssh to your virtual system. Depending on if your are using VirtualBox's GUI or from the command line, this is done differently. When running on Ubuntu you have to make sure that the native kernel for virtual machines is not running. Otherwise it has to be switched off with \\\\\\\\\\\\\\\`sudo rmmod kvm_intel kvm\\\\\\\\\\\\\\\`. To make sure that this change is permanent add "blacklist kvm-intel" to the following line to the file \\\\\\\\\\\\\\\` \\\\\\\\\\\\\\\`/etc/modprobe.d/blacklist.conf\\\\\\\\\\\\\\\`.
 
 ### From the Graphical User Interface:
 
@@ -187,8 +187,7 @@ Nginx must first be installed and then configured:
 
 <details>
 <summary>Toubleshooting php installation</summary>
-
- Unfortunately, php is not as well integrated into Nginx as it is into Apache (as by design Nginx tries to remain slimer). This can lead to some issues when configuring php to work with Nginx. Here are some of the steps to check what could be wrong:
+Unfortunately, php is not as well integrated into Nginx as it is into Apache (as by design Nginx tries to remain slimer). This can lead to some issues when configuring php to work with Nginx. Here are some of the steps to check what could be wrong:
 
 * add the line `fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;` on top of file _/etc/nginx/fastcgi.conf_ if not already present (see the example file in the repository under _ServerSetup/nginx/fastcgi.conf_)
 * check that the path given in _/etc/nginx/conf.d/wwcs.conf_ as _fastcgi_pass_ is correct (ie check that the file exists)
@@ -306,7 +305,7 @@ After that, to deploy the APIs, follow the next steps:
 
 # Installation of WWCS applications
 
-This repository includes a set of routines to automatically retrieve and post-process observation data from the WWCS database and ECMWF forecasts. The data is then post-processed using a Ensemble Model Output Statistics (EMOS) approach using linear prediction of the observations using different model fields (see Rayjczak et al. 2022, to be submitted). The post-processing is also done at locations where there is no station using the global EMOS approach (gEMOS) including geospatial indicators such as topographic position index (TPI).
+This repository includes a set of routines to automatically retrieve and post-process observation data from the WWCS database and ECMWF forecasts. The data is then post-processed using a Ensemble Model Output Statistics (EMOS) approach using linear prediction of the observations using different model fields. The post-processing is also done at locations where there is no station using the global EMOS approach (gEMOS) including geospatial indicators such as topographic position index (TPI). The methodology is the same as operated by MeteoSwiss and introduced in 2024. 
 
 Using the post-processed forecast a number of service applications are available: 1) A forecasting dashboard that shows the post-processed forecasts and weather icons on these locations, 2) A platform for early warning of heat and cold waves, 3) A irrigation scheduler for crops and 4) A platform to inform planting and harvesting of potatoes and wheat. All applications can be accessed through the main page \`wwcs.tj/home'.
 
@@ -351,6 +350,7 @@ In order to run R-Shiny server, it is necessary to get it, install it and config
    * Store the R-packages into an enironment variable `packages=$(cat requirements_R.txt)`
    * Install all packages using the binary files `Rscript -e "install.packages(c($packages), destdir = '/usr/local/lib/R/site-library', HTTPUserAgent = sprintf( 'R/%s R (%s)', getRversion(), paste( getRversion(), R.version['platform'], R.version['arch'], R.version['os'] )), repos = c(CRAN = 'https://packagemanager.posit.co/cran/__linux__/jammy/latest'))"`
 4. For python, simply run `sudo pip3 install -r requirements_python.txt`
+   * If the installation of ecmwf client fails, try `pip install --upgrade setuptools`
 
 ## Deploy WWCS Applications
 
@@ -359,7 +359,7 @@ The following steps deploy the shiny applications and prepare their external fil
 1. Link WWCS shiny applications folders
    * Create the folder /opt/shiny-server/ if this does not exist `mkdir -p /opt/shiny-server/`
    * Copy the WWCS-MeteoSwiss `cp -r ../WWCS-MeteoSwiss /opt/shiny-server/; cd /opt/shiny-server/WWCS-MeteoSwiss`
-   * Link wwcs projects to shiny-server folder. Define first in an environment variable in the shell which services should be served `wwcs=("dashboard" "ews" "api" "harvest" "home" "irrigation" "planting" "status")` . 
+   * Link wwcs projects to shiny-server folder. Define first in an environment variable in the shell which services should be served `wwcs=("dashboard" "ews" "api" "harvest" "home" "irrigation" "planting" "status")` .
    * Then link the those into the shiny-server environment folder `for wwc in "${wwcs[@]}"; do if [ -L /srv/shiny-server/$wwc ]; then rm /srv/shiny-server/$wwc fi ln -s /opt/shiny-server/$wwc/ /srv/shiny-server/$wwc done`
 2. After deploying the WWCS applications you need to specificy the configuration file **'config.yaml'** which is in the parent directory /opt/shiny-server/WWCS-MeteoSwiss. Here different parameters for the WWCS application are defined and it is critical to set these first before running the following steps preparing the external data for the WWCS.
 3. Prepare geographic boundary data for the defined country in 'config.yaml'. Create first the boundary and application folder `mkdir -p /opt/shiny-server/WWCS-MeteoSwiss/boundaries; mkdir -p /opt/shiny-server/WWCS-MeteoSwiss/appdata`. Then run the preparation script `Rscript -e "source('prepare_country_data.R')"`
@@ -375,6 +375,7 @@ The following steps deploy the shiny applications and prepare their external fil
    echo "0 1 * * * /srv/shiny-server/wwcs-irrigation/CRON/cronjob_irrigation.sh > /dev/null" >> mycron
    
    ```
+
 After the installation, the script "cronjob_emos.sh" will download the forecast information. By default this will retrive the forecast information of the last 30 days which may take multiple days to retrieve to the ECMWF queuing system. You have to check if all cronjobs run through without an error to ensure that the individual service can run. **Note:** A useful and light weight tool to monitor the cronjobs is https://healthchecks.io/ which allows to add a ping to each cronjob and have an e-mail trigger as well as an overview page to manage the jobs.
 
 ## Nginx page forwarding for direct access
