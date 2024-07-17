@@ -7,3 +7,4 @@ Since the Lilygo T-SIM7000G board only has two 3V3 pins, three GND and one SCL a
 ![pins_small](uploads/ac6d1563feb3269a75a3e61e9d09bd55/pins_small.jpg){width=200 height=200px}
 
 Then, if you connect a 3V3 pin of the Lilygoboard to the busboard with a jumper wire, you can connect all the other sensors that need an input of 3.3V to the pins on the same line of the busboard. When everything is connected the result looks something like this:
+
