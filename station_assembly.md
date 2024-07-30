@@ -22,3 +22,5 @@ After considering these points, a relatively cheap solar panel has been chosen a
 This is the [one](https://www.reichelt.de/de/de/entwicklerboards-solarpanel-5-w-debo-solar-5w-p266039.html?r=1) that has been used for this project.
 
 If no 4W solar panel is available, it is also possible to use two 2W solar panels with a parallel connection.
+
+The cable ending of the solar panel has then been cut off to be able to solder the two wires to the wire connection provided with the Lilygo board, in order to be able to connect the solar panels to the solar panel port of the board.
