@@ -9,3 +9,13 @@ Since the Lilygo T-SIM7000G board only has two 3V3 pins, three GND and one SCL a
 Then, if you connect a 3V3 pin of the Lilygoboard to the busboard with a jumper wire, you can connect all the other sensors that need an input of 3.3V to the pins on the same line of the busboard. When everything is connected the result looks something like this:
 
 ![kabeln](uploads/2c59da6ab2df01a4ec0379d626c65317/kabeln.jpg){width=500 height=500px}
+
+## Solar panels
+
+To choose adequate solar panels for this project, the following points have been considered:
+
+- for the lilygo T-SIM7000G solar panels that have a voltage between 4.4V and 6V are recommended. If this voltage is exceeded, the board could suffer from damage (click [here](https://github.com/Xinyuan-LilyGO/LilyGO-T-SIM7000G) to see notes in README on the Github of the board).
+- the solar panels should have around 4W of power, to make the whole station work.
+- the solar panels should be sturdy, to be able to be fixed on the station and to resist environmental influences.
+
+After considering these points, relatively cheap solar panels have been purchased, that still looked trustworthy. 
