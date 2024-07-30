@@ -18,4 +18,7 @@ To choose adequate solar panels for this project, the following points have been
 - the solar panels should have around 4W of power, to make the whole station work.
 - the solar panels should be sturdy, to be able to be fixed on the station and to resist environmental influences.
 
-After considering these points, relatively cheap solar panels have been purchased, that still looked trustworthy. 
+After considering these points, a relatively cheap solar panel has been chosen and purchased, one that still looked trustworthy.
+This is the [one](https://www.reichelt.de/de/de/entwicklerboards-solarpanel-5-w-debo-solar-5w-p266039.html?r=1) that has been used for this project.
+
+If no 4W solar panel is available, it is also possible to use two 2W solar panels with a parallel connection.
