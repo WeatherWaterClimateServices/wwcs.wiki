@@ -10,8 +10,7 @@ When performing the distribution installation, there is no need to install any s
 
 <details>
 <summary>Some packages that are optional but can make your life easier</summary>
-
- The following packages are not strictly necessary but provide a better user experience when working on the system.
+The following packages are not strictly necessary but provide a better user experience when working on the system.
 
 ```
 apt install joe
@@ -52,7 +51,8 @@ FONTSIZE="16x32"
 This only applies to virtualized systems, such as when running within [VirtualBox](https://www.virtualbox.org/)
 
 </summary>
-If running on VirtualBox (for example for testing), you have to configure port forwarding in order to be able to ssh to your virtual system. Depending on if your are using VirtualBox's GUI or from the command line, this is done differently. When running on Ubuntu you have to make sure that the native kernel for virtual machines is not running. Otherwise it has to be switched off with \\\\\\\\\\\\\\\`sudo rmmod kvm_intel kvm\\\\\\\\\\\\\\\`. To make sure that this change is permanent add "blacklist kvm-intel" to the following line to the file \\\\\\\\\\\\\\\` \\\\\\\\\\\\\\\`/etc/modprobe.d/blacklist.conf\\\\\\\\\\\\\\\`.
+
+ If running on VirtualBox (for example for testing), you have to configure port forwarding in order to be able to ssh to your virtual system. Depending on if your are using VirtualBox's GUI or from the command line, this is done differently. When running on Ubuntu you have to make sure that the native kernel for virtual machines is not running. Otherwise it has to be switched off with \\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\`sudo rmmod kvm_intel kvm\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\`. To make sure that this change is permanent add "blacklist kvm-intel" to the following line to the file \\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\` \\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\`/etc/modprobe.d/blacklist.conf\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\`.
 
 ### From the Graphical User Interface:
 
@@ -143,7 +143,7 @@ By default, ssh authenticates users by logins and passwords. This leaves it open
    * edit (as sudo) the file _/etc/ssh/sshd_config_ and uncomment the line _#PasswordAuthentication yes_ and set it to _no_ so it becomes `PasswordAuthentication no`. If there is another entry at the end of the file that reads _PasswordAuthentication yes_, delete it.
    * restart the ssh dameon `sudo systemctl restart sshd`
 
-# Database, web server and php
+# Database and Web Server
 
 ## Cloning the project repository
 
@@ -170,57 +170,20 @@ Nginx must first be installed and then configured:
    * restart nginx to take it into account `sudo systemctl restart nginx`
    * if you later want to disable this site configuration file, simply change its extension such as `sudo mv wwcs.conf wwcs.dis`
    * Please note that on Debian derivatives, there are two additional sub-directories: _sites-available_ and _sites-enabled_. This is Debian's try to make Nginx's configuration more similar to Apache's. As this is not Nginx's native way of doing things and therefore could even get dropped in future releases, this is not the way we configure Nginx here.
-4. Install php
-   * by default, Ubuntu installs the Apache web server together with php. In order to avoid it, you have to request a specific version of php as well as php-fpm. The current, up-to-date php version provided with Ubuntu22 is version 8.1
-   * install the following packages: `sudo apt install php8.1 php8.1-common php8.1-cli php8.1-fpm php-common php8.1-opcache php8.1-readline php8.1-mbstring`
-   * you can check that php-fpm is running properly: `sudo systemctl status php*-fpm.service`
-5. Configure php-fpm (it is responsible for connecting nginx with php)
-   * copy the pool configuration file from the repository `cp /home/{user who cloned the repository}/src/wwcs/ServerSetup/php-fpm/wwcs.conf /etc/php/8.1/fpm/pool.d/wwcs.conf` (here assuming that you are using php-8.1)
-   * copy the _fastcgi.conf_ configuration file from the repository `cp /home/{user who cloned the repository}/src/wwcs/ServerSetup/nginx/fastcgi.conf /etc/nginx/`
-   * create the necessary groups and users: `sudo groupadd php_fpm_group` and `useradd -g php_fpm_group php_fpm_user` (the _www-data_ group and user should already have been created when installing nginx)
-   * test the configuration file with `nginx -t`
-   * restart nginx and php-fpm: `sudo systemctl restart nginx; sudo systemctl restart php*-fpm`
-6. Test the installation
-   * create a small php file with `sudo echo "<?php echo phpinfo();?>" > /var/www/html/info.php` and make sure that the group _www-data_ can read it
-   * in a browser, go to your server url and request _info.php_ (for example, _http://localhost:8080/info.php_ for a virtualized system) and you should get a full page of php information
-   * make sure you delete the _info.php_ file after you're done!
-
-<details>
-<summary>Toubleshooting php installation</summary>
-Unfortunately, php is not as well integrated into Nginx as it is into Apache (as by design Nginx tries to remain slimer). This can lead to some issues when configuring php to work with Nginx. Here are some of the steps to check what could be wrong:
-
-* add the line `fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;` on top of file _/etc/nginx/fastcgi.conf_ if not already present (see the example file in the repository under _ServerSetup/nginx/fastcgi.conf_)
-* check that the path given in _/etc/nginx/conf.d/wwcs.conf_ as _fastcgi_pass_ is correct (ie check that the file exists)
-* check the permission of files in your server root (it should be _/var/www/html_): the group _www-data_ should have read access
-* you can always test the nginx configuration for syntax errors with `nginx -t`
-* make sure there is no other site listening on the same ports (for example, the default site that does not enable php)
-* if something does not work, check the nginx log files at _/var/log/nginx/error.log_ and the php-fpm log files at _/var/log/php8.1-fpm.log_
-
-</details>
-
-<details>
-<summary>Updating php to versions not provided by Ubuntu</summary>
-
-Php is a critical piece of software (as it is directly exposed to the outside world) and therefore must be kept up to date, at least in terms of security updates. You can check the status of various php versions from the support point of view (both bug fixes and security updates) on [php.net](https://www.php.net/supported-versions.php). It is possible to install more recent versions of php than provided by Ubuntu by relying on a (here very well known) [ppa](https://launchpad.net/\~ondrej/+archive/ubuntu/php):
-
-* add some additional software: `sudo apt install software-properties-common`
-* add the ppa: `sudo add-apt-repository ppa:ondrej/php`
-
-</details>
+4. 
 
 ## MySQL configuration
 
-The database engine that we use is [MariaDB](https://mariadb.org/), a fork of MySQL. First, you have to install it together with the php packages that will enable php to interact with the database:
+The database engine that we use is [MariaDB](https://mariadb.org/), a fork of MySQL. 
 
 1. Install MariaDB
    * install mariadb-server: `sudo apt install mariadb-server`
-   * install the mysql plugin for php: `sudo apt install php-mysql`
    * secure the database: run `sudo mysql_secure_installation` and answer the questions (if you set a root password, do not forget to write it down somewhere!)
 2. Create the databasses and users
    * create the _wwcs_ user: `mysql -u root -e "CREATE USER 'wwcs'@'localhost' IDENTIFIED BY '{your wwcs password}';"`
    * create the databases with `mysql -u root -p < 0000_init.sql` (from the ServerSetup/MySQL folder)
    * apply the database updates available in the same folder, in order: `mysql -u root -p < 0001_climavue50.sql` etc.
-   * create the _observer_ user: `mysql -u root -e "CREATE USER 'observer'@'localhost' IDENTIFIED BY 'CaCHTajSQL21.';"`
+   * create the _observer_ user: `mysql -u root -e "CREATE USER 'observer'@'localhost' IDENTIFIED BY 'XXX-YOUR-PASSWORD-XXX';"`
    * grant the necessary privileges to the _wwcs_ user on the different databases:
    * `mysql -u root -e 'GRANT INSERT, UPDATE, DELETE, SELECT on Machines.* TO 'wwcs'@'localhost' WITH GRANT OPTION;' mysql -u root -e 'GRANT INSERT, UPDATE, DELETE, SELECT on SitesHumans.* TO 'wwcs'@'localhost' WITH GRANT OPTION;' mysql -u root -e 'GRANT INSERT, UPDATE, DELETE, SELECT on WWCServices.* TO 'wwcs'@'localhost' WITH GRANT OPTION;'`
    * grant the necessary privileges to the _observer_ user on the _wwcs_ database: `mysql -u root -e 'GRANT SELECT on wwcs.* TO 'observer'@'localhost' WITH GRANT OPTION;'`
@@ -247,32 +210,7 @@ When migrating a live system, it might make sense to perform the following steps
 * Dump only the data that is newer from a given ISO formatted date (here _2023-02-14_) from the existing database `mysqldump -u root --skip-lock-tables --single-transaction --where="received > '2023-02-14'" --no-create-info --insert-ignore wwcs | gzip > wwcs.sql.gz` (the '--insert-ignore' is here to prevent errors when reloading the same data)
 * Load this data into the new system as laid out in step (2)
 * put the new system online
-* (Omar: the database can only be migrated a second time when doing this step, since other tables e.g. metadata will have a conflict: duplicate of primary keys)
-
-</details>
-
-<details>
-<summary>Database credentials for Apache</summary>
-
-Apache is currently not used anymore by WWCS, these instructions are kept as an older system still relies on it. For Apache, the database credentials are not hard-coded but saved as environment variables in Apache's _envvars_ file:
-
-```
-export WWCS_username="XXX"
-export WWCS_passwd="XXX"
-```
-
-Then in the site's configuration, these variables are pushed to php (include the following within the _virtualhost_ definition):
-
-```
-setEnv WWCS_username ${WWCS_username}
-setEnv WWCS_passwd ${WWCS_passwd}
-```
-
-For cron jobs running php (such as for parsing the submitted data), you need to export the variables before calling php:
-
-```
-export WWCS_username="XXX"; export WWCS_passwd="XXX"; /usr/bin/php -f /var/www/html/parse_data.php
-```
+* (Omar: the database can only be migrated a second time when doing this step, since other tables e.g. metadata will have a 
 
 </details>
 
@@ -290,7 +228,7 @@ Debian configuration includes a systemd timer and a cron file that both renew th
 
 ## Deployment of Python APIs
 
-A series of APIs are needed to manage the data transfer of the low-cost stations (replacement of .php routines) and to exchange the information of the WWC Services. The scripts are stored in the folder 'wwcs/ServerBackend/IntoTheDB'.
+A series of APIs are needed to manage the data transfer of the low-cost stations  and to exchange the information of the WWC Services. The scripts are stored in the folder 'wwcs/ServerBackend/IntoTheDB'.
 
 A number of python libraries are required to operate the APIs. Fist, install 'python3' and pip for the package management `apt-get install python3 python3-pip`
 
@@ -305,7 +243,7 @@ After that, to deploy the APIs, follow the next steps:
 
 # Installation of WWCS applications
 
-This repository includes a set of routines to automatically retrieve and post-process observation data from the WWCS database and ECMWF forecasts. The data is then post-processed using a Ensemble Model Output Statistics (EMOS) approach using linear prediction of the observations using different model fields. The post-processing is also done at locations where there is no station using the global EMOS approach (gEMOS) including geospatial indicators such as topographic position index (TPI). The methodology is the same as operated by MeteoSwiss and introduced in 2024. 
+This repository includes a set of routines to automatically retrieve and post-process observation data from the WWCS database and ECMWF forecasts. The data is then post-processed using a Ensemble Model Output Statistics (EMOS) approach using linear prediction of the observations using different model fields. The post-processing is also done at locations where there is no station using the global EMOS approach (gEMOS) including geospatial indicators such as topographic position index (TPI). The methodology is the same as operated by MeteoSwiss and introduced in 2024.
 
 Using the post-processed forecast a number of service applications are available: 1) A forecasting dashboard that shows the post-processed forecasts and weather icons on these locations, 2) A platform for early warning of heat and cold waves, 3) A irrigation scheduler for crops and 4) A platform to inform planting and harvesting of potatoes and wheat. All applications can be accessed through the main page \`wwcs.tj/home'.
 
@@ -366,7 +304,7 @@ The following steps deploy the shiny applications and prepare their external fil
 4. Next, the digital elevation data (SRTM3) for the selected country has to be retrieved. This process will take considerable amount of time and requires a minimum amount of 8 GB of RAM. Execute the following script to prepare the topographic descriptors `python3 /opt/shiny-server/WWCS-MeteoSwiss/dashboard/CRON/gEMOS/prepare_topo_descriptors.py`
 5. Further external files are the weather icons for the meteogram (currently those from MeteoSwiss hosted, but has to be removed if made public) Unzip these into the application data folder `unzip weather_icons.zip -d /opt/shiny-server/WWCS-MeteoSwiss/appdata/`
 6. Store ECMWF key in home directory (currently one from MeteoSwiss is required, can become obsolete if only the open-source channel is used in the future (can not be done as root). \``echo '{ "url" : "https://api.ecmwf.int/v1", "key" : "4749b3a09e45c432b05a705f151e3d6d", "email" : "omar.bellprat@meteoswiss.ch" }' > ${USER}/.ecmwfapirc`
-7. Finally, the cronjobs to perform the automatic service calculations have to be installed, by running `crontab -e` and installing the following lines. **Note:** The key process is the cronjob_emos, which is launched at an approximate time when the ECMWF predictions starting at 00:00 become available (around 8 am UTC). The hour when it should be launched would hence vary depending what the local time is.
+7. Finally, the cronjobs to perform the automatic service calculations have to be installed, by running `crontab -e` and installing the following lines. **Note:** The key process is the cronjob_emos, which is launched at an approximate time when the ECMWF predictions starting at 00:00 become available (around 8 am UTC). The hour when it should be launched would hence vary depending what the local time is. The following hours refer to the time zone "Asia/Dushanbe" - change according your time zone. 
 
    ```shell
    echo "0 14 * * * /srv/shiny-server/dashboard/CRON/cronjob_emos.sh > /dev/null" >> mycron
