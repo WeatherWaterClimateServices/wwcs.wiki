@@ -10,7 +10,8 @@ When performing the distribution installation, there is no need to install any s
 
 <details>
 <summary>Some packages that are optional but can make your life easier</summary>
-The following packages are not strictly necessary but provide a better user experience when working on the system.
+
+ The following packages are not strictly necessary but provide a better user experience when working on the system.
 
 ```
 apt install joe
@@ -51,8 +52,7 @@ FONTSIZE="16x32"
 This only applies to virtualized systems, such as when running within [VirtualBox](https://www.virtualbox.org/)
 
 </summary>
-
- If running on VirtualBox (for example for testing), you have to configure port forwarding in order to be able to ssh to your virtual system. Depending on if your are using VirtualBox's GUI or from the command line, this is done differently. When running on Ubuntu you have to make sure that the native kernel for virtual machines is not running. Otherwise it has to be switched off with \\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\`sudo rmmod kvm_intel kvm\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\`. To make sure that this change is permanent add "blacklist kvm-intel" to the following line to the file \\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\` \\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\`/etc/modprobe.d/blacklist.conf\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\`.
+If running on VirtualBox (for example for testing), you have to configure port forwarding in order to be able to ssh to your virtual system. Depending on if your are using VirtualBox's GUI or from the command line, this is done differently. When running on Ubuntu you have to make sure that the native kernel for virtual machines is not running. Otherwise it has to be switched off with \\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\`sudo rmmod kvm_intel kvm\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\`. To make sure that this change is permanent add "blacklist kvm-intel" to the following line to the file \\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\` \\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\`/etc/modprobe.d/blacklist.conf\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\`.
 
 ### From the Graphical User Interface:
 
@@ -170,11 +170,10 @@ Nginx must first be installed and then configured:
    * restart nginx to take it into account `sudo systemctl restart nginx`
    * if you later want to disable this site configuration file, simply change its extension such as `sudo mv wwcs.conf wwcs.dis`
    * Please note that on Debian derivatives, there are two additional sub-directories: _sites-available_ and _sites-enabled_. This is Debian's try to make Nginx's configuration more similar to Apache's. As this is not Nginx's native way of doing things and therefore could even get dropped in future releases, this is not the way we configure Nginx here.
-4. 
 
 ## MySQL configuration
 
-The database engine that we use is [MariaDB](https://mariadb.org/), a fork of MySQL. 
+The database engine that we use is [MariaDB](https://mariadb.org/), a fork of MySQL.
 
 1. Install MariaDB
    * install mariadb-server: `sudo apt install mariadb-server`
@@ -210,7 +209,7 @@ When migrating a live system, it might make sense to perform the following steps
 * Dump only the data that is newer from a given ISO formatted date (here _2023-02-14_) from the existing database `mysqldump -u root --skip-lock-tables --single-transaction --where="received > '2023-02-14'" --no-create-info --insert-ignore wwcs | gzip > wwcs.sql.gz` (the '--insert-ignore' is here to prevent errors when reloading the same data)
 * Load this data into the new system as laid out in step (2)
 * put the new system online
-* (Omar: the database can only be migrated a second time when doing this step, since other tables e.g. metadata will have a 
+* (Omar: the database can only be migrated a second time when doing this step, since other tables e.g. metadata will have a
 
 </details>
 
@@ -228,7 +227,7 @@ Debian configuration includes a systemd timer and a cron file that both renew th
 
 ## Deployment of Python APIs
 
-A series of APIs are needed to manage the data transfer of the low-cost stations  and to exchange the information of the WWC Services. The scripts are stored in the folder 'wwcs/ServerBackend/IntoTheDB'.
+A series of APIs are needed to manage the data transfer of the low-cost stations and to exchange the information of the WWC Services. The scripts are stored in the folder 'wwcs/ServerBackend/IntoTheDB'.
 
 A number of python libraries are required to operate the APIs. Fist, install 'python3' and pip for the package management `apt-get install python3 python3-pip`
 
@@ -304,7 +303,7 @@ The following steps deploy the shiny applications and prepare their external fil
 4. Next, the digital elevation data (SRTM3) for the selected country has to be retrieved. This process will take considerable amount of time and requires a minimum amount of 8 GB of RAM. Execute the following script to prepare the topographic descriptors `python3 /opt/shiny-server/WWCS-MeteoSwiss/dashboard/CRON/gEMOS/prepare_topo_descriptors.py`
 5. Further external files are the weather icons for the meteogram (currently those from MeteoSwiss hosted, but has to be removed if made public) Unzip these into the application data folder `unzip weather_icons.zip -d /opt/shiny-server/WWCS-MeteoSwiss/appdata/`
 6. Store ECMWF key in home directory (currently one from MeteoSwiss is required, can become obsolete if only the open-source channel is used in the future (can not be done as root). \``echo '{ "url" : "https://api.ecmwf.int/v1", "key" : "4749b3a09e45c432b05a705f151e3d6d", "email" : "omar.bellprat@meteoswiss.ch" }' > ${USER}/.ecmwfapirc`
-7. Finally, the cronjobs to perform the automatic service calculations have to be installed, by running `crontab -e` and installing the following lines. **Note:** The key process is the cronjob_emos, which is launched at an approximate time when the ECMWF predictions starting at 00:00 become available (around 8 am UTC). The hour when it should be launched would hence vary depending what the local time is. The following hours refer to the time zone "Asia/Dushanbe" - change according your time zone. 
+7. Finally, the cronjobs to perform the automatic service calculations have to be installed, by running `crontab -e` and installing the following lines. **Note:** The key process is the cronjob_emos, which is launched at an approximate time when the ECMWF predictions starting at 00:00 become available (around 8 am UTC). The hour when it should be launched would hence vary depending what the local time is. The following hours refer to the time zone "Asia/Dushanbe" - change according your time zone.
 
    ```shell
    echo "0 14 * * * /srv/shiny-server/dashboard/CRON/cronjob_emos.sh > /dev/null" >> mycron
