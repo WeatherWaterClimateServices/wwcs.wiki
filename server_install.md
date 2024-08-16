@@ -240,6 +240,38 @@ After that, to deploy the APIs, follow the next steps:
 * Start the services individually e.g. `sudo systemctl start wwcsapi` and verify that it's has started properly `sudo systemctl status wwcsapi`. Otherwise check if all required libraries are installed.
 * Once the service is running call e.g. `sudo systemctl enable wwcsapi` to ensure that the service starts automatically if the server is rebooted. Repeat the procedure for all required APIs.
 
+### FastAPI
+
+We're in the process of migrating the Python API's from the Flask web framework to
+FastAPI. The API that receives the data from the stations has already been migrated.
+These are the key differences with the previous setup:
+
+* The new API is deployed with the wwcs shared account.
+* The requirements are not installed system wide anymore, but within a virtual
+  environment.
+* The password is not hardcoded in the source code anymore, instead it's defined with
+  environment variables.
+
+To create a virtual environment and install the requirements do as follows:
+
+    python3 -m venv venv
+    source venv/bin/activate
+    pip install -U pip
+    pip install -r requirements.txt
+
+In the server the password is stored in the `.env` file, it looks like this:
+
+    wwcs@wwcs:~/wwcs/ServerBackend/IntoTheDB$ cat .env
+    ENV=PROD
+    PASSWORD=XXX
+
+This file is not committed, this way we avoid having the password in Git. It is loaded
+by the program using the dotenv package:
+
+    from dotenv import load_dotenv
+    load_dotenv()
+
+
 # Installation of WWCS applications
 
 This repository includes a set of routines to automatically retrieve and post-process observation data from the WWCS database and ECMWF forecasts. The data is then post-processed using a Ensemble Model Output Statistics (EMOS) approach using linear prediction of the observations using different model fields. The post-processing is also done at locations where there is no station using the global EMOS approach (gEMOS) including geospatial indicators such as topographic position index (TPI). The methodology is the same as operated by MeteoSwiss and introduced in 2024.
