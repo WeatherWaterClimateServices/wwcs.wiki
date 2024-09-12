@@ -10,7 +10,8 @@ When performing the distribution installation, there is no need to install any s
 
 <details>
 <summary>Some packages that are optional but can make your life easier</summary>
-The following packages are not strictly necessary but provide a better user experience when working on the system.
+
+ The following packages are not strictly necessary but provide a better user experience when working on the system.
 
 ```
 apt install joe
@@ -51,8 +52,7 @@ FONTSIZE="16x32"
 This only applies to virtualized systems, such as when running within [VirtualBox](https://www.virtualbox.org/)
 
 </summary>
-
- If running on VirtualBox (for example for testing), you have to configure port forwarding in order to be able to ssh to your virtual system. Depending on if your are using VirtualBox's GUI or from the command line, this is done differently. When running on Ubuntu you have to make sure that the native kernel for virtual machines is not running. Otherwise it has to be switched off with \\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\`sudo rmmod kvm_intel kvm\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\`. To make sure that this change is permanent add "blacklist kvm-intel" to the following line to the file \\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\` \\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\`/etc/modprobe.d/blacklist.conf\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\`.
+If running on VirtualBox (for example for testing), you have to configure port forwarding in order to be able to ssh to your virtual system. Depending on if your are using VirtualBox's GUI or from the command line, this is done differently. When running on Ubuntu you have to make sure that the native kernel for virtual machines is not running. Otherwise it has to be switched off with \\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\`sudo rmmod kvm_intel kvm\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\`. To make sure that this change is permanent add "blacklist kvm-intel" to the following line to the file \\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\` \\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\`/etc/modprobe.d/blacklist.conf\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\`.
 
 ### From the Graphical User Interface:
 
@@ -312,7 +312,7 @@ In order to run R-Shiny server, it is necessary to get it, install it and config
 
 ## Install required all base libraries, R and Python packages
 
-1. The following system librarieries are required for the WWCS `apt-get install curl libudunits2-dev cdo netcdf-bin libeccodes-tools gdal-bin libgdal-dev`
+1. The following system librarieries are required for the WWCS `sudo apt-get install curl libudunits2-dev cdo netcdf-bin libeccodes-tools gdal-bin libgdal-dev`
 2. For the installation of R and python packages g o to the source directory of WWCS-MeteoSwiss for the installation of R and Python packages `${USER}/src/wwcs/ServerBackend/WWCS-MeteoSwiss`
 3. Installation of R-packages
    * Store the R-packages into an enironment variable `packages=$(cat requirements_R.txt)`
