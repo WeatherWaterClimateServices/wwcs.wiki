@@ -10,8 +10,7 @@ When performing the distribution installation, there is no need to install any s
 
 <details>
 <summary>Some packages that are optional but can make your life easier</summary>
-
- The following packages are not strictly necessary but provide a better user experience when working on the system.
+The following packages are not strictly necessary but provide a better user experience when working on the system.
 
 ```
 apt install joe
@@ -52,7 +51,8 @@ FONTSIZE="16x32"
 This only applies to virtualized systems, such as when running within [VirtualBox](https://www.virtualbox.org/)
 
 </summary>
-If running on VirtualBox (for example for testing), you have to configure port forwarding in order to be able to ssh to your virtual system. Depending on if your are using VirtualBox's GUI or from the command line, this is done differently. When running on Ubuntu you have to make sure that the native kernel for virtual machines is not running. Otherwise it has to be switched off with \\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\`sudo rmmod kvm_intel kvm\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\`. To make sure that this change is permanent add "blacklist kvm-intel" to the following line to the file \\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\` \\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\`/etc/modprobe.d/blacklist.conf\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\`.
+
+ If running on VirtualBox (for example for testing), you have to configure port forwarding in order to be able to ssh to your virtual system. Depending on if your are using VirtualBox's GUI or from the command line, this is done differently. When running on Ubuntu you have to make sure that the native kernel for virtual machines is not running. Otherwise it has to be switched off with \\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\`sudo rmmod kvm_intel kvm\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\`. To make sure that this change is permanent add "blacklist kvm-intel" to the following line to the file \\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\` \\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\`/etc/modprobe.d/blacklist.conf\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\`.
 
 ### From the Graphical User Interface:
 
@@ -163,10 +163,10 @@ Nginx must first be installed and then configured:
      * `tcp_nodelay on;`
      * `keepalive_timeout 65;`
 3. Configure the wwcs site
-   * copy the site configuration file from the repository `cp /home/{user who cloned the repository}/src/wwcs/ServerSetup/nginx/wwcs.conf /etc/nginx/conf.d`
+   * copy the site configuration file from the repository `sudo cp /home/{user who cloned the repository}/src/wwcs/ServerSetup/nginx/wwcs.conf /etc/nginx/conf.d`
    * edit the line with _server_name_ to contain your server name
-   * delete the default site that has been automatically created when installing nginx: `rm /etc/nginx/sites-enabled/default`
-   * test the configuration file with `nginx -t`
+   * delete the default site that has been automatically created when installing nginx: `sudo rm /etc/nginx/sites-enabled/default`
+   * test the configuration file with `sudo nginx -t`
    * restart nginx to take it into account `sudo systemctl restart nginx`
    * if you later want to disable this site configuration file, simply change its extension such as `sudo mv wwcs.conf wwcs.dis`
    * Please note that on Debian derivatives, there are two additional sub-directories: _sites-available_ and _sites-enabled_. This is Debian's try to make Nginx's configuration more similar to Apache's. As this is not Nginx's native way of doing things and therefore could even get dropped in future releases, this is not the way we configure Nginx here.
@@ -179,13 +179,12 @@ The database engine that we use is [MariaDB](https://mariadb.org/), a fork of My
    * install mariadb-server: `sudo apt install mariadb-server`
    * secure the database: run `sudo mysql_secure_installation` and answer the questions (if you set a root password, do not forget to write it down somewhere!)
 2. Create the databasses and users
-   * create the _wwcs_ user: `mysql -u root -e "CREATE USER 'wwcs'@'localhost' IDENTIFIED BY '{your wwcs password}';"`
-   * create the databases with `mysql -u root -p < 0000_init.sql` (from the ServerSetup/MySQL folder)
-   * apply the database updates available in the same folder, in order: `mysql -u root -p < 0001_climavue50.sql` etc.
-   * create the _observer_ user: `mysql -u root -e "CREATE USER 'observer'@'localhost' IDENTIFIED BY 'XXX-YOUR-PASSWORD-XXX';"`
+   * create the _wwcs_ user: `sudo mysql -u root -e "CREATE USER 'wwcs'@'localhost' IDENTIFIED BY '{your wwcs password}';"`
+   * create the databases with `sudo mysql -u root -p < 0000_init.sql` (from the ServerSetup/MySQL folder)
+   * apply the database updates available in the same folder, in order: `sudo mysql-u root -p < 0001_climavue50.sql` etc.
+   * create the _observer_ user: `sudo mysql -u root -e "CREATE USER 'observer'@'localhost' IDENTIFIED BY 'XXX-YOUR-PASSWORD-XXX';"`
    * grant the necessary privileges to the _wwcs_ user on the different databases:
    * `mysql -u root -e 'GRANT INSERT, UPDATE, DELETE, SELECT on Machines.* TO 'wwcs'@'localhost' WITH GRANT OPTION;' mysql -u root -e 'GRANT INSERT, UPDATE, DELETE, SELECT on SitesHumans.* TO 'wwcs'@'localhost' WITH GRANT OPTION;' mysql -u root -e 'GRANT INSERT, UPDATE, DELETE, SELECT on WWCServices.* TO 'wwcs'@'localhost' WITH GRANT OPTION;'`
-   * grant the necessary privileges to the _observer_ user on the _wwcs_ database: `mysql -u root -e 'GRANT SELECT on wwcs.* TO 'observer'@'localhost' WITH GRANT OPTION;'`
    * you can check that everything went well by running `mysql wwcs -u wwcs -p -e 'show tables;'` (you will be prompted for the _wwcs_ user database password)
 3. Create a view command for the Machines table so that it automatically concatenates the different loggers that have been operating on a specific site:
    * Install the view v_machineobs `use Machines; CREATE OR REPLACE VIEW v_machineobs AS SELECT D.siteID, S.* FROM MachineObs S INNER JOIN MachineAtSite D ON D.loggerID = S.loggerID AND S.timestamp >= COALESCE(D.startDate, now()) AND S.timestamp <= COALESCE(D.endDate, now());`
@@ -197,16 +196,16 @@ Please note that all database commands that are given here assume that it is pos
 
 This relies on the [Mysqldump](https://simplebackups.com/blog/the-complete-mysqldump-guide-with-examples/) utility that is normally installed with mysql / mariadb. This currently only works when the old and the new database have the same tables and fields! So, follow these steps:
 
-1. Dump the data from the existing database `mysqldump -u root --skip-lock-tables --single-transaction --no-create-info --insert-ignore wwcs | gzip > wwcs.sql.gz`
-2. Copy the data from the old to the new system `scp {user}@{old system}:/{path}/wwcs.sql.gz /home/{user who cloned the repository}/`
-3. Load the data into the new system `gunzip < /home/{user who cloned the repository}/wwcs.sql.gz | mysql -u root wwcs`. The data loading will take much more time than the dumping on the old system (it needs to perform lost of _insert_ statements) (Omar: here the access to the database with the root is working, only through the wwcs user and password, I have to call instead `mysqldump -u wwcs -p --skip-lock-tables --single-transaction --no-create-info --insert-ignore wwcs | gzip > wwcs.sql.gz` and `gunzip < /home/{user who cloned the repository}/wwcs.sql.gz | sudo mysql -u root wwcs` )
+1. Dump the data from the existing database (example for Machines DB) `mysqldump -u root --skip-lock-tables --single-transaction --no-create-info --insert-ignore Machines | gzip > machines.sql.gz`
+2. Copy the data from the old to the new system `scp {user}@{old system}:/{path}/machiens.sql.gz /home/{user who cloned the repository}/`
+3. Load the data into the new system `gunzip < /home/{user who cloned the repository}/machines.sql.gz | mysql -u root Machines`. The data loading will take much more time than the dumping on the old system (it needs to perform lost of _insert_ statements) (Omar: here the access to the database with the root is working, only through the wwcs user and password, I have to call instead `mysqldump -u Machines -p --skip-lock-tables --single-transaction --no-create-info --insert-ignore Machines | gzip > machines.sql.gz` and `gunzip < /home/{user who cloned the repository}/machines.sql.gz | sudo mysql -u root Machines` )
 
 When migrating a live system, it might make sense to perform the following steps in order to minimize down time:
 
 * Dump the data from the existing database as given in step (1)
 * Load the data into the new system as laid out in step (2) (this might take a long time)
 * Stop the web server on the old system `sudo systemctl stop nginx`
-* Dump only the data that is newer from a given ISO formatted date (here _2023-02-14_) from the existing database `mysqldump -u root --skip-lock-tables --single-transaction --where="received > '2023-02-14'" --no-create-info --insert-ignore wwcs | gzip > wwcs.sql.gz` (the '--insert-ignore' is here to prevent errors when reloading the same data)
+* Dump only the data that is newer from a given ISO formatted date (here _2023-02-14_) from the existing database `mysqldump -u root --skip-lock-tables --single-transaction --where="received > '2023-02-14'" --no-create-info --insert-ignore Machines | gzip > machines.sql.gz` (the '--insert-ignore' is here to prevent errors when reloading the same data)
 * Load this data into the new system as laid out in step (2)
 * put the new system online
 * (Omar: the database can only be migrated a second time when doing this step, since other tables e.g. metadata will have a
@@ -229,7 +228,7 @@ Debian configuration includes a systemd timer and a cron file that both renew th
 
 A series of APIs are needed to manage the data transfer of the low-cost stations and to exchange the information of the WWC Services. The scripts are stored in the folder 'wwcs/ServerBackend/IntoTheDB'.
 
-A number of python libraries are required to operate the APIs. Fist, install 'python3' and pip for the package management `apt-get install python3 python3-pip`
+A number of python libraries are required to operate the APIs. Fist, install 'python3' and pip for the package management `sudo apt-get install python3 python3-pip`
 
 Call the following installation of packages (should be included into a virtual environment in the future): `sudo apt install gunicorn; sudo pip3 install -r requirements.txt`
 
@@ -242,35 +241,35 @@ After that, to deploy the APIs, follow the next steps:
 
 ### FastAPI
 
-We're in the process of migrating the Python API's from the Flask web framework to
-FastAPI. The API that receives the data from the stations has already been migrated.
-These are the key differences with the previous setup:
+We're in the process of migrating the Python API's from the Flask web framework to FastAPI. The API that receives the data from the stations has already been migrated. These are the key differences with the previous setup:
 
 * The new API is deployed with the wwcs shared account.
-* The requirements are not installed system wide anymore, but within a virtual
-  environment.
-* The password is not hardcoded in the source code anymore, instead it's defined with
-  environment variables.
+* The requirements are not installed system wide anymore, but within a virtual environment.
+* The password is not hardcoded in the source code anymore, instead it's defined with environment variables.
 
 To create a virtual environment and install the requirements do as follows:
 
-    python3 -m venv venv
-    source venv/bin/activate
-    pip install -U pip
-    pip install -r requirements.txt
+```
+python3 -m venv venv
+source venv/bin/activate
+pip install -U pip
+pip install -r requirements.txt
+```
 
 In the server the password is stored in the `.env` file, it looks like this:
 
-    wwcs@wwcs:~/wwcs/ServerBackend/IntoTheDB$ cat .env
-    ENV=PROD
-    PASSWORD=XXX
+```
+wwcs@wwcs:~/wwcs/ServerBackend/IntoTheDB$ cat .env
+ENV=PROD
+PASSWORD=XXX
+```
 
-This file is not committed, this way we avoid having the password in Git. It is loaded
-by the program using the dotenv package:
+This file is not committed, this way we avoid having the password in Git. It is loaded by the program using the dotenv package:
 
-    from dotenv import load_dotenv
-    load_dotenv()
-
+```
+from dotenv import load_dotenv
+load_dotenv()
+```
 
 # Installation of WWCS applications
 
@@ -352,7 +351,7 @@ After the installation, the script "cronjob_emos.sh" will download the forecast 
 To access the applications through a direct address the nginx configuration as stored in the ServerSetup folder (wwcs.conf) has to be deployed. This configuration includes the direct access to all applications.
 
 ```
-* Deploy nginx configuration `cp wwcs/ServerSetup/nginx/wwcs.conf /etc/nginx/conf.d/`
+* Deploy nginx configuration `sudo cp wwcs/ServerSetup/nginx/wwcs.conf /etc/nginx/conf.d/`
 * Restart nginx server: `sudo systemctl restart nginx`
 ```
 
