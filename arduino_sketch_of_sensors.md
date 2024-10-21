@@ -1,6 +1,6 @@
 This page includes the code for the new sensors, some problems and bugs encountered and general information relative to the programming of the weather station.
 
-## In-detail code explanation
+# In-detail code explanation
 The code for the new test station with added sensors is based on the programm-code for the Lilygo board, which can be found in the wiki repository, under: Station>FirmwareLilygo>ttgo_sim7000g_sht30_bme280.ino
 The code for the new station can be found in the wiki repository as well, under the following path:
 Station>FirmwareLilygo>ttgo_sim7000g_tsl2591_GPS.ino
