@@ -48,7 +48,7 @@ The emissivity of this sensor is one. The two measurements are taken within 10 m
 ### grove_measurement (code-lines 1096-1141):
 The ultrasonic distance measurement of the Grove sensor depends on the temperature of the medium in which sound travels. To correct for this effect, we use the temperature measurement from the Grove temperature sensor. From the distance measurement of the sensor, we get the signal travel time in seconds (from the sensor to the measured surface and back to the sensor). The speed of the signal that the Grove sensor sends is 340 m/s.
 The actual sound speed is then calculated as a function of temperature:
-sound_speed = 331.2 * sqrt(1 + air_temp/273.15)
+sound_speed = 331.2 * sqrt(1 + air_temp/273.15) \
 In a final step, the corrected distance is calculated, as well the the snow height (by knowing the sensor height above the bare ground, and by substracting the calculated distance to te surface).
 The plausibility conditions for this sensor are that the difference between the two measurements must be less than 1, and the distance measurement must be in a range between 0 and a maximum height that has been previously set.
 
