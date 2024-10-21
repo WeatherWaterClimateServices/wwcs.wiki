@@ -7,5 +7,6 @@
    2. [Station Assembly](station_assembly)
    3. [Sensors](sensors)
    4. [Arduino sketch of sensors](arduino_sketch_of_sensors)
+   5. [Sensors test and calibration](sensors_test_and_calibration)
 4. [News](news)
 5. [Contributing](contributing)
