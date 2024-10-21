@@ -2,7 +2,7 @@ This page documents how to assemble the physical stations from their parts.
 
 ## Busboard
 
-Since the [Lilygo T-SIM7000G](https://www.lilygo.cc/products/t-sim7000g) board only has two 3V3 pins, three GND and one SCL and SDA, and since we need these pins for almost every sensor (the 3V3 and GND for every sensor, and the SCL and SDA for all [I2C](https://www.i2c-bus.org/) sensors), we need to chain the different sensors. In order to do this you can solder some pins to a busboard (see the image below).
+Since the [Lilygo T-SIM7000G](https://www.lilygo.cc/products/t-sim7000g) board only has two 3V3 pins, three GND and one SCL and SDA, and since we need these pins for almost every sensor (the 3V3 and GND for every sensor, and the SCL and SDA for all [I2C](https://www.i2c-bus.org/) sensors), we need to chain (daisy chain) the different sensors. In order to do this you can solder some pins to a busboard (see the image below).
 
 ![solder_small](uploads/c2d4c5567877a8bcf20ec9b77f782542/solder_small.jpg){width=200 height=200px}   ![pins_small](uploads/ac6d1563feb3269a75a3e61e9d09bd55/pins_small.jpg){width=200 height=200px}
 
