@@ -11,6 +11,7 @@ As a reminder, a good place to get some help on the [Arduino](https://www.arduin
 ## Soil Moisture measurement
 * ✓ Sensors approved:
     - Capacitive Soil Moisture sensor v1.2, [Datasheet](https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/2107/SEN0193_Web.pdf). Next steps: test the sensor in soil. Price: $8.00 (lowest price found: 3.50 CHF).
+    - SHT30
 
 * ✘ Sensor not approved:
    - Grove Moisture sensor: this is a resistive soil moisture sensor, it is not resistant to corrosion and therefore not durable for long-term outside use. Price: CHF 4.90 (lowest price found: 3 CHF).
