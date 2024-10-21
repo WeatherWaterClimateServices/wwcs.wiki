@@ -2,6 +2,7 @@
 title: Sensors test and calibration
 ---
 
+
 ## Capacitive soil moisture sensor:
 This sensor was tested indoors at ambient temperature as well as completely submerged in water, to determine the minimum and maximum possible measured values (considering ambient air has a certain value of relative humidity). This would provide a sort of calibration of the sensor, as the later taken measurements are put into a range between the lowest (air) and the highest (water) measurement. After some time testing the sensor (optimizing the code snippet and integrating it in the weather station program), the sensor started measuring increasingly lower values, until the point it only measured a moisture value of 0. The exact same thing happened to the other identical capacitive soil moisture sensor I was using. After some investigating, it was clear that the problem lies in a defective/loose contact of the cable’s connection to jumper wires.  Some twisting of the wires’ connections made the sensor measure increasingly higher moisture values. In conclusion, if the cables’ endings/connections can’t be replaced by hand, it is advised not to use this type of sensor for this project. 
 
@@ -24,8 +25,7 @@ However, to be able to convert these measurements without unit to irradiance mea
 ## Ultrasonic distance sensor (Grove & HCSR-04) and laser distance sensor (VL53L0X)
 Sound speed depends on the temperature of the medium it travels in. The two different ultrasonic distance sensors that were tested measure two different parameters: the HCSR-04 measures the duration of signal, that is the time it takes for the sound signal to travel from the sensor to the surface and back to the sensor. The Grove sensor outputs the distance to the surface and assumes a sound speed of 340 m/s (see. Datasheet of the sensor). To observe and test this influence of temperature on the measured distance, a known distance was measured at two distinctively different temperatures: ambient temperature at around 25.0 °C, and -25 °C, in a room of the cold lab at SLF. The sensors were fixed on a box and measured two different distances: the height of the box (the distance to the table the box was placed on) and the height to the floor. The laser distance sensor served as a sort of control measurement, since laser distance measurements should not be influenced by the ambient temperature.
 
-![dist_calibration](uploads/fea11c49f9313b170b2b4deea4fe4907/dist_calibration.jpg){width=50%}
-![dist_calibration_meter](uploads/508c6f5e7d339a3880c8139503f94f04/dist_calibration_meter.jpg){width=50%}
+![dist_calibration](uploads/840824c8961790fdda7cd8fcd7778bae/dist_calibration.jpg){width=50%} | ![dist_calibration_meter](uploads/afc92ba6f76e2e6e469bf57f12c4a59d/dist_calibration_meter.jpg){width=50%}
 
 The results showed a significant overestimation of the distance by cold temperatures. As expected, the longer the distance measured, the bigger the error by cold temperature. When measuring a distance of 95.5 cm at -25 °C, the Grove sensor measured almost 15 cm more, and the HCSR-04 ca. 10 cm more. Surprisingly, the laser sensor measured much more accurately at low temperature than at around 25 °C, where it measured with an error up to +4 cm. Several measurements were taken to be able to average them. The Laser and the HCSR-04 sensors showed some variability of about 1 cm between the measurements. The Grove sensor, however, was very consistent, as no variability was observed between the multiple measurements that were taken.
 These observations made clear that it was necessary to introduce a temperature correction of the distance measurements. The following function was used to calculate the distance as a function of the actual temperature:
@@ -34,7 +34,7 @@ The ambient temperature measured by the Grove temperature and humidity sensor, p
 ## Surface temperature via IR radiation (MLX90614)
 The approach used to test the MLX90614 (surface IR temperature sensor) consists in measuring the surface of a body of known temperature. For this purpose, an ice bath was chosen, the temperature of was kept under control with a thermometer (to notice eventual changes in temperature), and the surface of the ice bath was measured with the MLX90614 at different distances.
 
-![mlx_calibration](uploads/ec0c7cb5cba4ab000803f60d27f2690c/mlx_calibration.jpg){width=75%}
+![mlx_calibration](uploads/17d2184c0c0efa49d8962f20664c131b/mlx_calibration.jpg){width=75%}
 
 ![mlx_calibr](uploads/b254a5f73278861c1557ec24307d3c4b/mlx_calibr.png){width=75%}
 
