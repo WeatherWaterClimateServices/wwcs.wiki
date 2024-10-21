@@ -30,9 +30,10 @@ For the network provider used for this test station (Swisscom) it is important t
 For each sensor measurement, we adopt the same method: we take two measurements of the same variable at a very short time distance five times, or until the plausibility condition is met. The plausibility condition is different for each sensor, because it depends on the sensor measurement properties. If the plausibility condition is met, we average the two taken measurements and we store them in a pointer variable.
 
 ### configureSensor (code lines 878-928):
-This is an official Adafruit function for the irradiance sensor TSL2591, which allows to change the gain and integration time of the sensor. Since this sensor has been designed primarily for inside use and we are using it outside in very bright sunlight, we set the gain and the integration time to the lowest, to prevent the saturation of the sensor.
+This is an official [Adafruit function](https://github.com/adafruit/Adafruit_TSL2591_Library/blob/master/examples/tsl2591/tsl2591.ino) for the irradiance sensor TSL2591, which allows to change the gain and integration time of the sensor. Since this sensor has been designed primarily for inside use and we are using it outside in very bright sunlight, we set the gain and the integration time to the lowest, to prevent the saturation of the sensor.
 
 ### tsl_measurement (code lines 930-976):
+Some parts of this code are taken from the official [Adafruit library](https://github.com/adafruit/Adafruit_TSL2591_Library/blob/master/examples/tsl2591/tsl2591.ino) for this sensor.\
 The sensor TSL2591 takes a measurement of the incoming IR radiation, and a measurement of the radiation in the visible spectrum. A percentage of both measurements is then calculated (100% would be the value at which the sensor is saturated). This is done because the radiation measured has no unit (or it can be converted into lux, which is of no interest for this project).
 Two sensor measurements are taken at a very short time distance (500 milliseconds) to be able to check the plausibility of the measurements. These first measurements are stored in a variable of uint32_t type (unsigned integer 32-bit), the first 16 bits (upper bits) of this variable contain the IR measurement, and the second 16 bits (lower bits) contain the visible light measurement. Thanks to an operation of bit-shifting and bit-masking, these measurements get assigned to the variables ir1, ir2, full1, full2. The plausibility is attained (plausibility = true) when the difference between the two taken measurements is less than 100, and when the measurements are positive. If this condition is met, the "double" measurements are averaged and stored in the pointer variables. The sensor takes five measurements, if the plausibility condition is not met within these five tries, it gives up for this measurement round and saves error values in the pointer variables.
 
@@ -40,19 +41,23 @@ Two sensor measurements are taken at a very short time distance (500 millisecond
 The SHT30 sensor takes two measurements: one for temperature and one for humidity. Again, we have five tries to reach plausibility and store the measurements in the pointer variables, otherwise we store error values. For this sensor, the plausibility conditions states that the difference between the temperature measurements must be less than 1, and that the temperature measurement has to be in a range from -80 to 99, which are the lowest and highest temperatures that this sensor can measure. We assume that if the temperature measurements are plausible, the humidity measurements will be too.
 
 grove_temp_measurement (code-lines 1027-1053):
+Some parts of this code are taken from [here](https://github.com/Seeed-Studio/Grove_Temperature_And_Humidity_Sensor/blob/master/examples/DHTtester/DHTtester.ino)\
 This sensor measures the temperature and humidity. The plausibility condition checks that the difference between the two measurements is less than one, and that the temperature measurement are in a range that goes from -40 to 80. We assume that if the temperature measurements are plausible, the humidity measurements will be too. For this sensor, the measurements are stored in a float array of length 2, the humidity value is stored in the first element of the array, and the temperature value in the second one.
 
-### mlx_measurement (code-lines 1056-1093):
+### mlx_measurement (code-lines 1056-1093)
+Some parts of this code are taken from the [Adafruit library](https://github.com/adafruit/Adafruit-MLX90614-Library/blob/master/examples/mlxtest/mlxtest.ino) for this sensor.\
 The emissivity of this sensor is one. The two measurements are taken within 10 ms of eachother. The plausibility condition states that the difference between the two measured object temperatures must be less than one, and that the object temperature must range between -70 and 99.
 
-### grove_measurement (code-lines 1096-1141):
+### grove_measurement (code-lines 1096-1141)
+Some parts of this code are taken from [here](https://github.com/ErickSimoes/Ultrasonic/blob/master/examples/UltrasonicSimple/UltrasonicSimple.ino)\
 The ultrasonic distance measurement of the Grove sensor depends on the temperature of the medium in which sound travels. To correct for this effect, we use the temperature measurement from the Grove temperature sensor. From the distance measurement of the sensor, we get the signal travel time in seconds (from the sensor to the measured surface and back to the sensor). The speed of the signal that the Grove sensor sends is 340 m/s.
 The actual sound speed is then calculated as a function of temperature:
 sound_speed = 331.2 * sqrt(1 + air_temp/273.15) \
 In a final step, the corrected distance is calculated, as well the the snow height (by knowing the sensor height above the bare ground, and by substracting the calculated distance to te surface).
 The plausibility conditions for this sensor are that the difference between the two measurements must be less than 1, and the distance measurement must be in a range between 0 and a maximum height that has been previously set.
 
-### hcsr04_measurement (code-lines 1144-1197):
+### hcsr04_measurement (code-lines 1144-1197)
+Some parts of this code are taken from [here](https://randomnerdtutorials.com/esp32-hc-sr04-ultrasonic-arduino/)\
 The function for the hcsr04 sensor follows the same idea as the function for the grove distance sensor, but this sensor measures the duration of the signal instead of directly measuring the distance. Here also the distance is corrected with the actual temperature measured by the Grove temperature and moisture sensor.
 
 ## Problems encountered during programming
