@@ -21,3 +21,7 @@ To choose adequate solar panels for this project, the following points have been
 After considering these points, a relatively cheap solar panel has been chosen and purchased, one that still looked trustworthy: This is the [DEBO SOLAR 5W](https://www.reichelt.de/de/de/entwicklerboards-solarpanel-5-w-debo-solar-5w-p266039.html?r=1) from [reichelt.de](https://www.reichelt.de). Actually if no 4W solar panel would be  available, it would also be possible to use two 2W solar panels with a parallel connection.
 
 The cable ending of the solar panel has then been cut off to be able to solder the two wires to the wire connection provided with the Lilygo board, in order to be able to connect the solar panels to the solar panel port of the board.
+
+### Station setup
+This is a scheme of how the station was setup on the Weissfluhjoch Versuchsfeld of SLF.
+![station_setup](uploads/fc1efcf5c482bf30c1881979e763e5d6/station_setup.png){width=75%}
