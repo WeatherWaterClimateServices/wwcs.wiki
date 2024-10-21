@@ -7,6 +7,7 @@ title: Sensors test and calibration
 
 
 
+
 ## Capacitive soil moisture sensor:
 This sensor was tested indoors at ambient temperature as well as completely submerged in water, to determine the minimum and maximum possible measured values (considering ambient air has a certain value of relative humidity). This would provide a sort of calibration of the sensor, as the later taken measurements are put into a range between the lowest (air) and the highest (water) measurement. After some time testing the sensor (optimizing the code snippet and integrating it in the weather station program), the sensor started measuring increasingly lower values, until the point it only measured a moisture value of 0. The exact same thing happened to the other identical capacitive soil moisture sensor I was using. After some investigating, it was clear that the problem lies in a defective/loose contact of the cable’s connection to jumper wires.  Some twisting of the wires’ connections made the sensor measure increasingly higher moisture values. In conclusion, if the cables’ endings/connections can’t be replaced by hand, it is advised not to use this type of sensor for this project. 
 
@@ -59,6 +60,8 @@ This would represent a problem for the station, as the MLX90614 would have to be
 The following scheme shows at which distance from the vertical pole of the station the sensor MLX90614xCC would have to be placed for it not to measure the temperature of the station pole. The calculations were done for two different sensor heights: 1.5 m and 2 m above ground.
 
 ![type_cc](uploads/1a757e828d741879fa52de75ff41b39f/type_cc.png){width=75%}
+
+The accuracy of the MLX90614xCC sensor was tested with an IR thermometer, which proved an accuracy of 0.5°C up to 2m distance from the target (no point target but diffuse, as the snow surface).
 
 ## Temperature and humidity sensors (Grove and SHT30)
 These sensors were tested at different temperatures using a thermometer (which we also used during fieldwork to measure the snow temperature, with error of 0.1 °C) to check that the measurements were precise. The temperature measurements of both sensors were accurate. The humidity measurements were not tested with another device but were compared between each other, and it was observed that the two sensors measured very similar moisture values (up to 1% difference).
