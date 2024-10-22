@@ -9,6 +9,7 @@ title: Sensors test and calibration
 
 
 
+
 ## Capacitive soil moisture sensor:
 This sensor was tested indoors at ambient temperature as well as completely submerged in water, to determine the minimum and maximum possible measured values (considering ambient air has a certain value of relative humidity). This would provide a sort of calibration of the sensor, as the later taken measurements are put into a range between the lowest (air) and the highest (water) measurement. After some time testing the sensor (optimizing the code snippet and integrating it in the weather station program), the sensor started measuring increasingly lower values, until the point it only measured a moisture value of 0. The exact same thing happened to the other identical capacitive soil moisture sensor I was using. After some investigating, it was clear that the problem lies in a defective/loose contact of the cable’s connection to jumper wires.  Some twisting of the wires’ connections made the sensor measure increasingly higher moisture values. In conclusion, if the cables’ endings/connections can’t be replaced by hand, it is advised not to use this type of sensor for this project. 
 
@@ -38,7 +39,8 @@ The results showed a significant overestimation of the distance by cold temperat
 ![calibr_distance](uploads/06bb7a899446780f2dc3899c71106170/calibr_distance.png){width=50%}
 
 When measuring a distance of 95.5 cm at -25 °C, the Grove sensor measured almost 15 cm more, and the HCSR-04 ca. 10 cm more. Surprisingly, the laser sensor measured much more accurately at low temperature than at around 25 °C, where it measured with an error up to +4 cm. Several measurements were taken to be able to average them. The Laser and the HCSR-04 sensors showed some variability of about 1 cm between the measurements. The Grove sensor, however, was very consistent, as no variability was observed between the multiple measurements that were taken.
-These observations made clear that it was necessary to introduce a temperature correction of the distance measurements. The following function was used to calculate the distance as a function of the actual temperature:
+These observations made clear that it was necessary to introduce a temperature correction of the distance measurements. The following function was used to calculate the distance as a function of the actual temperature:\
+$ c = 331.2 * (1 + \frac{T}{273})<sup>1/2</sup> $\
 The ambient temperature measured by the Grove temperature and humidity sensor, placed in the radiation shield, was used in this formula for the distance calculation.
 
 ## Surface temperature via IR radiation (MLX90614)
