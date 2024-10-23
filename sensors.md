@@ -13,6 +13,11 @@ As a reminder, a good place to get some help on the [Arduino](https://www.arduin
 | cell 4 | cell 5 is longer | cell 6 is much longer than the others, but that's ok. It eventually wraps the text when the cell is too large for the display size. |
 | cell 7   |          | cell 9   |
 
+|   |   |
+|---|---|
+|__Bold Key__| Value1 |
+| Normal Key | Value2 |
+
    - HC-SR04 Ultrasonic Distance sensor: needs 5V operating voltage, so it is not possible to use it with the Lilygo TSIM7000G board. [Datasheet](https://cdn.sparkfun.com/datasheets/Sensors/Proximity/HCSR04.pdf).\
 **Price:** $6.00 (lowest price found: 3 CHF).
 
