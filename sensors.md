@@ -4,7 +4,8 @@ As a reminder, a good place to get some help on the [Arduino](https://www.arduin
 
 ## Snow height measurement
 * ✓ Sensors approved:
-     - Grove Ultrasonic Distance sensor v2.0, [Datasheet](https://files.seeedstudio.com/wiki/Grove_Ultrasonic_Ranger/res/Grove-Ultrasonic_Ranger_WiKi.pdf). Next steps: test temperature dependency of distance measurement in the cold lab (temperature dependency of sound travel velocity and of the measuring unit). If established necessary, correct the distance measurement with temperature measurement of BME280 sensor. Price: CHF 5.65 (lowest price found: 3.50 CHF).
+     - Grove Ultrasonic Distance sensor v2.0, [Datasheet](https://files.seeedstudio.com/wiki/Grove_Ultrasonic_Ranger/res/Grove-Ultrasonic_Ranger_WiKi.pdf).\
+Price: CHF 5.65 (lowest price found: 3.50 CHF).
      - VL53L0X Laser rangefinder, [Datasheet](https://www.google.com/url?sa=t&source=web&rct=j&opi=89978449&url=https://www.st.com/resource/en/datasheet/vl53l0x.pdf&ved=2ahUKEwis_aTS-8GGAxWc_rsIHReqAT8QFnoECBIQAQ&usg=AOvVaw2D772P0Ms66VJ7lbKKynB-). Next steps: same as for Grove ultrasonic distance sensor. Price: $10.00 (lowest price found: $3.50).
    - HC-SR04 Ultrasonic Distance sensor: needs 5V operating voltage. [Datasheet](https://cdn.sparkfun.com/datasheets/Sensors/Proximity/HCSR04.pdf) . Price: $6.00 (lowest price found: 3 CHF).
 
