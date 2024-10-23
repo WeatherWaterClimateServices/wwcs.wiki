@@ -15,13 +15,18 @@ As a reminder, a good place to get some help on the [Arduino](https://www.arduin
 
 ## Soil Moisture measurement
 * ✓ Sensors approved:
-    - SHT30
+    - SHT30, measures temperature too
 
 * ✘ Sensor not approved:
    - Grove Moisture sensor: this is a resistive soil moisture sensor, it is not resistant to corrosion and therefore not durable for long-term outside use.\
 **Price:** CHF 4.90 (lowest price found: 3 CHF).
    - Capacitive Soil Moisture sensor v1.2: due to a loose/faulty contact it stopped measuring accurate values after a couple uses. [Datasheet](https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/2107/SEN0193_Web.pdf).\
 **Price:** $8.00 (lowest price found: 3.50 CHF).
+
+## Air temperature and moisture measurement
+* ✓ Sensors approved:
+    - SHT30
+    - Grove temperature and humidity sensor
 
 ## Surface temperature measurement
 * ✓ Sensors approved:
