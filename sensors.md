@@ -15,19 +15,23 @@ As a reminder, a good place to get some help on the [Arduino](https://www.arduin
 
 ## Soil Moisture measurement
 * ✓ Sensors approved:
-    - Capacitive Soil Moisture sensor v1.2, [Datasheet](https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/2107/SEN0193_Web.pdf). Next steps: test the sensor in soil. Price: $8.00 (lowest price found: 3.50 CHF).
     - SHT30
 
 * ✘ Sensor not approved:
-   - Grove Moisture sensor: this is a resistive soil moisture sensor, it is not resistant to corrosion and therefore not durable for long-term outside use. Price: CHF 4.90 (lowest price found: 3 CHF).
+   - Grove Moisture sensor: this is a resistive soil moisture sensor, it is not resistant to corrosion and therefore not durable for long-term outside use.\
+**Price:** CHF 4.90 (lowest price found: 3 CHF).
+   - Capacitive Soil Moisture sensor v1.2: due to a loose/faulty contact it stopped measuring accurate values after a couple uses. [Datasheet](https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/2107/SEN0193_Web.pdf).\
+**Price:** $8.00 (lowest price found: 3.50 CHF).
 
 ## Surface temperature measurement
 * ✓ Sensors approved:
-   - MLX90614 Non-Contact Infrared Temperature Sensor (GY-906 IR), [Datasheet](https://cdn-reichelt.de/documents/datenblatt/A300/SEN-IR-TEMP_MANUAL_2022-04-27.pdf). Next steps: calibrate the 'Ambient measurement' of the sensor with a separate precise thermometer. Price: $18.00 (lowest price found: 10 CHF).
+   - MLX90614 Non-Contact Infrared Temperature Sensor (GY-906 IR), [Datasheet](https://cdn-reichelt.de/documents/datenblatt/A300/SEN-IR-TEMP_MANUAL_2022-04-27.pdf).\
+**Price:** $18.00 (lowest price found: 10 CHF).
 
 ## Irradiance measurement/light sensors
 * ✓ Sensors approved:
-    - Adafruit TSL2591 - High Dynamic Range Digital Light Sensor, [Datasheet](https://cdn-shop.adafruit.com/datasheets/TSL25911_Datasheet_EN_v1.pdf). Next steps: Oversaturate the sensor by placing it perpendicularly to the sunbeam to get the highest measurable value (full spectrum and IR) (already done). Test how many layers of obscuring are needed to not reach oversaturation of the measurement unit in full sunlight (already done). Calibrate the sensor using simultaneous irradiance measurements of a weather station. Correct for the temperature dependency of the measurement (in the cold lab? How is it possible to have the exact same light source inside the lab and outside -> build a black box with a hole for a light?). Price: CHF 16.95 (lowest price found: 6.50 CHF).
+    - Adafruit TSL2591 - High Dynamic Range Digital Light Sensor, [Datasheet](https://cdn-shop.adafruit.com/datasheets/TSL25911_Datasheet_EN_v1.pdf).\
+**Price:** CHF 16.95 (lowest price found: 6.50 CHF).
 
 * ✘ Sensors not approved:
    - BH1750 Ambient Light sensor: measures only illuminance (Lux). It is not possible to derive irradiance from illuminance. Price: $6.00 (lowest price found: 2 CHF).
