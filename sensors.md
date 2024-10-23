@@ -10,7 +10,7 @@ As a reminder, a good place to get some help on the [Arduino](https://www.arduin
 **Price:** $6.00 (lowest price found: 3 CHF).
 
 * ✘ Sensor not approved:
-     - VL53L0X Laser rangefinder: has the same I2C address as the TSL2591 sensor, and it is not possible to change it either in software as in hardware. [Datasheet](https://www.google.com/url?sa=t&source=web&rct=j&opi=89978449&url=https://www.st.com/resource/en/datasheet/vl53l0x.pdf&ved=2ahUKEwis_aTS-8GGAxWc_rsIHReqAT8QFnoECBIQAQ&usg=AOvVaw2D772P0Ms66VJ7lbKKynB-).\
+     - VL53L0X Laser rangefinder: has the same I2C address as the TSL2591 sensor, and it is not possible to change it either in software as in hardware. Furthermore, at ambient temperature (T aroud 25°C) it overestimates the distance by a couple centimeters. [Datasheet](https://www.google.com/url?sa=t&source=web&rct=j&opi=89978449&url=https://www.st.com/resource/en/datasheet/vl53l0x.pdf&ved=2ahUKEwis_aTS-8GGAxWc_rsIHReqAT8QFnoECBIQAQ&usg=AOvVaw2D772P0Ms66VJ7lbKKynB-).\
 **Price:** $10.00 (lowest price found: $3.50).
 
 ## Soil Moisture measurement
@@ -34,11 +34,13 @@ As a reminder, a good place to get some help on the [Arduino](https://www.arduin
 **Price:** CHF 16.95 (lowest price found: 6.50 CHF).
 
 * ✘ Sensors not approved:
-   - BH1750 Ambient Light sensor: measures only illuminance (Lux). It is not possible to derive irradiance from illuminance. Price: $6.00 (lowest price found: 2 CHF).
+   - BH1750 Ambient Light sensor: measures only illuminance (Lux). It is not possible to derive irradiance from illuminance.\
+**Price: $6.00** (lowest price found: 2 CHF).
 
 ## Rain Gauge
 * ✓ Sensors approved:
-    - Class Hall Magnetic Sensor (SE054): needs 5V operating voltage. [Datasheet](https://asset.conrad.com/media10/add/160267/c1/-/en/001485327DS01/datenblatt-1485327-iduino-1485327-hallsensor-passend-fuer-einplatinen-computer-arduino-1-st.pdf) . Price: CHF 2.45 (lowest price found: 1.50 euros).
+    - Class Hall Magnetic Sensor (SE054): needs 5V operating voltage. [Datasheet](https://asset.conrad.com/media10/add/160267/c1/-/en/001485327DS01/datenblatt-1485327-iduino-1485327-hallsensor-passend-fuer-einplatinen-computer-arduino-1-st.pdf). However, due to lack of time, this sensor was not tested and not implemented in the measuring station.\
+**Price:** CHF 2.45 (lowest price found: 1.50 euros).
 
 
 ## Documentation of problems encountered:
