@@ -7,8 +7,6 @@ As a reminder, a good place to get some help on the [Arduino](https://www.arduin
      - Grove Ultrasonic Distance sensor v2.0, [Datasheet](https://files.seeedstudio.com/wiki/Grove_Ultrasonic_Ranger/res/Grove-Ultrasonic_Ranger_WiKi.pdf).\
 **Price:** CHF 5.65 (lowest price found: 3.50 CHF).
 
-| header 1 | header 2 | header 3 |
-| ---      | ---      | ---      |
 | cell 1   | cell 2   | cell 3   |
 | cell 4 | cell 5 is longer | cell 6 is much longer than the others, but that's ok. It eventually wraps the text when the cell is too large for the display size. |
 | cell 7   |          | cell 9   |
