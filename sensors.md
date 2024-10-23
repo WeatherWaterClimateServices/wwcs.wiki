@@ -5,11 +5,13 @@ As a reminder, a good place to get some help on the [Arduino](https://www.arduin
 ## Snow height measurement
 * ✓ Sensors approved:
      - Grove Ultrasonic Distance sensor v2.0, [Datasheet](https://files.seeedstudio.com/wiki/Grove_Ultrasonic_Ranger/res/Grove-Ultrasonic_Ranger_WiKi.pdf).\
-Price: CHF 5.65 (lowest price found: 3.50 CHF).
-   - HC-SR04 Ultrasonic Distance sensor: needs 5V operating voltage, so it is not possible to use it with the Lilygo TSIM7000G board. [Datasheet](https://cdn.sparkfun.com/datasheets/Sensors/Proximity/HCSR04.pdf) . Price: $6.00 (lowest price found: 3 CHF).
+**Price:** CHF 5.65 (lowest price found: 3.50 CHF).
+   - HC-SR04 Ultrasonic Distance sensor: needs 5V operating voltage, so it is not possible to use it with the Lilygo TSIM7000G board. [Datasheet](https://cdn.sparkfun.com/datasheets/Sensors/Proximity/HCSR04.pdf).\
+**Price:** $6.00 (lowest price found: 3 CHF).
 
 * ✘ Sensor not approved:
-     - VL53L0X Laser rangefinder: has the same I2C address as the TSL2591 sensor, and it is not possible to change it either in software as in hardware. [Datasheet](https://www.google.com/url?sa=t&source=web&rct=j&opi=89978449&url=https://www.st.com/resource/en/datasheet/vl53l0x.pdf&ved=2ahUKEwis_aTS-8GGAxWc_rsIHReqAT8QFnoECBIQAQ&usg=AOvVaw2D772P0Ms66VJ7lbKKynB-). Price: $10.00 (lowest price found: $3.50).
+     - VL53L0X Laser rangefinder: has the same I2C address as the TSL2591 sensor, and it is not possible to change it either in software as in hardware. [Datasheet](https://www.google.com/url?sa=t&source=web&rct=j&opi=89978449&url=https://www.st.com/resource/en/datasheet/vl53l0x.pdf&ved=2ahUKEwis_aTS-8GGAxWc_rsIHReqAT8QFnoECBIQAQ&usg=AOvVaw2D772P0Ms66VJ7lbKKynB-).\
+**Price:** $10.00 (lowest price found: $3.50).
 
 ## Soil Moisture measurement
 * ✓ Sensors approved:
