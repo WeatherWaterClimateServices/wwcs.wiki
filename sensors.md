@@ -16,7 +16,7 @@ As a reminder, a good place to get some help on the [Arduino](https://www.arduin
     | Measurement angle | 15 ° |
     | Working temperature | -10 °C to 60 °C |
 
-![grove](uploads/0763afff589fc898ba879cdd66482a6d/grove.jpg){width = 40%}
+![grove](uploads/0763afff589fc898ba879cdd66482a6d/grove.jpg){width=20%}
 
     The sensor functions use the following formula to calculate the distance from an object:\
     Distance = echo signal high time * Sound speed (340M/S)/2
