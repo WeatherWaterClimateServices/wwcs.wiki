@@ -36,21 +36,20 @@ As a reminder, a good place to get some help on the [Arduino](https://www.arduin
   </tr>
 </table>
 
+<table>
+  <tr>
+    <td>
+      <img src="uploads/0763afff589fc898ba879cdd66482a6d/grove.jpg" alt="Your Image Description" width="150"/>
+    </td>
+    <td>
 
-    <table>
-      <tr>
-        <td>
-          <img src="uploads/0763afff589fc898ba879cdd66482a6d/grove.jpg" alt="Your Image Description" width="150"/>
-        </td>
-        <td>
-    
-    | Column 1 | Column 2 | Column 3 |
-    |----------|----------|----------|
-    | Data 1   | Data 2   | Data 3   |
-    | Data 4   | Data 5   | Data 6   |
-    
-      </tr>
-    </table>
+| Column 1 | Column 2 | Column 3 |
+|----------|----------|----------|
+| Data 1   | Data 2   | Data 3   |
+| Data 4   | Data 5   | Data 6   |
+
+  </tr>
+</table>
 
 The sensor functions use the following formula to calculate the distance from an object:\
     Distance = echo signal high time * Sound speed (340M/S)/2
