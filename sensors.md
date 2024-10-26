@@ -22,14 +22,15 @@ As a reminder, a good place to get some help on the [Arduino](https://www.arduin
   <tr>
     <td>
 
-![grove](uploads/0763afff589fc898ba879cdd66482a6d/grove.jpg){width=20%}
-   </td>
-    <td>
-
 | Column 1 | Column 2 | Column 3 |
 |----------|----------|----------|
 | Data 1   | Data 2   | Data 3   |
 | Data 4   | Data 5   | Data 6   |
+
+   </td>
+    <td>
+
+![grove](uploads/0763afff589fc898ba879cdd66482a6d/grove.jpg){width=20%}
 
    </td>
   </tr>
