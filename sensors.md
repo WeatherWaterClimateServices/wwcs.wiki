@@ -6,7 +6,8 @@ As a reminder, a good place to get some help on the [Arduino](https://www.arduin
 
 ### ✓ Sensors approved:
 
-#### Grove Ultrasonic Distance sensor v2.0** [Datasheet](https://files.seeedstudio.com/wiki/Grove_Ultrasonic_Ranger/res/Grove-Ultrasonic_Ranger_WiKi.pdf).\
+#### Grove Ultrasonic Distance sensor v2.0**
+[Datasheet](https://files.seeedstudio.com/wiki/Grove_Ultrasonic_Ranger/res/Grove-Ultrasonic_Ranger_WiKi.pdf).\
 **Price:** CHF 5.65 (lowest price found: 3.50 CHF).\
 The sensor functions use the following formula to calculate the distance from an object:\
 Distance = echo signal high time * Sound speed (340M/S)/2
@@ -29,8 +30,10 @@ Distance = echo signal high time * Sound speed (340M/S)/2
   </tr>
 </table>
 
-**HC-SR04 Ultrasonic Distance sensor**: needs 5V operating voltage, so it is not possible to use it with the Lilygo TSIM7000G board. [Datasheet](https://cdn.sparkfun.com/datasheets/Sensors/Proximity/HCSR04.pdf).\
-  **Price:** $6.00 (lowest price found: 3 CHF).
+#### HC-SR04 Ultrasonic Distance sensor
+[Datasheet](https://cdn.sparkfun.com/datasheets/Sensors/Proximity/HCSR04.pdf).\
+This sensor needs 5V operating voltage, so it is not possible to use it with the Lilygo TSIM7000G board.\
+**Price:** $6.00 (lowest price found: 3 CHF).
 
 <table>
   <tr>
