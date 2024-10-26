@@ -7,46 +7,17 @@ As a reminder, a good place to get some help on the [Arduino](https://www.arduin
 * ✓ Sensors approved:
   - Grove Ultrasonic Distance sensor v2.0, [Datasheet](https://files.seeedstudio.com/wiki/Grove_Ultrasonic_Ranger/res/Grove-Ultrasonic_Ranger_WiKi.pdf).\
     **Price:** CHF 5.65 (lowest price found: 3.50 CHF).
+    
+    |   |   |
+    |---|---|
+    | Operating voltage | 3.2-5.2 V |
+    | Measuring range | 2-350 cm |
+    | Resolution | 1 cm |
+    | Measurement angle | 15 ° |
+    | Working temperature | -10 °C to 60 °C |
 
-<table>
-<tr>
-<th>
-
-</th>
-<th>
-
-</th>
-</tr>
-<tr>
-<td>Operating voltage</td>
-<td>3.2-5.2 V</td>
-</tr>
-<tr>
-<td>Measuring range</td>
-<td>
-
-* 2-350 cm
-</td>
-</tr>
-<tr>
-<td>Resolution</td>
-<td>1 cm</td>
-</tr>
-<tr>
-<td>Measurement angle</td>
-<td>15 °</td>
-</tr>
-<tr>
-<td>Working temperature</td>
-<td>
-
-\-10 °C to 60 °C
-</td>
-</tr>
-</table>
-
-The Formula used by this sensor to measure the distance is:\
-Distance = echo signal high time \* Sound speed (340M/S)/2
+    The sensor functions use the following formula to calculate the distance from an object:\
+    Distance = echo signal high time * Sound speed (340M/S)/2
 
 - HC-SR04 Ultrasonic Distance sensor: needs 5V operating voltage, so it is not possible to use it with the Lilygo TSIM7000G board. [Datasheet](https://cdn.sparkfun.com/datasheets/Sensors/Proximity/HCSR04.pdf).\
   **Price:** $6.00 (lowest price found: 3 CHF).
