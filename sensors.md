@@ -41,7 +41,6 @@ As a reminder, a good place to get some help on the [Arduino](https://www.arduin
     <td>
       <tr>
         <img src="uploads/0763afff589fc898ba879cdd66482a6d/grove.jpg" alt="Your Image Description" width="200"/>
-      <tr>
     </td>
     <td>
 
