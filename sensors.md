@@ -7,6 +7,8 @@ As a reminder, a good place to get some help on the [Arduino](https://www.arduin
 * ✓ Sensors approved:
   - Grove Ultrasonic Distance sensor v2.0, [Datasheet](https://files.seeedstudio.com/wiki/Grove_Ultrasonic_Ranger/res/Grove-Ultrasonic_Ranger_WiKi.pdf).\
     **Price:** CHF 5.65 (lowest price found: 3.50 CHF).
+    The sensor functions use the following formula to calculate the distance from an object:\
+    Distance = echo signal high time * Sound speed (340M/S)/2
 
 <table>
   <tr>
