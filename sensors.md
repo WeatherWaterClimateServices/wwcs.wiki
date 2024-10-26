@@ -40,22 +40,18 @@ As a reminder, a good place to get some help on the [Arduino](https://www.arduin
 <table>
   <tr>
     <td>
-    |   |   |
-    |---|---|
-    | Operating voltage | 3.2-5.2 V |
-    | Measuring range | 2-350 cm |
-    | Resolution | 1 cm |
-    | Measurement angle | 15 ° |
-    | Working temperature | -10 °C to 60 °C |
-<img src="uploads/0763afff589fc898ba879cdd66482a6d/grove.jpg" alt="Your Image Description" width="150"/>
+
+| Column 1 | Column 2 | Column 3 |
+|----------|----------|----------|
+| Data 1   | Data 2   | Data 3   |
+| Data 4   | Data 5   | Data 6   |
+
     </td>
     <td>
-
-<img src="uploads/0763afff589fc898ba879cdd66482a6d/grove.jpg" width="200"/>
-
+      <img src="uploads/0763afff589fc898ba879cdd66482a6d/grove.jpg" alt="Your Image Description" width="150"/>
     </td>
   </tr>
-</table>    
+</table>
 
 The sensor functions use the following formula to calculate the distance from an object:\
     Distance = echo signal high time * Sound speed (340M/S)/2
