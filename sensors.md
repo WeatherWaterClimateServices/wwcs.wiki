@@ -22,15 +22,18 @@ As a reminder, a good place to get some help on the [Arduino](https://www.arduin
   <tr>
     <td>
 
-| Column 1 | Column 2 | Column 3 |
-|----------|----------|----------|
-| Data 1   | Data 2   | Data 3   |
-| Data 4   | Data 5   | Data 6   |
+|   |   |
+|---|---|
+| Operating voltage | 3.2-5.2 V |
+| Measuring range | 2-350 cm |
+| Resolution | 1 cm |
+| Measurement angle | 15 ° |
+| Working temperature | -10 °C to 60 °C |
 
    </td>
     <td>
 
-![grove](uploads/0763afff589fc898ba879cdd66482a6d/grove.jpg){width=20%}
+![grove](uploads/0763afff589fc898ba879cdd66482a6d/grove.jpg){width=40%}
 
    </td>
   </tr>
@@ -38,9 +41,8 @@ As a reminder, a good place to get some help on the [Arduino](https://www.arduin
 
 <table>
   <tr>
-    <tr>
-      <td>
-        <img src="uploads/0763afff589fc898ba879cdd66482a6d/grove.jpg" alt="Your Image Description" width="200"/>
+    <td>
+      <img src="uploads/0763afff589fc898ba879cdd66482a6d/grove.jpg" alt="Your Image Description" width="200"/>
     </td>
     <td>
 
