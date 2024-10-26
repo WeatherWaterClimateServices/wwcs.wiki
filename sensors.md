@@ -46,7 +46,6 @@ As a reminder, a good place to get some help on the [Arduino](https://www.arduin
 | Data 1   | Data 2   | Data 3   |
 | Data 4   | Data 5   | Data 6   |
 
-    </td>
     <td>
       <img src="uploads/0763afff589fc898ba879cdd66482a6d/grove.jpg" alt="Your Image Description" width="150"/>
     </td>
