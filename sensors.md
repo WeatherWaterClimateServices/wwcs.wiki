@@ -18,6 +18,23 @@ As a reminder, a good place to get some help on the [Arduino](https://www.arduin
 
 ![grove](uploads/0763afff589fc898ba879cdd66482a6d/grove.jpg){width=20%}
 
+<table>
+  <tr>
+    <td>
+
+![grove](uploads/0763afff589fc898ba879cdd66482a6d/grove.jpg){width=20%}
+   </td>
+    <td>
+
+| Column 1 | Column 2 | Column 3 |
+|----------|----------|----------|
+| Data 1   | Data 2   | Data 3   |
+| Data 4   | Data 5   | Data 6   |
+
+   </td>
+  </tr>
+</table>
+
     The sensor functions use the following formula to calculate the distance from an object:\
     Distance = echo signal high time * Sound speed (340M/S)/2
 
