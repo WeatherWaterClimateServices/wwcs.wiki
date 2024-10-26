@@ -5,15 +5,15 @@ As a reminder, a good place to get some help on the [Arduino](https://www.arduin
 ## Snow height measurement
 
 * ✓ Sensors approved:
-  - Grove Ultrasonic Distance sensor v2.0, [Datasheet](https://files.seeedstudio.com/wiki/Grove_Ultrasonic_Ranger/res/Grove-Ultrasonic_Ranger_WiKi.pdf).\
-    **Price:** CHF 5.65 (lowest price found: 3.50 CHF).\
-    The sensor functions use the following formula to calculate the distance from an object:\
-    Distance = echo signal high time * Sound speed (340M/S)/2
+**1. Grove Ultrasonic Distance sensor v2.0** [Datasheet](https://files.seeedstudio.com/wiki/Grove_Ultrasonic_Ranger/res/Grove-Ultrasonic_Ranger_WiKi.pdf).\
+**Price:** CHF 5.65 (lowest price found: 3.50 CHF).\
+The sensor functions use the following formula to calculate the distance from an object:\
+Distance = echo signal high time * Sound speed (340M/S)/2
 
 <table>
   <tr>
     <td>
-      <img src="uploads/0763afff589fc898ba879cdd66482a6d/grove.jpg" alt="Your Image Description" width="300"/>
+      <img src="uploads/0763afff589fc898ba879cdd66482a6d/grove.jpg" alt="Your Image Description" width="250"/>
     </td>
     <td>
 
@@ -28,13 +28,13 @@ As a reminder, a good place to get some help on the [Arduino](https://www.arduin
   </tr>
 </table>
 
-   - HC-SR04 Ultrasonic Distance sensor: needs 5V operating voltage, so it is not possible to use it with the Lilygo TSIM7000G board. [Datasheet](https://cdn.sparkfun.com/datasheets/Sensors/Proximity/HCSR04.pdf).\
+**HC-SR04 Ultrasonic Distance sensor**: needs 5V operating voltage, so it is not possible to use it with the Lilygo TSIM7000G board. [Datasheet](https://cdn.sparkfun.com/datasheets/Sensors/Proximity/HCSR04.pdf).\
   **Price:** $6.00 (lowest price found: 3 CHF).
 
 <table>
   <tr>
     <td>
-      <img src="uploads/745d74675d3c7795defad5c3f0a308bd/hcsr04.jpg" alt="Your Image Description" width="300"/>
+      <img src="uploads/745d74675d3c7795defad5c3f0a308bd/hcsr04.jpg" alt="Your Image Description" width="250"/>
     </td>
     <td>
 
