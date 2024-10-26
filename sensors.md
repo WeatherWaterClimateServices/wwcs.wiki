@@ -26,8 +26,8 @@ As a reminder, a good place to get some help on the [Arduino](https://www.arduin
   </tr>
 </table>
 
-    The sensor functions use the following formula to calculate the distance from an object:\
-    Distance = echo signal high time * Sound speed (340M/S)/2
+
+    The sensor functions use the following formula to calculate the distance from an object:\    Distance = echo signal high time * Sound speed (340M/S)/2
 
    - HC-SR04 Ultrasonic Distance sensor: needs 5V operating voltage, so it is not possible to use it with the Lilygo TSIM7000G board. [Datasheet](https://cdn.sparkfun.com/datasheets/Sensors/Proximity/HCSR04.pdf).\
   **Price:** $6.00 (lowest price found: 3 CHF).
