@@ -7,37 +7,6 @@ As a reminder, a good place to get some help on the [Arduino](https://www.arduin
 * ✓ Sensors approved:
   - Grove Ultrasonic Distance sensor v2.0, [Datasheet](https://files.seeedstudio.com/wiki/Grove_Ultrasonic_Ranger/res/Grove-Ultrasonic_Ranger_WiKi.pdf).\
     **Price:** CHF 5.65 (lowest price found: 3.50 CHF).
-    
-|   |   |
-|---|---|
-| Operating voltage | 3.2-5.2 V |
-| Measuring range | 2-350 cm |
-| Resolution | 1 cm |
-| Measurement angle | 15 ° |
-| Working temperature | -10 °C to 60 °C |
-
-![grove](uploads/0763afff589fc898ba879cdd66482a6d/grove.jpg){width=20%}
-
-<table>
-  <tr>
-    <td>
-
-|   |   |
-|---|---|
-| Operating voltage | 3.2-5.2 V |
-| Measuring range | 2-350 cm |
-| Resolution | 1 cm |
-| Measurement angle | 15 ° |
-| Working temperature | -10 °C to 60 °C |
-
-   </td>
-    <td>
-
-![grove](uploads/0763afff589fc898ba879cdd66482a6d/grove.jpg){width=40%}
-
-   </td>
-  </tr>
-</table>
 
 <table>
   <tr>
