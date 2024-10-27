@@ -178,7 +178,7 @@ See above.
 
 Temperature accuracy (Ta = ambient T, To = object T), taken from the datasheet:
 
-![Screenshot_2024-10-20_113733](uploads/d8c327ec68eafe5b8cce2cce50992ca3/Screenshot_2024-10-20_113733.png){width=40%}
+![Screenshot_2024-10-20_113733](uploads/d8c327ec68eafe5b8cce2cce50992ca3/Screenshot_2024-10-20_113733.png){width=45%}
 
 ## Irradiance measurement/light sensors
 
