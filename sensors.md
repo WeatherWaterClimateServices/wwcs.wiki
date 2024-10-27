@@ -97,9 +97,10 @@ This sensor has the same I2C address as the TSL2591 sensor, and it is not possib
 |   |   |
 |---|---|
 | Operating voltage | 2.15 - 5.5 V |
-| Accuracy | $plusmn |
-| Measurement angle | 15 ° |
-| Working temperature | -15 °C to 70 °C |
+| Accuracy | +/- 2% RH and +/- 0.2 °C |
+| Resolution | 0.01% RH, 0.01 °C |
+| Range | 0% to 100% RH, -40 °C to 125 °C |
+| Operating temperature range| -40 °C to 125 °C |
 
   </tr>
 </table>
