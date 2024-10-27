@@ -7,7 +7,7 @@ As a reminder, a good place to get some help on the [Arduino](https://www.arduin
 ### ✓ Sensors approved:
 
 #### Grove Ultrasonic Distance sensor v2.0
-[Datasheet](https://files.seeedstudio.com/wiki/Grove_Ultrasonic_Ranger/res/Grove-Ultrasonic_Ranger_WiKi.pdf).\
+[Datasheet](https://files.seeedstudio.com/wiki/Grove_Ultrasonic_Ranger/res/Grove-Ultrasonic_Ranger_WiKi.pdf)\
 **Price:** CHF 5.65 (lowest price found: 3.50 CHF).\
 The sensor functions use the following formula to calculate the distance from an object:\
 Distance = echo signal high time * Sound speed (340M/S)/2
@@ -31,7 +31,7 @@ Distance = echo signal high time * Sound speed (340M/S)/2
 </table>
 
 #### HC-SR04 Ultrasonic Distance sensor
-[Datasheet](https://cdn.sparkfun.com/datasheets/Sensors/Proximity/HCSR04.pdf).\
+[Datasheet](https://cdn.sparkfun.com/datasheets/Sensors/Proximity/HCSR04.pdf)\
 This sensor needs 5V operating voltage, so it is not possible to use it with the Lilygo TSIM7000G board.\
 **Price:** $6.00 (lowest price found: 3 CHF).
 
@@ -44,6 +44,32 @@ This sensor needs 5V operating voltage, so it is not possible to use it with the
 
 |   |   |
 |---|---|
+| Operating voltage | 2.6 - 3.5 V |
+| Measured distance | up to 2 m |
+| Measurement angle | 15 ° |
+| Infrared emitter | 940 nm |
+
+  </tr>
+</table>
+
+### ✘ Sensor not approved:
+
+#### VL53L0X Laser rangefinder
+
+[Datasheet](https://www.google.com/url?sa=t&source=web&rct=j&opi=89978449&url=https://www.st.com/resource/en/datasheet/vl53l0x.pdf&ved=2ahUKEwis_aTS-8GGAxWc_rsIHReqAT8QFnoECBIQAQ&usg=AOvVaw2D772P0Ms66VJ7lbKKynB-)\
+
+This sensor has the same I2C address as the TSL2591 sensor, and it is not possible to change it either in software or in hardware. Furthermore, at ambient temperature (T around 25°C) it overestimates the distance by a couple centimeters.\
+**Price:** $10.00 (lowest price found: $3.50).
+
+<table>
+  <tr>
+    <td>
+      <img src="uploads/e8afc663b3b6402a144e49530a8ae1d4/vl53l0x.png" alt="Your Image Description" width="250"/>
+    </td>
+    <td>
+
+|   |   |
+|---|---|
 | Operating voltage | 5 V |
 | Measuring range | 0.02 - 4 m |
 | Measurement angle | 15 ° |
@@ -51,11 +77,6 @@ This sensor needs 5V operating voltage, so it is not possible to use it with the
 
   </tr>
 </table>
-
-
-* ✘ Sensor not approved:
-  - VL53L0X Laser rangefinder: has the same I2C address as the TSL2591 sensor, and it is not possible to change it either in software as in hardware. Furthermore, at ambient temperature (T aroud 25°C) it overestimates the distance by a couple centimeters. [Datasheet](https://www.google.com/url?sa=t&source=web&rct=j&opi=89978449&url=https://www.st.com/resource/en/datasheet/vl53l0x.pdf&ved=2ahUKEwis_aTS-8GGAxWc_rsIHReqAT8QFnoECBIQAQ&usg=AOvVaw2D772P0Ms66VJ7lbKKynB-).\
-    **Price:** $10.00 (lowest price found: $3.50).
 
 ## Soil Moisture measurement
 
