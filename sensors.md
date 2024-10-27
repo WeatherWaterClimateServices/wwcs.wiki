@@ -97,7 +97,7 @@ This sensor has the same I2C address as the TSL2591 sensor, and it is not possib
 |   |   |
 |---|---|
 | Operating voltage | 2.15 - 5.5 V |
-| Accuracy | +/- 2% RH and +/- 0.2 °C |
+| Accuracy | +/- 2% RH, +/- 0.2 °C |
 | Resolution | 0.01% RH, 0.01 °C |
 | Range | 0% to 100% RH, -40 °C to 125 °C |
 | Operating temperature range| -40 °C to 125 °C |
@@ -106,17 +106,47 @@ This sensor has the same I2C address as the TSL2591 sensor, and it is not possib
 </table>
 
 
-* ✘ Sensor not approved:
-  - Grove Moisture sensor: this is a resistive soil moisture sensor, it is not resistant to corrosion and therefore not durable for long-term outside use.\
-    **Price:** CHF 4.90 (lowest price found: 3 CHF).
-  - Capacitive Soil Moisture sensor v1.2: due to a loose/faulty contact it stopped measuring accurate values after a couple uses. [Datasheet](https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/2107/SEN0193_Web.pdf).\
-    **Price:** $8.00 (lowest price found: 3.50 CHF).
+### ✘ Sensor not approved:
+
+#### Grove Moisture sensor
+
+This is a resistive soil moisture sensor, it is not resistant to corrosion and therefore not durable for long-term outside use.\
+**Price:** CHF 4.90 (lowest price found: 3 CHF).
+
+#### Capacitive Soil Moisture sensor v1.2
+
+[Datasheet](https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/2107/SEN0193_Web.pdf)\
+Due to a loose/faulty contact it stopped measuring accurate values after a couple uses, and is therefore not recommended.\
+**Price:** $8.00 (lowest price found: 3.50 CHF).
 
 ## Air temperature and moisture measurement
 
-* ✓ Sensors approved:
-  - SHT30
-  - Grove temperature and humidity sensor
+### ✓ Sensors approved:
+
+#### SHT30\
+See above.
+
+#### Grove temperature and humidity sensor
+
+[Datasheet](https://www.sparkfun.com/datasheets/Sensors/Temperature/DHT22.pdf)\
+**Price:** 5.00 CHF
+
+<table>
+  <tr>
+    <td>
+      <img src="uploads/35f18df1ea2f61635095cbe4a4cd741e/dht22.jpg" alt="Your Image Description" width="250"/>
+    </td>
+    <td>
+
+|   |   |
+|---|---|
+| Operating voltage | 3.3 - 6 V |
+| Accuracy | 2% RH, 0.5°C |
+| Resolution | 0.1%, 0.1 °C |
+| Range | 5%-99% RH, -40°C to 80°C |
+
+  </tr>
+</table>
 
 ## Surface temperature measurement
 
