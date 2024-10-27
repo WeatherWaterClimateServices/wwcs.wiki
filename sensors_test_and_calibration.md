@@ -17,6 +17,7 @@ title: Sensors test and calibration
 
 
 
+
 ## Capacitive soil moisture sensor:
 This sensor was tested indoors at ambient temperature as well as completely submerged in water, to determine the minimum and maximum possible measured values (considering ambient air has a certain value of relative humidity). This would provide a sort of calibration of the sensor, as the later taken measurements are put into a range between the lowest (air) and the highest (water) measurement. After some time testing the sensor (optimizing the code snippet and integrating it in the weather station program), the sensor started measuring increasingly lower values, until the point it only measured a moisture value of 0. The exact same thing happened to the other identical capacitive soil moisture sensor I was using. After some investigating, it was clear that the problem lies in a defective/loose contact of the cable’s connection to jumper wires.  Some twisting of the wires’ connections made the sensor measure increasingly higher moisture values. In conclusion, if the cables’ endings/connections can’t be replaced by hand, it is advised not to use this type of sensor for this project. 
 
@@ -42,6 +43,24 @@ Sound speed depends on the temperature of the medium it travels in. The two diff
 ![dist_calibration](uploads/840824c8961790fdda7cd8fcd7778bae/dist_calibration.jpg){width=45%} ![dist_calibration_meter](uploads/afc92ba6f76e2e6e469bf57f12c4a59d/dist_calibration_meter.jpg){width=45%}
 
 The results showed a significant overestimation of the distance by cold temperatures. As expected, the longer the distance measured, the bigger the error by cold temperature.
+
+|   | Grove | HCSR-04 | Laser |
+|---|---|---|---|
+| Temperature: 25.8 °C |   |   |   |
+| Measurement with meter [cm] | 25.70 | 24.80 | 26.25 |
+| Sensor measurement [cm] | 25 | 24.99 | 28.7 |
+| Temperature: -25.0 °C |   |   |   |
+| Measurement with meter [cm] | 25.70 | 24.80 | 26.25 |
+| Sensor measurement [cm] | 28 | 27.40 | 28.1 |
+|---|---|---|---|
+| Measurement with meter [cm] | 95.5 | 95.5 | 101 |
+| Sensor measurement [cm] | 111 | 106.36 | 101.5 |
+|---|---|---|---|
+| Temperature: 24.6 °C |   |   |   |
+| Measurement with meter [cm] | 99.1 | 98.5 | 99.6 |
+| Sensor measurement [cm] | 101 | 97.0 | 104.2 |
+
+
 
 ![calibr_distance](uploads/06bb7a899446780f2dc3899c71106170/calibr_distance.png){width=50%}
 
