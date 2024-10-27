@@ -30,3 +30,17 @@ The following scheme shows which pins of the Lilygo board were used and which in
 ### Station setup
 This is a scheme of how the station was setup on the Weissfluhjoch Versuchsfeld of SLF.
 ![station_setup](uploads/fc1efcf5c482bf30c1881979e763e5d6/station_setup.png){width=75%}
+
+### Test station on Weissfluhjoch
+
+In the following section are some pictures of the test station, mounted on the Weissfluhjoch test field.
+
+The casing with the ultrasonic distance sensor (left) and the casing with the surface IR-temperature sensor (right):
+
+![station_grove](uploads/f69c118ccc9ad801a528b60aaf08c32a/station_grove.jpg){width=40%}
+![station_mlx](uploads/5bbeeb29114afd91a033a63f81358a95/station_mlx.jpg){width=40%}
+
+The whole station, up-close on the right:
+
+![station2](uploads/ba68ce3a5093f65e21b6edfd66f48756/station2.jpg){width=40%}
+![station_close](uploads/dac5a603408ed1633257f9c1f5595e2e/station_close.jpg){width=40%}
