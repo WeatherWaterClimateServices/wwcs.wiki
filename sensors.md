@@ -105,7 +105,6 @@ This sensor has the same I2C address as the TSL2591 sensor, and it is not possib
   </tr>
 </table>
 
-
 ### ✘ Sensor not approved:
 
 #### Grove Moisture sensor
@@ -177,6 +176,10 @@ See above.
   </tr>
 </table>
 
+Temperature accuracy (Ta = ambient T, To = object T), taken from the datasheet:
+
+![Screenshot_2024-10-20_113733](uploads/d8c327ec68eafe5b8cce2cce50992ca3/Screenshot_2024-10-20_113733.png)
+
 ## Irradiance measurement/light sensors
 
 ### ✓ Sensors approved:
@@ -204,7 +207,7 @@ See above.
   </tr>
 </table>
 
-Spectral responsivity (left) and Response to white LED vs. Temperature (right):
+Spectral responsivity (left) and Response to white LED vs. Temperature (right), taken from the datasheet:
 
 ![Screenshot_2024-10-27_151918](uploads/eac59ddeced303b98cf58d72226c826b/Screenshot_2024-10-27_151918.png){width=40%}
 ![Screenshot_2024-10-27_151949](uploads/0bcc8d1bb2cfe009f054e1e00e5d7094/Screenshot_2024-10-27_151949.png){width=40%}
