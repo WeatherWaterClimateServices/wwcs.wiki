@@ -16,6 +16,7 @@ title: Sensors test and calibration
 
 
 
+
 ## Capacitive soil moisture sensor:
 This sensor was tested indoors at ambient temperature as well as completely submerged in water, to determine the minimum and maximum possible measured values (considering ambient air has a certain value of relative humidity). This would provide a sort of calibration of the sensor, as the later taken measurements are put into a range between the lowest (air) and the highest (water) measurement. After some time testing the sensor (optimizing the code snippet and integrating it in the weather station program), the sensor started measuring increasingly lower values, until the point it only measured a moisture value of 0. The exact same thing happened to the other identical capacitive soil moisture sensor I was using. After some investigating, it was clear that the problem lies in a defective/loose contact of the cable’s connection to jumper wires.  Some twisting of the wires’ connections made the sensor measure increasingly higher moisture values. In conclusion, if the cables’ endings/connections can’t be replaced by hand, it is advised not to use this type of sensor for this project. 
 
@@ -57,7 +58,7 @@ The approach used to test the MLX90614 (surface IR temperature sensor) consists 
 ![mlx_calibr](uploads/b254a5f73278861c1557ec24307d3c4b/mlx_calibr.png){width=75%}
 
 Two observations were made. The measurements of the surface temperature of the ice baths at the same distance were almost constant (variability in the order of 0.05 °C). This proves that the sensor measurements are consistent. However, the measured temperature increased rapidly with increase distance from the target, at 10 cm distance from the ice bath, the measurement had an error of + 8 °C.
-This quite large error is due to the broad field of view of the sensor. The datasheet shows that the type MLX90614xAA has a field of view of ca. + 60° and – 60 °. This means that it receives signal from a total angle of 120°.
+This quite large error is due to the broad field of view of the sensor. The datasheet shows that the type MLX90614xAA receives signal from an angle of incidence of ca. + 60° and – 60 °. This means that it receives signal from a total angle of 120°.
 
 ![fov](uploads/d6672945aad7b7f5c0ee3630af20f423/fov.png){width=75%}
 ![fov_aa](uploads/0c32676c1a1715f212e46f6d65d3f36c/fov_aa.png){width=50%}
@@ -66,7 +67,7 @@ As the container for the ice bath was not very big, as soon as the distance from
 
 ![type_aa](uploads/b6970a36a107003f305a4a152d138402/type_aa.png){width=50%}
 
-This would represent a problem for the station, as the MLX90614 would have to be placed quite high (at least at 1.5 m from the ground) for it to measure snow height, but this means that it would also measure other objects on the snow surface (for example the pole of the weather station). For this reason, it was decided to order another type of MLX90614 sensor: the MLX90614xCC, which has a total field of view of ca. 60°.
+This would represent a problem for the station, as the MLX90614 would have to be placed quite high (at least at 1.5 m from the ground) for it to measure snow height, but this means that it would also measure other objects on the snow surface (for example the pole of the weather station). For this reason, it was decided to order another type of MLX90614 sensor: the MLX90614xCC, which has a total contribution of the signal from ca. 60° (total field of view of 35°).
 
 ![fov_cc](uploads/01bd9f24aea3c20080071fd0807c1474/fov_cc.png){width=50%}
 
