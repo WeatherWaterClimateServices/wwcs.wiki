@@ -206,9 +206,9 @@ See above.
 
 Spectral responsivity (left) and Response to white LED vs. Temperature (right):
 
-![Screenshot_2024-10-27_151918](uploads/eac59ddeced303b98cf58d72226c826b/Screenshot_2024-10-27_151918.png){width=40%}
+![Screenshot_2024-10-27_151918](uploads/eac59ddeced303b98cf58d72226c826b/Screenshot_2024-10-27_151918.png){width=20%}
 
-![Screenshot_2024-10-27_151949](uploads/0bcc8d1bb2cfe009f054e1e00e5d7094/Screenshot_2024-10-27_151949.png){width=40%}
+![Screenshot_2024-10-27_151949](uploads/0bcc8d1bb2cfe009f054e1e00e5d7094/Screenshot_2024-10-27_151949.png){width=20%}
 
 
 ### ✘ Sensors not approved:
