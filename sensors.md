@@ -179,18 +179,47 @@ See above.
 
 ## Irradiance measurement/light sensors
 
-* ✓ Sensors approved:
-  - Adafruit TSL2591 - High Dynamic Range Digital Light Sensor, [Datasheet](https://cdn-shop.adafruit.com/datasheets/TSL25911_Datasheet_EN_v1.pdf).\
-    **Price:** CHF 16.95 (lowest price found: 6.50 CHF).
-* ✘ Sensors not approved:
-  - BH1750 Ambient Light sensor: measures only illuminance (Lux). It is not possible to derive irradiance from illuminance.\
-    **Price: $6.00** (lowest price found: 2 CHF).
+### ✓ Sensors approved:
+
+#### Adafruit TSL2591 - High Dynamic Range Digital Light Sensor
+
+[Datasheet](https://cdn-shop.adafruit.com/datasheets/TSL25911_Datasheet_EN_v1.pdf)\
+**Price:** CHF 16.95 (lowest price found: 6.50 CHF).
+
+<table>
+  <tr>
+    <td>
+      <img src="uploads/3f268c111542d6b2520b7964bf77dfa1/tsl2591.jpg" alt="Your Image Description" width="250"/>
+    </td>
+    <td>
+
+|   |   |
+|---|---|
+| Operating voltage | 3.8 V |
+| Accuracy | 0.5 °C within T range of 0 °C-50 °C|
+| Number photodiodes | 2 |
+| Channel 0 | Full spectrum |
+| Channel 1 | IR |
+
+  </tr>
+</table>
+
+### ✘ Sensors not approved:
+
+#### BH1750 Ambient Light sensor
+
+Measures only illuminance (unit: lux). It is not possible to derive irradiance from illuminance.\
+**Price: $6.00** (lowest price found: 2 CHF).
 
 ## Rain Gauge
 
-* ✓ Sensors approved:
-  - Class Hall Magnetic Sensor (SE054): needs 5V operating voltage. [Datasheet](https://asset.conrad.com/media10/add/160267/c1/-/en/001485327DS01/datenblatt-1485327-iduino-1485327-hallsensor-passend-fuer-einplatinen-computer-arduino-1-st.pdf). However, due to lack of time, this sensor was not tested and not implemented in the measuring station.\
-    **Price:** CHF 2.45 (lowest price found: 1.50 euros).
+### ✓ Sensors approved:
+
+#### Class Hall Magnetic Sensor (SE054)
+
+[Datasheet](https://asset.conrad.com/media10/add/160267/c1/-/en/001485327DS01/datenblatt-1485327-iduino-1485327-hallsensor-passend-fuer-einplatinen-computer-arduino-1-st.pdf)\
+Needs 5V operating voltage. However, due to lack of time, this sensor was not tested and not implemented in the measuring station.\
+**Price:** CHF 2.45 (lowest price found: 1.50 euros).
 
 ## Documentation of problems encountered:
 
