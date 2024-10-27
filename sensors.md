@@ -80,8 +80,31 @@ This sensor has the same I2C address as the TSL2591 sensor, and it is not possib
 
 ## Soil Moisture measurement
 
-* ✓ Sensors approved:
-  - SHT30, measures temperature too
+### ✓ Sensors approved:
+
+#### SHT30 temperature and humidity sensor
+
+[Datasheet](https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/1067/HT_DS_SHT3x_DIS.pdf)\
+**Price:** CHF 6.50 ([Aliexpress](https://www.aliexpress.com/item/1005004632974749.html?spm=a2g0o.productlist.main.3.32094103TzlJOe&algo_pvid=38da8ea0-776b-42d4-b041-1a90a94ff0ec&algo_exp_id=38da8ea0-776b-42d4-b041-1a90a94ff0ec-1&pdp_npi=4%40dis%21TJS%21102.04%2176.56%21%21%219.57%217.18%21%40211b65d417201881695335604e497f%2112000029911511464%21sea%21CH%214099957806%21&curPageLogUid=wV9sY3cbAs58&utparam-url=scene%3Asearch%7Cquery_from%3A#nav-description)).\
+
+<table>
+  <tr>
+    <td>
+      <img src="uploads/512d53d7b250b64b1d9a72d3e3893c12/sht30.png" alt="Your Image Description" width="250"/>
+    </td>
+    <td>
+
+|   |   |
+|---|---|
+| Operating voltage | 2.15 - 5.5 V |
+| Accuracy | $plusmn |
+| Measurement angle | 15 ° |
+| Working temperature | -15 °C to 70 °C |
+
+  </tr>
+</table>
+
+
 * ✘ Sensor not approved:
   - Grove Moisture sensor: this is a resistive soil moisture sensor, it is not resistant to corrosion and therefore not durable for long-term outside use.\
     **Price:** CHF 4.90 (lowest price found: 3 CHF).
