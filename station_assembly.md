@@ -22,6 +22,11 @@ After considering these points, a relatively cheap solar panel has been chosen a
 
 The cable ending of the solar panel has then been cut off to be able to solder the two wires to the wire connection provided with the Lilygo board, in order to be able to connect the solar panels to the solar panel port of the board.
 
+### Board setup
+The following scheme shows which pins of the Lilygo board were used and which interfaces of the board were connected to antennas, or other cables.
+
+![Screenshot_2024-10-27_160412](uploads/c7e486340b7be52436f4ea631381252d/Screenshot_2024-10-27_160412.png){width=50%}
+
 ### Station setup
 This is a scheme of how the station was setup on the Weissfluhjoch Versuchsfeld of SLF.
 ![station_setup](uploads/fc1efcf5c482bf30c1881979e763e5d6/station_setup.png){width=75%}
