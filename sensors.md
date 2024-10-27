@@ -123,7 +123,8 @@ Due to a loose/faulty contact it stopped measuring accurate values after a coupl
 
 ### ✓ Sensors approved:
 
-#### SHT30\
+#### SHT30
+
 See above.
 
 #### Grove temperature and humidity sensor
@@ -150,9 +151,31 @@ See above.
 
 ## Surface temperature measurement
 
-* ✓ Sensors approved:
-  - MLX90614 Non-Contact Infrared Temperature Sensor (GY-906 IR), [Datasheet](https://cdn-reichelt.de/documents/datenblatt/A300/SEN-IR-TEMP_MANUAL_2022-04-27.pdf).\
-    **Price:** $18.00 (lowest price found: 10 CHF).
+### ✓ Sensors approved:
+
+#### MLX90614xCC Non-Contact Infrared Temperature Sensor (GY-906 IR)
+
+[Datasheet](https://cdn-reichelt.de/documents/datenblatt/A300/SEN-IR-TEMP_MANUAL_2022-04-27.pdf)\
+**Price:** CHF 5.50 (Aliexpress).
+
+<table>
+  <tr>
+    <td>
+      <img src="uploads/5432d757698d26cfb353d588cea42e8e/mlx.jpg" alt="Your Image Description" width="250"/>
+    </td>
+    <td>
+
+|   |   |
+|---|---|
+| Operating voltage | 3.3 - 5 V |
+| Accuracy | 0.5 °C within T range of 0 °C-50 °C|
+| Resolution | 0.02 °C |
+| Operating T range | -40°C to 85°C |
+| Ambient T range | -40°C to 125°C |
+| Object T range | -70°C to 380°C |
+
+  </tr>
+</table>
 
 ## Irradiance measurement/light sensors
 
