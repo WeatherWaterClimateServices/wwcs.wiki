@@ -10,7 +10,8 @@ When performing the distribution installation, there is no need to install any s
 
 <details>
 <summary>Some packages that are optional but can make your life easier</summary>
-The following packages are not strictly necessary but provide a better user experience when working on the system.
+
+ The following packages are not strictly necessary but provide a better user experience when working on the system.
 
 ```
 apt install joe
@@ -51,8 +52,7 @@ FONTSIZE="16x32"
 This only applies to virtualized systems, such as when running within [VirtualBox](https://www.virtualbox.org/)
 
 </summary>
-
- If running on VirtualBox (for example for testing), you have to configure port forwarding in order to be able to ssh to your virtual system. Depending on if your are using VirtualBox's GUI or from the command line, this is done differently. When running on Ubuntu you have to make sure that the native kernel for virtual machines is not running. Otherwise it has to be switched off with \\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\`sudo rmmod kvm_intel kvm\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\`. To make sure that this change is permanent add "blacklist kvm-intel" to the following line to the file \\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\` \\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\`/etc/modprobe.d/blacklist.conf\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\`.
+If running on VirtualBox (for example for testing), you have to configure port forwarding in order to be able to ssh to your virtual system. Depending on if your are using VirtualBox's GUI or from the command line, this is done differently. When running on Ubuntu you have to make sure that the native kernel for virtual machines is not running. Otherwise it has to be switched off with \\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\`sudo rmmod kvm_intel kvm\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\`. To make sure that this change is permanent add "blacklist kvm-intel" to the following line to the file \\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\` \\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\`/etc/modprobe.d/blacklist.conf\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\`.
 
 ### From the Graphical User Interface:
 
@@ -337,11 +337,12 @@ The following steps deploy the shiny applications and prepare their external fil
 7. Finally, the cronjobs to perform the automatic service calculations have to be installed, by running `crontab -e` and installing the following lines. **Note:** The key process is the cronjob_emos, which is launched at an approximate time when the ECMWF predictions starting at 00:00 become available (around 8 am UTC). The hour when it should be launched would hence vary depending what the local time is. The following hours refer to the time zone "Asia/Dushanbe" - change according your time zoe.
 
    ```shell
-   0 14 * * * /srv/shiny-server/dashboard/CRON/cronjob_emos.sh 
-   0 * * * * /srv/shiny-server/dashboard/CRON/cronjob_wwcs_data.sh 
-   0 23 * * * /srv/shiny-server/planting/CRON/cronjob_planting.sh 
-   0 1 * * *  /srv/shiny-server/irrigation/CRON/cronjob_irrigation.sh 
-   
+   0 14 * * * /srv/shiny-server/dashboard/service/cronjob_emos.sh
+   0 * * * * /srv/shiny-server/dashboard/service/cronjob_wwcs_data.sh
+   0 1 * * * /srv/shiny-server/planting/service/cronjob_planting.sh 
+   0 1 * * * /srv/shiny-server/harvest/service/cronjob_harvest.sh 
+   0 */4 * * * /srv/shiny-server/harvest/service/noaa_star/cronjob_noaa_data.sh 
+   0 1 * * *  /srv/shiny-server/irrigation/service/cronjob_irrigation.sh
    ```
 
 After the installation, the script "cronjob_emos.sh" will download the forecast information. By default this will retrive the forecast information of the last 30 days which may take multiple days to retrieve to the ECMWF queuing system. You have to check if all cronjobs run through without an error to ensure that the individual service can run. **Note:** A useful and light weight tool to monitor the cronjobs is https://healthchecks.io/ which allows to add a ping to each cronjob and have an e-mail trigger as well as an overview page to manage the jobs.
