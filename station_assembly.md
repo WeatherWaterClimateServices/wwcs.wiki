@@ -22,6 +22,22 @@ After considering these points, a relatively cheap solar panel has been chosen a
 
 The cable ending of the solar panel has then been cut off to be able to solder the two wires to the wire connection provided with the Lilygo board, in order to be able to connect the solar panels to the solar panel port of the board.
 
+## Hardware modifications
+
+This is a list of all the hardware modifications I had to do on the different electronics for the station.
+
+- Solder the cable of the solar panels to the cable that connects to the solar panel interface of the board
+- Solder multiple male connector headers (pins) to a busboard to daisy chain multiple sensors on the same I2C line, to be able to connect multiple sensors in series to the SCL, SDA, V3V and GND pins of the board (as explained earlier in the section 'Busboard')
+- If necessary, solder the male connector headers pins (which have been provided with the sensors) to the sensors
+- Replace the cable plugs of the SHT30 sensors (in the picture below on the left), to put the female jumper cables plugs (crimp connectors)
+
+![SHT30_Endungen](uploads/e7e0f0f57b1040165bc55c9e47472023/SHT30_Endungen.png){width=50%}
+
+![female_jumper](uploads/3900267a0f0c178308aac0023da14113/female_jumper.jpg){width=50%}
+
+- Prepare the cables that are going to connect the sensors to the board: cut them at the desired length and put female jumper cable plugs (crimp connectors) on the wires of one cable end. For the cables that are going to be connected to I2C sensors (TSL2591, SHT30 and MLX90614) put the female jumper cable plugs on the other cable end as well. For both Grove sensors (they have a special 4-pin Grove interface), solder the wires to the Grove cable (that has the 4-pin Grove interface), by previously cutting the Grove plug on one end, and secure the soldered part with a heat shrink tube.
+
+
 ## Board setup
 The following scheme shows which pins of the Lilygo board were used and which interfaces of the board were connected to antennas, or other cables.
 
@@ -30,6 +46,19 @@ The following scheme shows which pins of the Lilygo board were used and which in
 ## Station setup
 This is a scheme of how the station was setup on the Weissfluhjoch Versuchsfeld of SLF.
 ![station_setup](uploads/fc1efcf5c482bf30c1881979e763e5d6/station_setup.png){width=75%}
+
+The following steps explain the approach taken to build the station:
+
+- A steel pole of ca. 30 mm diameter was used as the vertical pole of the station, and an aluminum pole of ca. 45 mm diameter was used as the horizontal pole.
+- After the vertical pole was put about 40-50 cm deep into the ground, it was secured with 4 cables (ca. 4.5 m long, for lack of shorter ones) that were hammered into the ground. The horizontal pole was then fixed on the vertical pole at a height of ca. 1.88 m above the ground, with West-East orientation. The orientation of the horizontal pole prevents the station from creating shade on its own sensors. This works because in winter the sun rises at SE and sets in SW, with a path in the sky that passes south to Zenith at midday.
+- The TSL2591 light sensor was placed horizontally, on the top vertical pole, oriented to the south. This way we prevent other parts of the station casting shadows on the radiation sensor.
+- The radiation shield containing the Grove temperature and humidity sensor was placed on the top of the vertical pole, oriented to the north.
+- The horizontal pole was fixed so that one side was longer than the other: ca. 0.8 m on the side of the Grove distance sensor, and 1.2 m on the side of the MLX90614 sensor, to prevent the MLX90614 sensor of measuring also the surface temperature of the station pole. Both sensors (Grove and MLX90614) were placed at the most outwards position on the horizontal pole. The solar panel was placed on the horizontal arm, on the same side as the MLX90614, tilted at approximately 45° facing the south, to catch the most sunlight (in winter).
+- The SHT 30 sensor was placed 30 cm deep in the ground, at ca. 20 cm distance from the pole of the station, to avoid potential influences.
+- The electronic housing containing the Lilygo board was placed on the vertical pole just below the horizontal pole.
+- To fix all electronic housing of the sensors on the poles metal plates were screwed to the electronic housing. The sensors and the solar panel on the horizontal pole were fixed using cable ties, as they only have to stay horizontal, and the casings on the vertical poles were fixed with metal rings.  
+- Since the Grove ultrasonic distance sensor and the surface IR- temperature sensor must have the sensor part sticking outside of the casing, circular holes were drilled into the plastic casing. After inserting the sensors, the holes were made waterproof with silicone finish.
+- Cable glands were used in all electronic casings, in order to make the cable entries in the casings waterproof.
 
 ## Test station on Weissfluhjoch
 
