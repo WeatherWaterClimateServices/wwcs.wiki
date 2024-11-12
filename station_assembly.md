@@ -31,9 +31,9 @@ This is a list of all the hardware modifications I had to do on the different el
 - If necessary, solder the male connector headers pins (which have been provided with the sensors) to the sensors
 - Replace the cable plugs of the SHT30 sensors (in the picture below on the left), to put the female jumper cables plugs (crimp connectors)
 
-![SHT30_Endungen](uploads/e7e0f0f57b1040165bc55c9e47472023/SHT30_Endungen.png){width=50%}
+![SHT30_Endungen](uploads/e7e0f0f57b1040165bc55c9e47472023/SHT30_Endungen.png){width=30%}
 
-![female_jumper](uploads/3900267a0f0c178308aac0023da14113/female_jumper.jpg){width=50%}
+![female_jumper](uploads/3900267a0f0c178308aac0023da14113/female_jumper.jpg){width=30%}
 
 - Prepare the cables that are going to connect the sensors to the board: cut them at the desired length and put female jumper cable plugs (crimp connectors) on the wires of one cable end. For the cables that are going to be connected to I2C sensors (TSL2591, SHT30 and MLX90614) put the female jumper cable plugs on the other cable end as well. For both Grove sensors (they have a special 4-pin Grove interface), solder the wires to the Grove cable (that has the 4-pin Grove interface), by previously cutting the Grove plug on one end, and secure the soldered part with a heat shrink tube.
 
