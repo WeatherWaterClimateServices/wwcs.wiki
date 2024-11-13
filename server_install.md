@@ -1,0 +1,377 @@
+Here are the steps to install the server side components on a fresh [Ubuntu22.04 server](https://ubuntu.com/download/server) install (it is recommended to stick to [Long Term Support](https://ubuntu.com/about/release-cycle) releases as you probably don't want to migrate your system twice a year like with non-LTS releases).
+
+When performing the distribution installation, there is no need to install any server component as what is required will be installed later.
+
+[[_TOC_]]
+
+# Basic packages and configuration
+
+## basic packages
+
+<details>
+<summary>Some packages that are optional but can make your life easier</summary>
+
+ The following packages are not strictly necessary but provide a better user experience when working on the system.
+
+```
+apt install joe
+```
+
+</details>
+
+## Optional: console configuration
+
+<details>
+<summary>
+
+If you want to enjoy a larger and more readable [console](https://en.wikipedia.org/wiki/Virtual_console), follow these steps!
+
+</summary>
+
+* as sudo, edit file `/etc/default/grub` and add the following configuration key `GRUB_GFXPAYLOAD_LINUX=1600x1200` (here in order to get a 1600x1200 screen size)
+* update grub with `sudo update-grub` and reboot
+* you can also change the console fonts with either:
+  * `sudo dpkg-reconfigure console-setup` (then make sure the _UTF-8_ encoding is selected, then keep the default _Guess optimal character set_ and then select the font family and font size that you want)
+  * or directly edit file `/etc/default/console-setup`, for example such as
+
+```
+ACTIVE_CONSOLES="/dev/tty[1-6]"
+CHARMAP="UTF-8"
+CODESET="guess"
+FONTFACE="TerminusBold"
+FONTSIZE="16x32"
+```
+
+</details>
+
+## Optional: virtualized systems
+
+<details>
+<summary>
+
+This only applies to virtualized systems, such as when running within [VirtualBox](https://www.virtualbox.org/)
+
+</summary>
+If running on VirtualBox (for example for testing), you have to configure port forwarding in order to be able to ssh to your virtual system. Depending on if your are using VirtualBox's GUI or from the command line, this is done differently. When running on Ubuntu you have to make sure that the native kernel for virtual machines is not running. Otherwise it has to be switched off with \\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\`sudo rmmod kvm_intel kvm\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\`. To make sure that this change is permanent add "blacklist kvm-intel" to the following line to the file \\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\` \\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\`/etc/modprobe.d/blacklist.conf\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\`.
+
+### From the Graphical User Interface:
+
+1. Make sure the virtual system is not running (so shut it down if necessary with `sudo shutdown now`)
+2. Port forwarding for ssh
+   * select the system, click on _configuration_ \> _Network_. Then select the proper adapter (most probably _Adapter 1_). Edit the advanced setting _Advanced_ \> _Port Forwarding_ and add a new forwarding rule such as "_ssh | TCP | 127.0.0.1 | 2222 | 10.0.2.15 | 22_" in order to forward all connections on localhost port 2222 to port 22 of the virtual host 10.0.2.15 (this IP is the virtual host ip that you can find by running `ip a` in its console)
+   * now you can ssh to the virtual host with \`ssh {username}@localhost -p 2222
+3. Port forwarding for the web server
+   * select the system, click on _configuration_ \> _Network_. Then select the proper adapter (most probably _Adapter 1_). Edit the advanced setting _Advanced_ \> _Port Forwarding_ and add a new forwarding rule such as "_http | TCP | 127.0.0.1 | 8080 | 10.0.2.15 | 80_" in order to forward all connections on localhost port 8080 to port 80 of the virtual host 10.0.2.15 (this IP is the virtual host ip that you can find by running `ip a` in its console)
+   * add another similar entry for https: "_https | TCP | 127.0.0.1 | 4430 | 10.0.2.15 | 443_"
+   * now you can connect to the web server (when it runs!) by giving the [_http://localhost:8080_](http://localhost:8080) url in your browser navigation bar (as well as [_https://localhost:4430_](https://localhost:4430) for the https version)
+
+### From the Command Line Interface:
+
+1. Preparation
+   * Get the virtual image VM name (if you don't remember it, you can get it with `vboxmanage list vms`)
+   * Make sure the virtual system is not running, shut it down from outside the virtual system with `VBoxManage controlvm "{VM_name}" acpipowerbutton` (avoid `poweroff` because data may be lost)
+2. Port forwarding configuration
+   * Port forwarding for ssh: `VBoxManage modifyvm "{VM_name}" --natpf1 "ssh,tcp,,2222,,22"`
+   * Port forwarding for the web server `VBoxManage modifyvm "{VM_name}" --natpf1 "http,tcp,,8080,,80"` and `VBoxManage modifyvm "{VM_name}" --natpf1 "https,tcp,,4430,,443"`
+   * You can also delete existing rules with `VBoxManage modifyvm "{VM_name}" --natpf1 delete "{forwarding_rule_name}"`
+3. Restarting and testing
+   * Now restart the VM: `VBoxManage startvm "{VM_name}" --type headless`
+   * now you can connect to the web server (when it runs!) by giving the [_http://localhost:8080_](http://localhost:8080) url in your browser navigation bar (as well as [_https://localhost:4430_](https://localhost:4430) for the https version)
+4. Please note that you can also save a VM current state with `vboxmanage export "{VM_name}" -o {VM_name}.ova`, import a saved backup with `vboxmanage import {VM_name}.ova` and much more command line options described in the [official documentation](https://www.oracle.com/technical-resources/articles/it-infrastructure/admin-manage-vbox-cli.html)
+5. Increase network adapter speed: `VBoxManage bandwidthctl "{VM_name}" add "NetworkGroup" --type network --limit 1000` and `VBoxManage modifyvm "{VM_name}" --nicbandwidthgroup1 "NetworkGroup"`
+
+### Port forwarding on the host system
+
+Linux does not allow non-privileged users run processes on ports \< 1024. This means that you can not forward port 80 (for http) of the guest VM to port 80 of the host. One way to walk around this problem is to redirect traffic (here with [iptables](https://www.frozentux.net/documents/iptables-tutorial/) firewall rules) from the host port 80 to the host port 8080 that itself is forwarded to port 80 of the guest. The same also applies to port 443 (for https).
+
+```mermaid
+flowchart LR
+    A(Client - http) --> B[Host:80]
+    B --> |iptables| C[Host:8080]
+    C -->|VirutalBox <br/> port forwarding| D[Guest:80]
+```
+
+```mermaid
+flowchart LR
+    A(Client - http) --> B[Host:443]
+    B --> |iptables| C[Host:4430]
+    C -->|VirutalBox <br/> port forwarding| D[Guest:443]
+```
+
+1. Redirect http traffic (as _root_ or _sudo_)
+   * Redirect all incoming traffic on all public interfaces from port 80 to port 8080 `iptables -A PREROUTING -t nat -p tcp --dport 80 -j REDIRECT --to-port 8080`
+   * Redirect all localhost traffic from port 80 to port 8080 `iptables -t nat -I OUTPUT -p tcp -d 127.0.0.1 --dport 80 -j REDIRECT --to-ports 8080`
+   * Optional rule: redirect all localhost traffic directed to the public IP (or hostname) of the service `iptables -t nat -I OUTPUT -p tcp -d {hostname.ch} --dport 80 -j REDIRECT --to-ports 8080`
+2. Redirect https traffic (as _root_ or _sudo_)
+   * Redirect all incoming traffic on all public interfaces from port 443 to port 4430 `iptables -A PREROUTING -t nat -p tcp --dport 443 -j REDIRECT --to-port 4430`
+   * Redirect all localhost traffic from port 443 to port 4430 `iptables -t nat -I OUTPUT -p tcp -d 127.0.0.1 --dport 443 -j REDIRECT --to-ports 4430`
+   * Optional rule: redirect all localhost traffic directed to the public IP (or hostname) of the service `iptables -t nat -I OUTPUT -p tcp -d {hostname.ch} --dport 443 -j REDIRECT --to-ports 4430`
+3. Make these rules persitent
+   * Install _iptables-persistent_ with `sudo apt install iptables-persistent`
+   * Update persistent iptables with new rules: `sudo iptables-save > /etc/iptables/rules.v4` (for IPv4) or `sudo ip6tables-save > /etc/iptables/rules.v6` (for IPv6)
+
+### Autostart at boot
+
+To automatically start the virtual machine when the server boots, add the `/etc/systemd/system/vbox_wwcs.service` service file. The contents of this file are available as well in the repo, in `ServerSetup/systemd/vbox_wwcs.service`.
+
+Then, to start/stop the virtual machine with systemd:
+
+```
+systemctl start vbox_wwcs
+systemctl stop vbox_wwcs
+```
+
+To enable the service so it runs at boot:
+
+```
+systemctl enable vbox_wwcs
+```
+
+</details>
+
+## Securing ssh access
+
+By default, ssh authenticates users by logins and passwords. This leaves it open to [dictionary attacks](https://en.wikipedia.org/wiki/Dictionary_attack) (although if the logins/passwords are reasonably safe, it should still offer a good security). In order to get very high security, it is recommended to disable passwords authentication and only rely on [public/private keys](https://en.wikipedia.org/wiki/Public-key_cryptography).
+
+1. Setup the public keys of the users who should have ssh access
+   * get the public keys of the users who need to be able to login (a default set of users is provided in the _pubkeys_ folder of the repository, see [Cloning the project repository](#cloning-the-project-repository))
+   * in the user's home directory, create a _.ssh_ directory belonging to that user with permissions 700 `mkdir .ssh; chmod 700 .ssh`
+   * in this directory, create a file named _authorized_keys_ with permissions 600 `cd .ssh; touch authorized_keys; chmod 600 authorized_keys`
+   * append all public keys of users who should be able to login with this username `cat {public key file} >> authorized_keys`
+   * make sure the _.ssh_ directory and all its content belong to the target username! If not, do `cd {user home}; chown {username}:{groupname} .ssh -R`
+2. Configure the ssh daemon to only accept key-based authentication
+   * edit (as sudo) the file _/etc/ssh/sshd_config_ and uncomment the line _#PasswordAuthentication yes_ and set it to _no_ so it becomes `PasswordAuthentication no`. If there is another entry at the end of the file that reads _PasswordAuthentication yes_, delete it.
+   * restart the ssh dameon `sudo systemctl restart sshd`
+
+# Database and Web Server
+
+## Cloning the project repository
+
+In order to manage all files necessary for the project (including example system configuration files), we rely on our [gitlab forge](https://code.wsl.ch/bavay/wwcs). So first, you have to clone the repository somewhere and then copy the files at the right location for the operational deployment.
+
+* install git if needed (it should already be there) `sudo apt install git`
+* got to your home, make a directory to host the source codes `cd ~; mkdir src; cd src`
+* clone the repository with `git clone https://gitlabext.wsl.ch/bavay/wwcs.git`
+
+## Nginx configuration
+
+Nginx must first be installed and then configured:
+
+1. Install nginx `sudo apt install nginx`
+2. Configure the general nginx settings in _/etc/nginx/nginx.conf_
+   * in the _http_ section, add the following keys after _tcp_nopush on;_
+     * `tcp_nodelay on;`
+     * `keepalive_timeout 65;`
+3. Configure the wwcs site
+   * copy the site configuration file from the repository `sudo cp /home/{user who cloned the repository}/src/wwcs/ServerSetup/nginx/wwcs.conf /etc/nginx/conf.d`
+   * edit the line with _server_name_ to contain your server name
+   * delete the default site that has been automatically created when installing nginx: `sudo rm /etc/nginx/sites-enabled/default`
+   * test the configuration file with `sudo nginx -t`
+   * restart nginx to take it into account `sudo systemctl restart nginx`
+   * if you later want to disable this site configuration file, simply change its extension such as `sudo mv wwcs.conf wwcs.dis`
+   * Please note that on Debian derivatives, there are two additional sub-directories: _sites-available_ and _sites-enabled_. This is Debian's try to make Nginx's configuration more similar to Apache's. As this is not Nginx's native way of doing things and therefore could even get dropped in future releases, this is not the way we configure Nginx here.
+
+## MySQL configuration
+
+The database engine that we use is [MariaDB](https://mariadb.org/), a fork of MySQL.
+
+1. Install MariaDB
+   * install mariadb-server: `sudo apt install mariadb-server`
+   * secure the database: run `sudo mysql_secure_installation` and answer the questions (if you set a root password, do not forget to write it down somewhere!)
+2. Create the databasses and users
+   * create the _wwcs_ user: `sudo mysql -u root -e "CREATE USER 'wwcs'@'localhost' IDENTIFIED BY '{your wwcs password}';"`
+   * create the databases with `sudo mysql -u root -p < 0000_init.sql` (from the ServerSetup/MySQL folder)
+   * apply the database updates available in the same folder, in order: `sudo mysql-u root -p < 0001_climavue50.sql` etc.
+   * create the _observer_ user: `sudo mysql -u root -e "CREATE USER 'observer'@'localhost' IDENTIFIED BY 'XXX-YOUR-PASSWORD-XXX';"`
+   * grant the necessary privileges to the _wwcs_ user on the different databases:
+   * `mysql -u root -e 'GRANT INSERT, UPDATE, DELETE, SELECT on Machines.* TO 'wwcs'@'localhost' WITH GRANT OPTION;' mysql -u root -e 'GRANT INSERT, UPDATE, DELETE, SELECT on SitesHumans.* TO 'wwcs'@'localhost' WITH GRANT OPTION;' mysql -u root -e 'GRANT INSERT, UPDATE, DELETE, SELECT on WWCServices.* TO 'wwcs'@'localhost' WITH GRANT OPTION;'`
+   * you can check that everything went well by running `mysql wwcs -u wwcs -p -e 'show tables;'` (you will be prompted for the _wwcs_ user database password)
+3. Create a view command for the Machines table so that it automatically concatenates the different loggers that have been operating on a specific site:
+   * Install the view v_machineobs `use Machines; CREATE OR REPLACE VIEW v_machineobs AS SELECT D.siteID, S.* FROM MachineObs S INNER JOIN MachineAtSite D ON D.loggerID = S.loggerID AND S.timestamp >= COALESCE(D.startDate, now()) AND S.timestamp <= COALESCE(D.endDate, now());`
+
+Please note that all database commands that are given here assume that it is possible to connect to the database without password from the local system (going through socket). If this is not the case, add the _-p_ option that will then prompt you for your database password.
+
+<details>
+<summary>Migrating data from an existing WWCS database</summary>
+
+This relies on the [Mysqldump](https://simplebackups.com/blog/the-complete-mysqldump-guide-with-examples/) utility that is normally installed with mysql / mariadb. This currently only works when the old and the new database have the same tables and fields! So, follow these steps:
+
+1. Dump the data from the existing database (example for Machines DB) `mysqldump -u root --skip-lock-tables --single-transaction --no-create-info --insert-ignore Machines | gzip > machines.sql.gz`
+2. Copy the data from the old to the new system `scp {user}@{old system}:/{path}/machiens.sql.gz /home/{user who cloned the repository}/`
+3. Load the data into the new system `gunzip < /home/{user who cloned the repository}/machines.sql.gz | mysql -u root Machines`. The data loading will take much more time than the dumping on the old system (it needs to perform lost of _insert_ statements) (Omar: here the access to the database with the root is working, only through the wwcs user and password, I have to call instead `mysqldump -u Machines -p --skip-lock-tables --single-transaction --no-create-info --insert-ignore Machines | gzip > machines.sql.gz` and `gunzip < /home/{user who cloned the repository}/machines.sql.gz | sudo mysql -u root Machines` )
+
+When migrating a live system, it might make sense to perform the following steps in order to minimize down time:
+
+* Dump the data from the existing database as given in step (1)
+* Load the data into the new system as laid out in step (2) (this might take a long time)
+* Stop the web server on the old system `sudo systemctl stop nginx`
+* Dump only the data that is newer from a given ISO formatted date (here _2023-02-14_) from the existing database `mysqldump -u root --skip-lock-tables --single-transaction --where="received > '2023-02-14'" --no-create-info --insert-ignore Machines | gzip > machines.sql.gz` (the '--insert-ignore' is here to prevent errors when reloading the same data)
+* Load this data into the new system as laid out in step (2)
+* put the new system online
+* (Omar: the database can only be migrated a second time when doing this step, since other tables e.g. metadata will have a
+
+</details>
+
+## SSL configuration
+
+The SSL certificate and configuration are provided by [Let's encrypt](https://letsencrypt.org/). This is managed by the [certbot](https://certbot.eff.org/) client:
+
+* In case you are running in a virtualized system, you have to either forward ports 80 and 443 to 80 and 443 (respectively) between the host and the guest or rely on DNS TXT record validation (see [Certbot manual](https://eff-certbot.readthedocs.io/en/stable/using.html) in the _Getting Certificates \> Manual_ section)
+* Install certbot `sudo apt install certbot python3-certbot-nginx`
+* Run certbot `sudo certbot` and answer the questions (allow it to configure all web hosts that are found)
+
+Debian configuration includes a systemd timer and a cron file that both renew the certificates. This is redundant and adds clutter to the logs, so we comment out the cron job:
+
+* Edit the `/etc/cron.d/certbot` file and comment out the job: `#0 */12 * * * [...]` The state of the timer can be verified with `systemctl status certbot.timer`
+
+## Deployment of Python APIs
+
+A series of APIs are needed to manage the data transfer of the low-cost stations and to exchange the information of the WWC Services. The scripts are stored in the folder 'wwcs/ServerBackend/IntoTheDB'.
+
+A number of python libraries are required to operate the APIs. Fist, install 'python3' and pip for the package management `sudo apt-get install python3 python3-pip`
+
+Call the following installation of packages (should be included into a virtual environment in the future): `sudo apt install gunicorn; sudo pip3 install -r requirements.txt`
+
+After that, to deploy the APIs, follow the next steps:
+
+* Copy the service files to the following path `sudo cp wwcs/ServerSetup/systemd/*service /etc/systemd/system`
+* Modify the files such that the 'WorkingDirectory', 'ExecStart' and 'User' align with paths where the repository has been cloned and with which user the system is running
+* Start the services individually e.g. `sudo systemctl start wwcsapi` and verify that it's has started properly `sudo systemctl status wwcsapi`. Otherwise check if all required libraries are installed.
+* Once the service is running call e.g. `sudo systemctl enable wwcsapi` to ensure that the service starts automatically if the server is rebooted. Repeat the procedure for all required APIs.
+
+### FastAPI
+
+We're in the process of migrating the Python API's from the Flask web framework to FastAPI. The API that receives the data from the stations has already been migrated. These are the key differences with the previous setup:
+
+* The new API is deployed with the wwcs shared account.
+* The requirements are not installed system wide anymore, but within a virtual environment.
+* The password is not hardcoded in the source code anymore, instead it's defined with environment variables.
+
+To create a virtual environment and install the requirements do as follows:
+
+```
+python3 -m venv venv
+source venv/bin/activate
+pip install -U pip
+pip install -r wwcs/ServerBackend/requirements.txt
+```
+
+In the server the password is stored in the `.env` file, it looks like this:
+
+```
+wwcs@wwcs:~/wwcs/ServerBackend/IntoTheDB$ cat .env
+ENV=PROD
+PASSWORD=XXX
+```
+
+This file is not committed, this way we avoid having the password in Git. It is loaded by the program using the dotenv package:
+
+```
+from dotenv import load_dotenv
+load_dotenv()
+```
+
+# Installation of WWCS applications
+
+This repository includes a set of routines to automatically retrieve and post-process observation data from the WWCS database and ECMWF forecasts. The data is then post-processed using a Ensemble Model Output Statistics (EMOS) approach using linear prediction of the observations using different model fields. The post-processing is also done at locations where there is no station using the global EMOS approach (gEMOS) including geospatial indicators such as topographic position index (TPI). The methodology is the same as operated by MeteoSwiss and introduced in 2024.
+
+Using the post-processed forecast a number of service applications are available: 1) A forecasting dashboard that shows the post-processed forecasts and weather icons on these locations, 2) A platform for early warning of heat and cold waves, 3) A irrigation scheduler for crops and 4) A platform to inform planting and harvesting of potatoes and wheat. All applications can be accessed through the main page \`wwcs.tj/home'.
+
+## Installation base packages for R
+
+We want to install the r-base packages and a few additional libraries and finally [R-Studio Server](https://posit.co/products/open-source/rstudio-server/):
+
+1. In order to get RStudio, you need to add another repository to the system:
+   * Install two helper packages: `sudo apt install --no-install-recommends software-properties-common dirmngr`
+   * Get the repository key that is used to sign the packages and add it to the system: `sudo wget -qO- https://cloud.r-project.org/bin/linux/ubuntu/marutter_pubkey.asc | gpg --dearmor > /etc/apt/trusted.gpg.d/cran_ubuntu.gpg`
+   * Add the repository to the list of known repositories `sudo sh -c 'echo "deb [arch=amd64 signed-by=/etc/apt/trusted.gpg.d/cran_ubuntu.gpg] http://cran.rstudio.com/bin/linux/ubuntu jammy-cran40/" > /etc/apt/sources.list.d/cran_ubuntu.list'`
+   * Get the list of packages provided by this new repository `sudo apt update`
+2. Now add the necessary base packages for R:
+   * R-base package `apt -y install r-base`
+   * Other system dependencies `apt -y install libcurl4-gnutls-dev libxml2-dev libssl-dev libudunits2-dev`
+   * The [gdal](https://en.wikipedia.org/wiki/GDAL) libraries `apt -y install gdal-bin libgdal-dev`
+3. Finally, install R-Studio Server
+   * Get the package `sudo wget https://download2.rstudio.org/server/jammy/amd64/rstudio-server-2022.12.0-353-amd64.deb`
+   * Manually install the package `sudo dpkg -i rstudio-server-2022.12.0-353-amd64.deb`
+
+## Installation R-Shiny Server
+
+In order to run R-Shiny server, it is necessary to get it, install it and configure it properly:
+
+1. Get and install the package
+   * Get the R-Shiny server package: `sudo wget https://download3.rstudio.org/ubuntu-18.04/x86_64/shiny-server-1.5.22.1017-amd64.deb`
+   * Install the package: `sudo dpkg -i shiny-server-1.5.22.1017-amd64.deb`
+2. Prepare a new group for R-Shiny apps
+   * Create a new group for _R-Shiny_ apps: `sudo groupadd shiny-apps`
+   * Add the existing user _shiny_ to this new group: `sudo usermod -aG shiny-apps shiny`
+   * Add the user that will run _R-Shiny_ to this new group: `sudo usermod -aG shiny-apps wwcs`
+3. Create a directory for R-Shiny apps and set the proper permissions
+   * Create the directory `sudo mkdir -f /srv/shiny-server`
+   * Set ownership of the directory: `sudo chown -R wwcs:shiny-apps /srv/shiny-server`
+   * Set permissions: `sudo chmod o-w /srv/shiny-server; sudo chmod g+w /srv/shiny-server`
+
+## Install required all base libraries, R and Python packages
+
+1. The following system librarieries are required for the WWCS `sudo apt-get install curl libudunits2-dev cdo netcdf-bin libeccodes-tools gdal-bin libgdal-dev`
+2. For the installation of R and python packages g o to the source directory of WWCS for the installation of R and Python packages `/home/wwcs/src/wwcs/WWCS`
+3. Installation of R-packages
+   * Store the R-packages into an enironment variable `packages=$(cat requirements_R.txt)`
+   * Install all packages using the binary files `Rscript -e "install.packages(c($packages), destdir = '/usr/local/lib/R/site-library', HTTPUserAgent = sprintf( 'R/%s R (%s)', getRversion(), paste( getRversion(), R.version['platform'], R.version['arch'], R.version['os'] )), repos = c(CRAN = 'https://packagemanager.posit.co/cran/__linux__/jammy/latest'))"`
+4. For python, simply run `sudo pip3 install -r requirements_python.txt`
+   * If the installation of ecmwf client fails, try `pip install --upgrade setuptools`
+
+## Deploy WWCS Applications
+
+The following steps deploy the shiny applications and prepare their external files
+
+1. Link WWCS shiny applications folders
+   * Create the folder /opt/shiny-server/ if this does not exist `mkdir -p /opt/shiny-server/`
+   * Copy the WWCS `cp -r ../WWCS /opt/shiny-server/; cd /opt/shiny-server/WWCS`
+   * Link wwcs projects to shiny-server folder. Define first in an environment variable in the shell which services should be served `wwcs=("dashboard" "ews" "api" "harvest" "home" "irrigation" "planting" "status")` .
+   * Then link the those into the shiny-server environment folder `for wwc in "${wwcs[@]}"; do if [ -L /srv/shiny-server/$wwc ]; then rm /srv/shiny-server/$wwc fi ln -s /opt/shiny-server/$wwc/ /srv/shiny-server/$wwc done`
+2. After deploying the WWCS applications you need to specificy the configuration file **'config.yaml'** which is in the parent directory /opt/shiny-server/WWCS. Here different parameters for the WWCS application are defined and it is critical to set these first before running the following steps preparing the external data for the WWCS.
+3. The WWCS require access to the database and hence its credentials. If the steps for the API have already been setup just link the ".env" file to the WWCS folder to share the information. 
+
+   `ln -s ~/wwcs/ServerBackend/IntoTheDB/.env /opt/shiny-server/WWCS/.env`
+
+   Otherwise create a .env directly 
+
+   ```
+   wwcs@wwcs:/opt/shiny-server/WWCS$ cat .env
+   ENV=PROD
+   PASSWORD=XXX
+   ```
+4. Prepare geographic boundary data for the defined country in 'config.yaml'. Create first the boundary and application folder `sudo mkdir -p /opt/shiny-server/WWCS/boundaries; sudo mkdir -p /opt/shiny-server/WWCS/appdata`. Then run the preparation script `sudo Rscript -e "source('prepare_country_data.R')"`
+5. Next, the digital elevation data (SRTM3) for the selected country has to be retrieved. This process will take considerable amount of time and requires a minimum amount of 8 GB of RAM. Execute the following script to prepare the topographic descriptors `python3 /opt/shiny-server/WWCS/dashboard/CRON/gEMOS/prepare_topo_descriptors.py`
+6. Further external files are the weather icons for the meteogram (currently those from MeteoSwiss hosted, but has to be removed if made public) Unzip these into the application data folder `unzip weather_icons.zip -d /opt/shiny-server/WWCS/appdata/`
+7. Store ECMWF key in home directory (currently one from MeteoSwiss is required, can become obsolete if only the open-source channel is used in the future (can not be done as root). \``echo '{ "url" : "https://api.ecmwf.int/v1", "key" : "4749b3a09e45c432b05a705f151e3d6d", "email" : "omar.bellprat@meteoswiss.ch" }' > /home/wwcs/.ecmwfapirc`
+8. Finally, the cronjobs to perform the automatic service calculations have to be installed, by running `crontab -e` and installing the following lines. **Note:** The key process is the cronjob_emos, which is launched at an approximate time when the ECMWF predictions starting at 00:00 become available (around 8 am UTC). The hour when it should be launched would hence vary depending what the local time is. The following hours refer to the time zone "Asia/Dushanbe" - change according your time zoe.
+
+   ```shell
+   0 14 * * * /srv/shiny-server/dashboard/service/cronjob_emos.sh
+   0 * * * * /srv/shiny-server/dashboard/service/cronjob_wwcs_data.sh
+   0 1 * * * /srv/shiny-server/planting/service/cronjob_planting.sh 
+   0 1 * * * /srv/shiny-server/harvest/service/cronjob_harvest.sh 
+   0 */4 * * * /srv/shiny-server/harvest/service/noaa_star/cronjob_noaa_data.sh 
+   0 1 * * *  /srv/shiny-server/irrigation/service/cronjob_irrigation.sh
+   ```
+
+After the installation, the script "cronjob_emos.sh" will download the forecast information. By default this will retrive the forecast information of the last 30 days which may take multiple days to retrieve to the ECMWF queuing system. You have to check if all cronjobs run through without an error to ensure that the individual service can run. **Note:** A useful and light weight tool to monitor the cronjobs is https://healthchecks.io/ which allows to add a ping to each cronjob and have an e-mail trigger as well as an overview page to manage the jobs.
+
+## Nginx page forwarding for direct access
+
+To access the applications through a direct address the nginx configuration as stored in the ServerSetup folder (wwcs.conf) has to be deployed. This configuration includes the direct access to all applications.
+
+```
+* Deploy nginx configuration `sudo cp wwcs/ServerSetup/nginx/wwcs.conf /etc/nginx/conf.d/`
+* Restart nginx server: `sudo systemctl restart nginx`
+```
+
+## (for virtualized systems) Port forwarding
+
+The following ports have to forwarded for shiny-server to access the webapplications. The forwarding of the rstudio-server is only needed if you work with it.
+
+```
+* Port forwarding for shiny-server: `VBoxManage modifyvm "{VM_name}" --natpf1 "ssh,tcp,,3838,,3838"`
+* Port forwarding for rstudio-server: `VBoxManage modifyvm "{VM_name}" --natpf1 "ssh,tcp,,7878,,7878"`
+```
