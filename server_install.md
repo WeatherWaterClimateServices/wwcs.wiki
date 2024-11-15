@@ -178,16 +178,19 @@ The database engine that we use is [MariaDB](https://mariadb.org/), a fork of My
 1. Install MariaDB
    * install mariadb-server: `sudo apt install mariadb-server`
    * secure the database: run `sudo mysql_secure_installation` and answer the questions (if you set a root password, do not forget to write it down somewhere!)
-2. Create the databasses and users
-   * create the _wwcs_ user: `sudo mysql -u root -e "CREATE USER 'wwcs'@'localhost' IDENTIFIED BY '{your wwcs password}';"`
-   * create the databases with `sudo mysql -u root -p < 0000_init.sql` (from the ServerSetup/MySQL folder)
-   * apply the database updates available in the same folder, in order: `sudo mysql-u root -p < 0001_climavue50.sql` etc.
-   * create the _observer_ user: `sudo mysql -u root -e "CREATE USER 'observer'@'localhost' IDENTIFIED BY 'XXX-YOUR-PASSWORD-XXX';"`
+2. Create the databasses and users; login as root to do the below: `sudo su` (when done, exit by `exit`)
+   * create the _wwcs_ user: `mysql -u root -e "CREATE USER 'wwcs'@'localhost' IDENTIFIED BY '{your wwcs password}';"`
+   * create the databases with `mysql -u root -p < 0000_init.sql` (from the ServerSetup/MySQL folder)
+   * apply the database updates available in the same folder, in order: `mysql-u root -p < 0001_climavue50.sql` etc. if available
+   * create the _observer_ user: `mysql -u root -e "CREATE USER 'observer'@'localhost' IDENTIFIED BY 'XXX-YOUR-PASSWORD-XXX';"`
    * grant the necessary privileges to the _wwcs_ user on the different databases:
-   * `mysql -u root -e 'GRANT INSERT, UPDATE, DELETE, SELECT on Machines.* TO 'wwcs'@'localhost' WITH GRANT OPTION;' mysql -u root -e 'GRANT INSERT, UPDATE, DELETE, SELECT on SitesHumans.* TO 'wwcs'@'localhost' WITH GRANT OPTION;' mysql -u root -e 'GRANT INSERT, UPDATE, DELETE, SELECT on WWCServices.* TO 'wwcs'@'localhost' WITH GRANT OPTION;'`
-   * you can check that everything went well by running `mysql wwcs -u wwcs -p -e 'show tables;'` (you will be prompted for the _wwcs_ user database password)
-3. Create a view command for the Machines table so that it automatically concatenates the different loggers that have been operating on a specific site:
-   * Install the view v_machineobs `use Machines; CREATE OR REPLACE VIEW v_machineobs AS SELECT D.siteID, S.* FROM MachineObs S INNER JOIN MachineAtSite D ON D.loggerID = S.loggerID AND S.timestamp >= COALESCE(D.startDate, now()) AND S.timestamp <= COALESCE(D.endDate, now());`
+   * `mysql -u root -e 'GRANT INSERT, UPDATE, DELETE, SELECT on Machines.* TO 'wwcs'@'localhost' WITH GRANT OPTION;' 
+   * mysql -u root -e 'GRANT INSERT, UPDATE, DELETE, SELECT on SitesHumans.* TO 'wwcs'@'localhost' WITH GRANT OPTION;' 
+   * mysql -u root -e 'GRANT INSERT, UPDATE, DELETE, SELECT on WWCServices.* TO 'wwcs'@'localhost' WITH GRANT OPTION;'`
+   * Create a view command for the Machines table so that it automatically concatenates the different loggers that have been operating on a specific site:
+   * Log into the db as root: `mysql -u root`; then install the view v_machineobs `use Machines; CREATE OR REPLACE VIEW v_machineobs AS SELECT D.siteID, S.* FROM MachineObs S INNER JOIN MachineAtSite D ON D.loggerID = S.loggerID AND S.timestamp >= COALESCE(D.startDate, now()) AND S.timestamp <= COALESCE(D.endDate, now());`
+   * `exit` from the root account back to your normal user
+4. You can check that everything went well by running (e.g., for the Machines database): `mysql Machines -u wwcs -p -e 'show tables;'` (you will be prompted for the _wwcs_ user database password)
 
 Please note that all database commands that are given here assume that it is possible to connect to the database without password from the local system (going through socket). If this is not the case, add the _-p_ option that will then prompt you for your database password.
 
