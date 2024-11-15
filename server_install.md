@@ -245,7 +245,7 @@ sudo su - wwcs
 python3 -m venv venv
 source venv/bin/activate
 pip install -U pip
-pip install -r wwcs/ServerBackend/requirements.txt
+pip install -r wwcs/requirements.txt
 ```
 After that, to deploy the APIs, follow the next steps:
 
@@ -311,8 +311,9 @@ Then for rstudio-server:
 In order to run R-Shiny server, it is necessary to get it, install it and configure it properly:
 
 1. Get and install the package
-   * Get the R-Shiny server package: `sudo wget https://download3.rstudio.org/ubuntu-18.04/x86_64/shiny-server-1.5.22.1017-amd64.deb`
-   * Install the package: `sudo dpkg -i shiny-server-1.5.22.1017-amd64.deb`
+   * Get the R-Shiny server package (it's the same for ubuntu 22.04 and debian 12): `sudo wget https://download3.rstudio.org/ubuntu-18.04/x86_64/shiny-server-1.5.22.1017-amd64.deb`
+   * Ubuntu 22.04: Install the package: `sudo dpkg -i shiny-server-1.5.22.1017-amd64.deb`
+   * Debian 12: Install the package: `sudo gdebi shiny-server-1.5.22.1017-amd64.deb`
 2. Prepare a new group for R-Shiny apps
    * Create a new group for _R-Shiny_ apps: `sudo groupadd shiny-apps`
    * Add the existing user _shiny_ to this new group: `sudo usermod -aG shiny-apps shiny`
@@ -322,14 +323,14 @@ In order to run R-Shiny server, it is necessary to get it, install it and config
    * Set ownership of the directory: `sudo chown -R wwcs:shiny-apps /srv/shiny-server`
    * Set permissions: `sudo chmod o-w /srv/shiny-server; sudo chmod g+w /srv/shiny-server`
 
-## Install required all base libraries, R and Python packages
+## Install required all base libraries, R  and Python packages
 
-1. The following system librarieries are required for the WWCS `sudo apt-get install curl libudunits2-dev cdo netcdf-bin libeccodes-tools gdal-bin libgdal-dev`
-2. For the installation of R and python packages g o to the source directory of WWCS for the installation of R and Python packages `/home/wwcs/src/wwcs/WWCS`
+1. The following system libraries are required: `sudo apt-get install curl libudunits2-dev cdo netcdf-bin libeccodes-tools gdal-bin libgdal-dev`
+2. For the installation of R and python packages go to the source directory of WWCS for the installation of R and Python packages `/home/wwcs/wwcs/WWCS`
 3. Installation of R-packages
    * Store the R-packages into an enironment variable `packages=$(cat requirements_R.txt)`
    * Install all packages using the binary files `Rscript -e "install.packages(c($packages), destdir = '/usr/local/lib/R/site-library', HTTPUserAgent = sprintf( 'R/%s R (%s)', getRversion(), paste( getRversion(), R.version['platform'], R.version['arch'], R.version['os'] )), repos = c(CRAN = 'https://packagemanager.posit.co/cran/__linux__/jammy/latest'))"`
-4. For python, simply run `sudo pip3 install -r requirements_python.txt`
+4. **DON'T - THIS HAS TO BE DONE in a virtual environment:** For python, simply run `sudo pip3 install -r requirements_python.txt`
    * If the installation of ecmwf client fails, try `pip install --upgrade setuptools`
 
 ## Deploy WWCS Applications
