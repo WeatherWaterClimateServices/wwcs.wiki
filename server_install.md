@@ -237,38 +237,29 @@ For testing purposes you may have a server which only has a static IP but no dom
 
 A series of APIs are needed to manage the data transfer of the low-cost stations and to exchange the information of the WWC Services. The scripts are stored in the folder 'wwcs/ServerBackend/IntoTheDB'.
 
-A number of python libraries are required to operate the APIs. Fist, install 'python3' and pip for the package management `sudo apt-get install python3 python3-pip`
+A number of python libraries are required to operate the APIs. Fist, install 'python3', pip and venv for the package management `sudo apt-get install python3 python3-pip python3-venv gunicorn`
 
-Call the following installation of packages (should be included into a virtual environment in the future): `sudo apt install gunicorn; sudo pip3 install -r requirements.txt`
-
-After that, to deploy the APIs, follow the next steps:
-
-* Copy the service files to the following path `sudo cp wwcs/ServerSetup/systemd/*service /etc/systemd/system`
-* Modify the files such that the 'WorkingDirectory', 'ExecStart' and 'User' align with paths where the repository has been cloned and with which user the system is running
-* Start the services individually e.g. `sudo systemctl start wwcsapi` and verify that it's has started properly `sudo systemctl status wwcsapi`. Otherwise check if all required libraries are installed.
-* Once the service is running call e.g. `sudo systemctl enable wwcsapi` to ensure that the service starts automatically if the server is rebooted. Repeat the procedure for all required APIs.
-
-### FastAPI
-
-We're in the process of migrating the Python API's from the Flask web framework to FastAPI. The API that receives the data from the stations has already been migrated. These are the key differences with the previous setup:
-
-* The new API is deployed with the wwcs shared account.
-* The requirements are not installed system wide anymore, but within a virtual environment.
-* The password is not hardcoded in the source code anymore, instead it's defined with environment variables.
-
-To create a virtual environment and install the requirements do as follows:
-
+The APIs will run within a virtual environment of the _wwcs_ user. Create this environment (available within the venv folder within /home/wwcs) and install the dependencies into it:
 ```
+sudo su - wwcs
 python3 -m venv venv
 source venv/bin/activate
 pip install -U pip
 pip install -r wwcs/ServerBackend/requirements.txt
 ```
+After that, to deploy the APIs, follow the next steps:
 
-In the server the password is stored in the `.env` file, it looks like this:
+* Copy the service files to the following path `sudo cp wwcs/ServerSetup/systemd/*service /etc/systemd/system`
+* Start the services individually e.g. `sudo systemctl start api_station` and verify that it's has started properly `sudo systemctl status api_station`. Otherwise check if all required libraries are installed.
+* Once the service is running call e.g. `sudo systemctl enable api_station` to ensure that the service starts automatically if the server is rebooted. Repeat the procedure for all required APIs.
 
+The password for the mysql-user wwcs is stored in an `.env` file:
 ```
-wwcs@wwcs:~/wwcs/ServerBackend/IntoTheDB$ cat .env
+sudo su - wwcs
+cd /wwcs/ServerBackend/IntoTheDB
+```
+In this directory, create/edit a file .env to become
+```
 ENV=PROD
 PASSWORD=XXX
 ```
