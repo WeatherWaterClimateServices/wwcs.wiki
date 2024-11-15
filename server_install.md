@@ -129,7 +129,7 @@ systemctl enable vbox_wwcs
 
 </details>
 
-## Securing ssh access
+## Securing ssh access & user setup
 
 By default, ssh authenticates users by logins and passwords. This leaves it open to [dictionary attacks](https://en.wikipedia.org/wiki/Dictionary_attack) (although if the logins/passwords are reasonably safe, it should still offer a good security). In order to get very high security, it is recommended to disable passwords authentication and only rely on [public/private keys](https://en.wikipedia.org/wiki/Public-key_cryptography).
 
@@ -151,8 +151,8 @@ By default, ssh authenticates users by logins and passwords. This leaves it open
 In order to manage all files necessary for the project (including example system configuration files), we rely on our [gitlab forge](https://code.wsl.ch/bavay/wwcs). So first, you have to clone the repository somewhere and then copy the files at the right location for the operational deployment.
 
 * install git if needed (it should already be there) `sudo apt install git`
-* got to your home, make a directory to host the source codes `cd ~; mkdir src; cd src`
-* clone the repository with `git clone https://gitlabext.wsl.ch/bavay/wwcs.git`
+* change to the wwcs user: `sudo su - wwcs`
+* within the wwcs home, clone the repository: `git clone https://github.com/WeatherWaterClimateServices/wwcs`
 
 ## Nginx configuration
 
@@ -164,8 +164,8 @@ Nginx must first be installed and then configured:
      * `tcp_nodelay on;`
      * `keepalive_timeout 65;`
 3. Configure the wwcs site
-   * copy the site configuration file from the repository `sudo cp /home/{user who cloned the repository}/src/wwcs/ServerSetup/nginx/wwcs.conf /etc/nginx/conf.d`
-   * edit the line with _server_name_ to contain your server name
+   * copy the site configuration file from the repository `sudo cp /home/wwcs/wwcs/ServerSetup/nginx/wwcs.conf /etc/nginx/conf.d`
+   * edit the line with _server_name_ to contain your server name (if using a bare IP, see below on self signed SSL certificates)
    * delete the default site that has been automatically created when installing nginx: `sudo rm /etc/nginx/sites-enabled/default`
    * test the configuration file with `sudo nginx -t`
    * restart nginx to take it into account `sudo systemctl restart nginx`
@@ -180,7 +180,7 @@ The database engine that we use is [MariaDB](https://mariadb.org/), a fork of My
    * install mariadb-server: `sudo apt install mariadb-server`
    * secure the database: run `sudo mysql_secure_installation` and answer the questions (if you set a root password, do not forget to write it down somewhere!)
 2. Create the databasses and users; login as root to do the below: `sudo su` (when done, exit by `exit`)
-   * create the _wwcs_ user: `mysql -u root -e "CREATE USER 'wwcs'@'localhost' IDENTIFIED BY '{your wwcs password}';"`
+   * create the _wwcs_ mysql-user: `mysql -u root -e "CREATE USER 'wwcs'@'localhost' IDENTIFIED BY '{your wwcs password}';"`
    * create the databases with `mysql -u root -p < 0000_init.sql` (from the ServerSetup/MySQL folder)
    * apply the database updates available in the same folder, in order: `mysql-u root -p < 0001_climavue50.sql` etc. if available
    * create the _observer_ user: `mysql -u root -e "CREATE USER 'observer'@'localhost' IDENTIFIED BY 'XXX-YOUR-PASSWORD-XXX';"`
