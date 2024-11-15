@@ -142,6 +142,7 @@ By default, ssh authenticates users by logins and passwords. This leaves it open
 2. Configure the ssh daemon to only accept key-based authentication
    * edit (as sudo) the file _/etc/ssh/sshd_config_ and uncomment the line _#PasswordAuthentication yes_ and set it to _no_ so it becomes `PasswordAuthentication no`. If there is another entry at the end of the file that reads _PasswordAuthentication yes_, delete it.
    * restart the ssh dameon `sudo systemctl restart sshd`
+3. The different processes and applications will run under a general shared user called _wwcs_. You as an administrator of the server will be a normal user who is part of the sudo group, but the shared _wwcs_ user is not. Add this user: `sudo useradd wwcs -m -s /bin/bash`. Whenever you perform non-root setup steps, change to this user account by `sudo su - wwcs`. To leave the wwcs user, use `exit`.
 
 # Database and Web Server
 
