@@ -185,9 +185,9 @@ The database engine that we use is [MariaDB](https://mariadb.org/), a fork of My
    * apply the database updates available in the same folder, in order: `mysql-u root -p < 0001_climavue50.sql` etc. if available
    * create the _observer_ user: `mysql -u root -e "CREATE USER 'observer'@'localhost' IDENTIFIED BY 'XXX-YOUR-PASSWORD-XXX';"` (this _observer_ has read-only access and is used when no write access is needed)
    * grant the necessary privileges to the _wwcs_ user on the different databases with read/write access:
-   * `mysql -u root -e 'GRANT INSERT, UPDATE, DELETE, SELECT on Machines.* TO 'wwcs'@'localhost' WITH GRANT OPTION;' 
-   * mysql -u root -e 'GRANT INSERT, UPDATE, DELETE, SELECT on SitesHumans.* TO 'wwcs'@'localhost' WITH GRANT OPTION;' 
-   * mysql -u root -e 'GRANT INSERT, UPDATE, DELETE, SELECT on WWCServices.* TO 'wwcs'@'localhost' WITH GRANT OPTION;'`
+   * `mysql -u root -e "GRANT INSERT, UPDATE, DELETE, SELECT on Machines.* TO 'wwcs'@'localhost' WITH GRANT OPTION;"`
+   * `mysql -u root -e "GRANT INSERT, UPDATE, DELETE, SELECT on SitesHumans.* TO 'wwcs'@'localhost' WITH GRANT OPTION;"` 
+   * `mysql -u root -e "GRANT INSERT, UPDATE, DELETE, SELECT on WWCServices.* TO 'wwcs'@'localhost' WITH GRANT OPTION;"`
    * Create a view command for the Machines table so that it automatically concatenates the different loggers that have been operating on a specific site:
    * Log into the db as root: `mysql -u root`; then install the view v_machineobs `use Machines; CREATE OR REPLACE VIEW v_machineobs AS SELECT D.siteID, S.* FROM MachineObs S INNER JOIN MachineAtSite D ON D.loggerID = S.loggerID AND S.timestamp >= COALESCE(D.startDate, now()) AND S.timestamp <= COALESCE(D.endDate, now());`
    * `exit` from the root account back to your normal user
