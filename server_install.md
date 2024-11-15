@@ -314,7 +314,7 @@ Then for rstudio-server:
 In order to run R-Shiny server, it is necessary to get it, install it and configure it properly:
 
 1. Get and install the package
-   * Get the R-Shiny server package (it's the same for ubuntu 22.04 and debian 12): `sudo wget https://download3.rstudio.org/ubuntu-18.04/x86_64/shiny-server-1.5.22.1017-amd64.deb`
+   * Get the R-Shiny server package (it's the same for ubuntu 22.04 and debian 12): `wget https://download3.rstudio.org/ubuntu-18.04/x86_64/shiny-server-1.5.22.1017-amd64.deb`
    * Ubuntu 22.04: Install the package: `sudo dpkg -i shiny-server-1.5.22.1017-amd64.deb`
    * Debian 12: Install the package: `sudo gdebi shiny-server-1.5.22.1017-amd64.deb`
 2. Prepare a new group for R-Shiny apps
@@ -329,7 +329,7 @@ In order to run R-Shiny server, it is necessary to get it, install it and config
 ## Install required all base libraries, R  and Python packages
 
 1. The following system libraries are required: `sudo apt install curl libudunits2-dev cdo netcdf-bin libeccodes-tools gdal-bin libgdal-dev` (give it a try; they are possibly already installed)
-2. For the installation of R packages, log in as root: `sudo su`
+2. For the installation of R packages, log in as root from your home directory (to not start later with an inappropriate .Rprofile in the next step): `cd; sudo su`
    * Store the list of required R-packages into an enironment variable `packages=$(cat /home/wwcs/wwcs/WWCS/requirements_R.txt)`
    * **Ubuntu 22.04:** Install all packages using the binary files `Rscript -e "install.packages(c($packages), destdir = '/usr/local/lib/R/site-library', HTTPUserAgent = sprintf( 'R/%s R (%s)', getRversion(), paste( getRversion(), R.version['platform'], R.version['arch'], R.version['os'] )), repos = c(CRAN = 'https://packagemanager.posit.co/cran/__linux__/jammy/latest'))"`
    * **Debian 12:** Install all packages using the binary files `Rscript -e "install.packages(c($packages), destdir = '/usr/local/lib/R/site-library', HTTPUserAgent = sprintf( 'R/%s R (%s)', getRversion(), paste( getRversion(), R.version['platform'], R.version['arch'], R.version['os'] )), repos = c(CRAN = 'https://packagemanager.posit.co/cran/__linux__/bookworm/latest'))"`
@@ -344,13 +344,13 @@ The following steps deploy the shiny applications and prepare their external fil
    * Create the folder /opt/shiny-server/ if this does not exist `mkdir -p /opt/shiny-server/`
    * Copy the WWCS `cp -r ../WWCS /opt/shiny-server/; cd /opt/shiny-server/WWCS`
    * Link wwcs projects to shiny-server folder. Define first in an environment variable in the shell which services should be served `wwcs=("dashboard" "ews" "api" "harvest" "home" "irrigation" "planting" "status")` .
-   * Then link the those into the shiny-server environment folder `for wwc in "${wwcs[@]}"; do if [ -L /srv/shiny-server/$wwc ]; then rm /srv/shiny-server/$wwc fi ln -s /opt/shiny-server/$wwc/ /srv/shiny-server/$wwc done`
+   * Then link the those into the shiny-server environment folder `for wwc in "${wwcs[@]}"; do if [ -L /srv/shiny-server/$wwc ]; then rm /srv/shiny-server/$wwc; fi; ln -s /opt/shiny-server/WWCS/$wwc/ /srv/shiny-server/$wwc; done`
 2. After deploying the WWCS applications you need to specificy the configuration file **'config.yaml'** which is in the parent directory /opt/shiny-server/WWCS. Here different parameters for the WWCS application are defined and it is critical to set these first before running the following steps preparing the external data for the WWCS.
 3. The WWCS require access to the database and hence its credentials. If the steps for the API have already been setup just link the ".env" file to the WWCS folder to share the information. 
 
-   `ln -s ~/wwcs/ServerBackend/IntoTheDB/.env /opt/shiny-server/WWCS/.env`
+   `sudo ln -s /home/wwcs/wwcs/API/.env /opt/shiny-server/WWCS/.env`
 
-   Otherwise create a .env directly 
+   Otherwise create a .env directly (as root)
 
    ```
    wwcs@wwcs:/opt/shiny-server/WWCS$ cat .env
