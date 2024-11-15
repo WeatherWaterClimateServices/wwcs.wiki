@@ -183,8 +183,8 @@ The database engine that we use is [MariaDB](https://mariadb.org/), a fork of My
    * create the _wwcs_ mysql-user: `mysql -u root -e "CREATE USER 'wwcs'@'localhost' IDENTIFIED BY '{your wwcs password}';"`
    * create the databases with `mysql -u root -p < 0000_init.sql` (from the ServerSetup/MySQL folder)
    * apply the database updates available in the same folder, in order: `mysql-u root -p < 0001_climavue50.sql` etc. if available
-   * create the _observer_ user: `mysql -u root -e "CREATE USER 'observer'@'localhost' IDENTIFIED BY 'XXX-YOUR-PASSWORD-XXX';"`
-   * grant the necessary privileges to the _wwcs_ user on the different databases:
+   * create the _observer_ user: `mysql -u root -e "CREATE USER 'observer'@'localhost' IDENTIFIED BY 'XXX-YOUR-PASSWORD-XXX';"` (this _observer_ has read-only access and is used when no write access is needed)
+   * grant the necessary privileges to the _wwcs_ user on the different databases with read/write access:
    * `mysql -u root -e 'GRANT INSERT, UPDATE, DELETE, SELECT on Machines.* TO 'wwcs'@'localhost' WITH GRANT OPTION;' 
    * mysql -u root -e 'GRANT INSERT, UPDATE, DELETE, SELECT on SitesHumans.* TO 'wwcs'@'localhost' WITH GRANT OPTION;' 
    * mysql -u root -e 'GRANT INSERT, UPDATE, DELETE, SELECT on WWCServices.* TO 'wwcs'@'localhost' WITH GRANT OPTION;'`
@@ -237,7 +237,7 @@ For testing purposes you may have a server which only has a static IP but no dom
 
 A series of APIs are needed to manage the data transfer of the low-cost stations and to exchange the information of the WWC Services. The scripts are stored in the folder 'wwcs/ServerBackend/IntoTheDB'.
 
-A number of python libraries are required to operate the APIs. Fist, install 'python3', pip and venv for the package management `sudo apt-get install python3 python3-pip python3-venv gunicorn`
+A number of python libraries are required to operate the APIs. Fist, install 'python3', pip and venv and a few additional packages systemwide: `sudo apt-get install python3 python3-pip python3-venv gunicorn pkg-config python3-dev default-libmysqlclient-dev build-essential`
 
 The APIs will run within a virtual environment of the _wwcs_ user. Create this environment (available within the venv folder within /home/wwcs) and install the dependencies into it:
 ```
@@ -281,6 +281,7 @@ Using the post-processed forecast a number of service applications are available
 
 We want to install the r-base packages and a few additional libraries and finally [R-Studio Server](https://posit.co/products/open-source/rstudio-server/):
 
+### When running on Ubuntu 22.04
 1. In order to get RStudio, you need to add another repository to the system:
    * Install two helper packages: `sudo apt install --no-install-recommends software-properties-common dirmngr`
    * Get the repository key that is used to sign the packages and add it to the system: `sudo wget -qO- https://cloud.r-project.org/bin/linux/ubuntu/marutter_pubkey.asc | gpg --dearmor > /etc/apt/trusted.gpg.d/cran_ubuntu.gpg`
@@ -293,6 +294,17 @@ We want to install the r-base packages and a few additional libraries and finall
 3. Finally, install R-Studio Server
    * Get the package `sudo wget https://download2.rstudio.org/server/jammy/amd64/rstudio-server-2022.12.0-353-amd64.deb`
    * Manually install the package `sudo dpkg -i rstudio-server-2022.12.0-353-amd64.deb`
+
+### When running on debian 12
+Follow these [instructions](https://posit.co/download/rstudio-server/):
+   * R-base package `apt -y install r-base`
+   * Other system dependencies `apt -y install libcurl4-gnutls-dev libxml2-dev libssl-dev libudunits2-dev`
+   * The [gdal](https://en.wikipedia.org/wiki/GDAL) libraries `apt -y install gdal-bin libgdal-dev`
+Then for rstudio-server:
+   * `sudo apt-get install gdebi-core`
+   * `wget https://download2.rstudio.org/server/jammy/amd64/rstudio-server-2024.09.1-394-amd64.deb`
+   * `sudo gdebi rstudio-server-2024.09.1-394-amd64.deb`
+
 
 ## Installation R-Shiny Server
 
