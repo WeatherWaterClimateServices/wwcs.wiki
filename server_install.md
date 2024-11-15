@@ -178,18 +178,18 @@ The database engine that we use is [MariaDB](https://mariadb.org/), a fork of My
 
 1. Install MariaDB
    * install mariadb-server: `sudo apt install mariadb-server`
-   * secure the database: run `sudo mysql_secure_installation` and answer the questions (if you set a root password, do not forget to write it down somewhere!)
+   * secure the database: run `sudo mysql_secure_installation` and answer the questions (if you set a root password, do not forget to write it down somewhere!). **If you don't set a password for root, you can either ommit the -p option in the commands below or simply hit Enter when prompted for the password.**
 2. Create the databasses and users; login as root to do the below: `sudo su` (when done, exit by `exit`)
-   * create the _wwcs_ mysql-user: `mysql -u root -e "CREATE USER 'wwcs'@'localhost' IDENTIFIED BY '{your wwcs password}';"`
+   * create the _wwcs_ mysql-user: `mysql -u root -p -e "CREATE USER 'wwcs'@'localhost' IDENTIFIED BY '{your wwcs password}';"`
    * create the databases with `mysql -u root -p < 0000_init.sql` (from the ServerSetup/MySQL folder)
-   * apply the database updates available in the same folder, in order: `mysql-u root -p < 0001_climavue50.sql` etc. if available
-   * create the _observer_ user: `mysql -u root -e "CREATE USER 'observer'@'localhost' IDENTIFIED BY 'XXX-YOUR-PASSWORD-XXX';"` (this _observer_ has read-only access and is used when no write access is needed)
+   * apply the database updates available in the same folder, in order: `mysql -u root -p < 0001_climavue50.sql` etc. if available
+   * create the _observer_ user: `mysql -u root -p -e "CREATE USER 'observer'@'localhost' IDENTIFIED BY 'XXX-YOUR-PASSWORD-XXX';"` (this _observer_ has read-only access and is used when no write access is needed)
    * grant the necessary privileges to the _wwcs_ user on the different databases with read/write access:
-   * `mysql -u root -e "GRANT INSERT, UPDATE, DELETE, SELECT on Machines.* TO 'wwcs'@'localhost' WITH GRANT OPTION;"`
-   * `mysql -u root -e "GRANT INSERT, UPDATE, DELETE, SELECT on SitesHumans.* TO 'wwcs'@'localhost' WITH GRANT OPTION;"` 
-   * `mysql -u root -e "GRANT INSERT, UPDATE, DELETE, SELECT on WWCServices.* TO 'wwcs'@'localhost' WITH GRANT OPTION;"`
+   * `mysql -u root -p -e "GRANT INSERT, UPDATE, DELETE, SELECT on Machines.* TO 'wwcs'@'localhost' WITH GRANT OPTION;"`
+   * `mysql -u root -p -e "GRANT INSERT, UPDATE, DELETE, SELECT on SitesHumans.* TO 'wwcs'@'localhost' WITH GRANT OPTION;"` 
+   * `mysql -u root -p -e "GRANT INSERT, UPDATE, DELETE, SELECT on WWCServices.* TO 'wwcs'@'localhost' WITH GRANT OPTION;"`
    * Create a view command for the Machines table so that it automatically concatenates the different loggers that have been operating on a specific site:
-   * Log into the db as root: `mysql -u root`; then install the view v_machineobs `use Machines; CREATE OR REPLACE VIEW v_machineobs AS SELECT D.siteID, S.* FROM MachineObs S INNER JOIN MachineAtSite D ON D.loggerID = S.loggerID AND S.timestamp >= COALESCE(D.startDate, now()) AND S.timestamp <= COALESCE(D.endDate, now());`
+   * Log into the db as root: `mysql -u root -p`; then install the view v_machineobs `use Machines; CREATE OR REPLACE VIEW v_machineobs AS SELECT D.siteID, S.* FROM MachineObs S INNER JOIN MachineAtSite D ON D.loggerID = S.loggerID AND S.timestamp >= COALESCE(D.startDate, now()) AND S.timestamp <= COALESCE(D.endDate, now());`
    * `exit` from the root account back to your normal user
 4. You can check that everything went well by running (e.g., for the Machines database): `mysql Machines -u wwcs -p -e 'show tables;'` (you will be prompted for the _wwcs_ user database password)
 
@@ -200,16 +200,16 @@ Please note that all database commands that are given here assume that it is pos
 
 This relies on the [Mysqldump](https://simplebackups.com/blog/the-complete-mysqldump-guide-with-examples/) utility that is normally installed with mysql / mariadb. This currently only works when the old and the new database have the same tables and fields! So, follow these steps:
 
-1. Dump the data from the existing database (example for Machines DB) `sudo mysqldump -u root --skip-lock-tables --single-transaction --no-create-info --insert-ignore Machines | gzip > machines.sql.gz`
+1. Dump the data from the existing database (example for Machines DB) `sudo mysqldump -u root -p --skip-lock-tables --single-transaction --no-create-info --insert-ignore Machines | gzip > machines.sql.gz`
 2. Copy the data from the old to the new system `scp {user}@{old system}:/{path}/machiens.sql.gz /home/{user who cloned the repository}/`
-3. Load the data into the new system `gunzip < /home/{user who cloned the repository}/machines.sql.gz | sudo mysql -u root Machines`. The data loading will take much more time than the dumping on the old system (it needs to perform lost of _insert_ statements) (Omar: here the access to the database with the root is working, only through the wwcs user and password, I have to call instead `mysqldump -u Machines -p --skip-lock-tables --single-transaction --no-create-info --insert-ignore Machines | gzip > machines.sql.gz` and `gunzip < /home/{user who cloned the repository}/machines.sql.gz | sudo mysql -u root Machines` )
+3. Load the data into the new system `gunzip < /home/{user who cloned the repository}/machines.sql.gz | sudo mysql -u root -p Machines`. The data loading will take much more time than the dumping on the old system (it needs to perform lost of _insert_ statements) (Omar: here the access to the database with the root is working, only through the wwcs user and password, I have to call instead `mysqldump -u Machines -p --skip-lock-tables --single-transaction --no-create-info --insert-ignore Machines | gzip > machines.sql.gz` and `gunzip < /home/{user who cloned the repository}/machines.sql.gz | sudo mysql -u root -p Machines` )
 
 When migrating a live system, it might make sense to perform the following steps in order to minimize down time:
 
 * Dump the data from the existing database as given in step (1)
 * Load the data into the new system as laid out in step (2) (this might take a long time)
 * Stop the web server on the old system `sudo systemctl stop nginx`
-* Dump only the data that is newer from a given ISO formatted date (here _2023-02-14_) from the existing database `sudo mysqldump -u root --skip-lock-tables --single-transaction --where="received > '2023-02-14'" --no-create-info --insert-ignore Machines | gzip > machines.sql.gz` (the '--insert-ignore' is here to prevent errors when reloading the same data)
+* Dump only the data that is newer from a given ISO formatted date (here _2023-02-14_) from the existing database `sudo mysqldump -u root -p --skip-lock-tables --single-transaction --where="received > '2023-02-14'" --no-create-info --insert-ignore Machines | gzip > machines.sql.gz` (the '--insert-ignore' is here to prevent errors when reloading the same data)
 * Load this data into the new system as laid out in step (2)
 * put the new system online
 * (Omar: the database can only be migrated a second time when doing this step, since other tables e.g. metadata will have a
@@ -237,7 +237,7 @@ For testing purposes you may have a server which only has a static IP but no dom
 
 A series of APIs are needed to manage the data transfer of the low-cost stations and to exchange the information of the WWC Services. The scripts are stored in the folder 'wwcs/ServerBackend/IntoTheDB'.
 
-A number of python libraries are required to operate the APIs. Fist, install 'python3', pip and venv and a few additional packages systemwide: `sudo apt-get install python3 python3-pip python3-venv gunicorn pkg-config python3-dev default-libmysqlclient-dev build-essential`
+A number of python libraries are required to operate the APIs. Fist, install 'python3', pip and venv and a few additional packages systemwide: `sudo apt install python3 python3-pip python3-venv gunicorn pkg-config python3-dev default-libmysqlclient-dev build-essential`
 
 The APIs will run within a virtual environment of the _wwcs_ user. Create this environment (available within the venv folder within /home/wwcs) and install the dependencies into it:
 ```
@@ -247,29 +247,32 @@ source venv/bin/activate
 pip install -U pip
 pip install -r wwcs/requirements.txt
 ```
-After that, to deploy the APIs, follow the next steps:
-
-* Copy the service files to the following path `sudo cp wwcs/ServerSetup/systemd/*service /etc/systemd/system`
-* Start the services individually e.g. `sudo systemctl start api_station` and verify that it's has started properly `sudo systemctl status api_station`. Otherwise check if all required libraries are installed.
-* Once the service is running call e.g. `sudo systemctl enable api_station` to ensure that the service starts automatically if the server is rebooted. Repeat the procedure for all required APIs.
-
 The password for the mysql-user wwcs is stored in an `.env` file:
 ```
 sudo su - wwcs
-cd /wwcs/ServerBackend/IntoTheDB
+cd /home/wwcs/wwcs/API
 ```
-In this directory, create/edit a file .env to become
+In this directory, create/edit a file .env to become (don't touch the ENV=PROD)
 ```
 ENV=PROD
 PASSWORD=XXX
 ```
 
-This file is not committed, this way we avoid having the password in Git. It is loaded by the program using the dotenv package:
+This file is not committed, this way we avoid having the password in Git. It is loaded by the APIs using the dotenv package:
 
 ```
 from dotenv import load_dotenv
 load_dotenv()
 ```
+
+After that, to deploy the APIs, follow the next steps:
+
+* Copy the service files to the following path `sudo cp wwcs/ServerSetup/systemd/*service /etc/systemd/system`
+* Start the services individually e.g. `sudo systemctl start api_station` and verify that it's has started properly `sudo systemctl status api_station`. Otherwise check if all required libraries are installed.
+* Once the service is running call e.g. `sudo systemctl enable api_station` to ensure that the service starts automatically if the server is rebooted. Repeat the procedure for all required APIs.
+* You can test e.g. the api_station by opening https://{your-url-or-IP}/post/test - should return and OK.
+
+
 
 # Installation of WWCS applications
 
@@ -292,16 +295,16 @@ We want to install the r-base packages and a few additional libraries and finall
    * Other system dependencies `apt -y install libcurl4-gnutls-dev libxml2-dev libssl-dev libudunits2-dev`
    * The [gdal](https://en.wikipedia.org/wiki/GDAL) libraries `apt -y install gdal-bin libgdal-dev`
 3. Finally, install R-Studio Server
-   * Get the package `sudo wget https://download2.rstudio.org/server/jammy/amd64/rstudio-server-2022.12.0-353-amd64.deb`
+   * Get the package `wget https://download2.rstudio.org/server/jammy/amd64/rstudio-server-2022.12.0-353-amd64.deb`
    * Manually install the package `sudo dpkg -i rstudio-server-2022.12.0-353-amd64.deb`
 
 ### When running on debian 12
 Follow these [instructions](https://posit.co/download/rstudio-server/):
-   * R-base package `apt -y install r-base`
-   * Other system dependencies `apt -y install libcurl4-gnutls-dev libxml2-dev libssl-dev libudunits2-dev`
-   * The [gdal](https://en.wikipedia.org/wiki/GDAL) libraries `apt -y install gdal-bin libgdal-dev`
+   * R-base package `sudo apt -y install r-base`
+   * Other system dependencies `sudo apt -y install libcurl4-gnutls-dev libxml2-dev libssl-dev libudunits2-dev`
+   * The [gdal](https://en.wikipedia.org/wiki/GDAL) libraries `sudo apt -y install gdal-bin libgdal-dev`
 Then for rstudio-server:
-   * `sudo apt-get install gdebi-core`
+   * `sudo apt install gdebi-core`
    * `wget https://download2.rstudio.org/server/jammy/amd64/rstudio-server-2024.09.1-394-amd64.deb`
    * `sudo gdebi rstudio-server-2024.09.1-394-amd64.deb`
 
@@ -325,11 +328,11 @@ In order to run R-Shiny server, it is necessary to get it, install it and config
 
 ## Install required all base libraries, R  and Python packages
 
-1. The following system libraries are required: `sudo apt-get install curl libudunits2-dev cdo netcdf-bin libeccodes-tools gdal-bin libgdal-dev`
-2. For the installation of R and python packages go to the source directory of WWCS for the installation of R and Python packages `/home/wwcs/wwcs/WWCS`
-3. Installation of R-packages
-   * Store the R-packages into an enironment variable `packages=$(cat requirements_R.txt)`
-   * Install all packages using the binary files `Rscript -e "install.packages(c($packages), destdir = '/usr/local/lib/R/site-library', HTTPUserAgent = sprintf( 'R/%s R (%s)', getRversion(), paste( getRversion(), R.version['platform'], R.version['arch'], R.version['os'] )), repos = c(CRAN = 'https://packagemanager.posit.co/cran/__linux__/jammy/latest'))"`
+1. The following system libraries are required: `sudo apt install curl libudunits2-dev cdo netcdf-bin libeccodes-tools gdal-bin libgdal-dev` (give it a try; they are possibly already installed)
+2. For the installation of R packages, log in as root: `sudo su`
+   * Store the list of required R-packages into an enironment variable `packages=$(cat /home/wwcs/wwcs/WWCS/requirements_R.txt)`
+   * **Ubuntu 22.04:** Install all packages using the binary files `Rscript -e "install.packages(c($packages), destdir = '/usr/local/lib/R/site-library', HTTPUserAgent = sprintf( 'R/%s R (%s)', getRversion(), paste( getRversion(), R.version['platform'], R.version['arch'], R.version['os'] )), repos = c(CRAN = 'https://packagemanager.posit.co/cran/__linux__/jammy/latest'))"`
+   * **Debian 12:** Install all packages using the binary files `Rscript -e "install.packages(c($packages), destdir = '/usr/local/lib/R/site-library', HTTPUserAgent = sprintf( 'R/%s R (%s)', getRversion(), paste( getRversion(), R.version['platform'], R.version['arch'], R.version['os'] )), repos = c(CRAN = 'https://packagemanager.posit.co/cran/__linux__/bookworm/latest'))"`
 4. **DON'T - THIS HAS TO BE DONE in a virtual environment:** For python, simply run `sudo pip3 install -r requirements_python.txt`
    * If the installation of ecmwf client fails, try `pip install --upgrade setuptools`
 
