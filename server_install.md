@@ -199,16 +199,16 @@ Please note that all database commands that are given here assume that it is pos
 
 This relies on the [Mysqldump](https://simplebackups.com/blog/the-complete-mysqldump-guide-with-examples/) utility that is normally installed with mysql / mariadb. This currently only works when the old and the new database have the same tables and fields! So, follow these steps:
 
-1. Dump the data from the existing database (example for Machines DB) `mysqldump -u root --skip-lock-tables --single-transaction --no-create-info --insert-ignore Machines | gzip > machines.sql.gz`
+1. Dump the data from the existing database (example for Machines DB) `sudo mysqldump -u root --skip-lock-tables --single-transaction --no-create-info --insert-ignore Machines | gzip > machines.sql.gz`
 2. Copy the data from the old to the new system `scp {user}@{old system}:/{path}/machiens.sql.gz /home/{user who cloned the repository}/`
-3. Load the data into the new system `gunzip < /home/{user who cloned the repository}/machines.sql.gz | mysql -u root Machines`. The data loading will take much more time than the dumping on the old system (it needs to perform lost of _insert_ statements) (Omar: here the access to the database with the root is working, only through the wwcs user and password, I have to call instead `mysqldump -u Machines -p --skip-lock-tables --single-transaction --no-create-info --insert-ignore Machines | gzip > machines.sql.gz` and `gunzip < /home/{user who cloned the repository}/machines.sql.gz | sudo mysql -u root Machines` )
+3. Load the data into the new system `gunzip < /home/{user who cloned the repository}/machines.sql.gz | sudo mysql -u root Machines`. The data loading will take much more time than the dumping on the old system (it needs to perform lost of _insert_ statements) (Omar: here the access to the database with the root is working, only through the wwcs user and password, I have to call instead `mysqldump -u Machines -p --skip-lock-tables --single-transaction --no-create-info --insert-ignore Machines | gzip > machines.sql.gz` and `gunzip < /home/{user who cloned the repository}/machines.sql.gz | sudo mysql -u root Machines` )
 
 When migrating a live system, it might make sense to perform the following steps in order to minimize down time:
 
 * Dump the data from the existing database as given in step (1)
 * Load the data into the new system as laid out in step (2) (this might take a long time)
 * Stop the web server on the old system `sudo systemctl stop nginx`
-* Dump only the data that is newer from a given ISO formatted date (here _2023-02-14_) from the existing database `mysqldump -u root --skip-lock-tables --single-transaction --where="received > '2023-02-14'" --no-create-info --insert-ignore Machines | gzip > machines.sql.gz` (the '--insert-ignore' is here to prevent errors when reloading the same data)
+* Dump only the data that is newer from a given ISO formatted date (here _2023-02-14_) from the existing database `sudo mysqldump -u root --skip-lock-tables --single-transaction --where="received > '2023-02-14'" --no-create-info --insert-ignore Machines | gzip > machines.sql.gz` (the '--insert-ignore' is here to prevent errors when reloading the same data)
 * Load this data into the new system as laid out in step (2)
 * put the new system online
 * (Omar: the database can only be migrated a second time when doing this step, since other tables e.g. metadata will have a
@@ -217,7 +217,9 @@ When migrating a live system, it might make sense to perform the following steps
 
 ## SSL configuration
 
-The SSL certificate and configuration are provided by [Let's encrypt](https://letsencrypt.org/). This is managed by the [certbot](https://certbot.eff.org/) client:
+The SSL certificate and configuration are provided by [Let's encrypt](https://letsencrypt.org/). This is managed by the [certbot](https://certbot.eff.org/) client. Note that you need a valid domain attached to your server for a proper SSL certificate to work. See below if you run on a bare IP.
+
+**Whatever you do: make sure that your SSL configuration allows for TLS1.2 protocol connections! This is the version that the stations use for encryption!**
 
 * In case you are running in a virtualized system, you have to either forward ports 80 and 443 to 80 and 443 (respectively) between the host and the guest or rely on DNS TXT record validation (see [Certbot manual](https://eff-certbot.readthedocs.io/en/stable/using.html) in the _Getting Certificates \> Manual_ section)
 * Install certbot `sudo apt install certbot python3-certbot-nginx`
@@ -226,6 +228,9 @@ The SSL certificate and configuration are provided by [Let's encrypt](https://le
 Debian configuration includes a systemd timer and a cron file that both renew the certificates. This is redundant and adds clutter to the logs, so we comment out the cron job:
 
 * Edit the `/etc/cron.d/certbot` file and comment out the job: `#0 */12 * * * [...]` The state of the timer can be verified with `systemctl status certbot.timer`
+
+### self-signed certificate (bare IP server)
+For testing purposes you may have a server which only has a static IP but no domain attached. In this case, you have to generate a self-signed certificate. See [here](https://www.digitalocean.com/community/tutorials/how-to-create-a-self-signed-ssl-certificate-for-nginx-on-debian-10) for instructions. The bare IP then goes into the configuration of nginx.
 
 ## Deployment of Python APIs
 
