@@ -2,8 +2,6 @@ Here are the steps to install the server side components on a fresh [Ubuntu22.04
 
 When performing the distribution installation, there is no need to install any server component as what is required will be installed later.
 
-[[_TOC_]]
-
 # Basic packages and configuration
 
 ## basic packages
