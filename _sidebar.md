@@ -8,6 +8,6 @@
       1. [Sensors test and calibration](sensors_test_and_calibration)
       2. [Arduino sketch of sensors](arduino_sketch_of_sensors)
       3. [Station Assembly](station_assembly)
-   3. [Weather, Water and Climate Services] (wwcs)
+   3. [Weather, Water and Climate Services](wwcs)
 4. [News](news)
 5. [Contributing](contributing)
