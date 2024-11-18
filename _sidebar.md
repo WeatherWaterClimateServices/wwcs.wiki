@@ -10,7 +10,7 @@
       3. [Station Assembly](station_assembly)
    3. [Weather, Water and Climate Services](wwcs)
       1. [Station Map](map)
-      2. [Forecasting Dashboard](dashboard)
+      2. [Forecasting Dashboard](forecastin_dashboard)
       3. [Cold and Heat Early Warning](ews)
       4. [Irrigation Scheduling](irrigation)
       5. [Planting Advice](planting)
