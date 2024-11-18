@@ -6,7 +6,7 @@
    1. [Server Installation](server_install)
    2. [Sensors](sensors)
       1. [Sensors test and calibration](sensors_test_and_calibration)
-      2. [Arduino sketch of sensors](arduino_sketch_of_sensors)
+      2. [Arduino sketch of sensors](Arduino sketch of sensors)
       3. [Station Assembly](station_assembly)
    3. [Weather, Water and Climate Services](wwcs)
       1. [Station Map](map)
