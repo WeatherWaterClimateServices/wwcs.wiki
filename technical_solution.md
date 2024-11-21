@@ -29,7 +29,3 @@ The schema hosts both the manual measurements and the AWS data as well as the se
 + establishing a parallel between the automatic measurements and the manual ones. Therefore the manual measurements tables are very similar, which helps in building queries that can work on both kinds of data.
 
 ![database schema](uploads/1febfca0420d76f15f2a4eed7fd4167d/WWCS_Database.drawio.png)
-
-## Server side components
-
-## Services
