@@ -331,7 +331,16 @@ In order to run R-Shiny server, it is necessary to get it, install it and config
    * Store the list of required R-packages into an enironment variable `packages=$(cat /home/wwcs/wwcs/WWCS/requirements_R.txt)`
    * **Ubuntu 22.04:** Install all packages using the binary files `Rscript -e "install.packages(c($packages), destdir = '/usr/local/lib/R/site-library', HTTPUserAgent = sprintf( 'R/%s R (%s)', getRversion(), paste( getRversion(), R.version['platform'], R.version['arch'], R.version['os'] )), repos = c(CRAN = 'https://packagemanager.posit.co/cran/__linux__/jammy/latest'))"`
    * **Debian 12:** Install all packages using the binary files `Rscript -e "install.packages(c($packages), destdir = '/usr/local/lib/R/site-library', HTTPUserAgent = sprintf( 'R/%s R (%s)', getRversion(), paste( getRversion(), R.version['platform'], R.version['arch'], R.version['os'] )), repos = c(CRAN = 'https://packagemanager.posit.co/cran/__linux__/bookworm/latest'))"`
-4. **DON'T - THIS HAS TO BE DONE in a virtual environment:** For python, simply run `sudo pip3 install -r requirements_python.txt`
+4. Install the virtual environment for the python routines used. Go to the folder where the ECMWF forecasts are retrieved `/opt/shiny-server/WWCS/dashboard/service/get_ecmwf/` and where the topographic descriptors are calculated for the gEMOS routine under `/opt/shiny-server/WWCS/ews/service/gEMOS/` install the venv analagously as for the python APIs:
+
+```
+sudo su - wwcs
+python3 -m venv venv
+source venv/bin/activate
+pip install -U pip
+pip install -r requirements.txt
+```
+
    * If the installation of ecmwf client fails, try `pip install --upgrade setuptools`
 
 ## Deploy WWCS Applications
@@ -356,9 +365,9 @@ The following steps deploy the shiny applications and prepare their external fil
    PASSWORD=XXX
    ```
 4. Prepare geographic boundary data for the defined country in 'config.yaml'. Create first the boundary and application folder `sudo mkdir -p /opt/shiny-server/WWCS/boundaries; sudo mkdir -p /opt/shiny-server/WWCS/appdata`. Then run the preparation script `sudo Rscript -e "source('prepare_country_data.R')"`
-5. Next, the digital elevation data (SRTM3) for the selected country has to be retrieved. This process will take considerable amount of time and requires a minimum amount of 8 GB of RAM. Execute the following script to prepare the topographic descriptors `python3 /opt/shiny-server/WWCS/dashboard/CRON/gEMOS/prepare_topo_descriptors.py`
+5. Next, the digital elevation data (SRTM3) for the selected country has to be retrieved. This process will take considerable amount of time and requires a minimum amount of 8 GB of RAM. Execute the following script to prepare the topographic descriptors `cd /opt/shiny-server/WWCS/dashboard/CRON/gEMOS/; chmod 777 prepare_topo_descriptors.py; ./prepare_topo_descriptors.py`. This will ensure that the virtual environment is used for the libraries. 
 6. Further external files are the weather icons for the meteogram (currently those from MeteoSwiss hosted, but has to be removed if made public) Unzip these into the application data folder `unzip weather_icons.zip -d /opt/shiny-server/WWCS/appdata/`
-7. Store ECMWF key in home directory (currently one from MeteoSwiss is required, can become obsolete if only the open-source channel is used in the future (can not be done as root). \``echo '{ "url" : "https://api.ecmwf.int/v1", "key" : "4749b3a09e45c432b05a705f151e3d6d", "email" : "omar.bellprat@meteoswiss.ch" }' > /home/wwcs/.ecmwfapirc`
+7. Store ECMWF key in home directory (currently one from MeteoSwiss is required, can become obsolete if only the open-source channel is used in the future (can not be done as root). \``echo '{ "url" : "https://api.ecmwf.int/v1", "key" : "XXXXX", "email" : "XXXXX@YYYY.ch" }' > /home/wwcs/.ecmwfapirc`
 8. Finally, the cronjobs to perform the automatic service calculations have to be installed, by running `crontab -e` and installing the following lines. **Note:** The key process is the cronjob_emos, which is launched at an approximate time when the ECMWF predictions starting at 00:00 become available (around 8 am UTC). The hour when it should be launched would hence vary depending what the local time is. The following hours refer to the time zone "Asia/Dushanbe" - change according your time zoe.
 
    ```shell
