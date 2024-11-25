@@ -1,5 +1,4 @@
 # Station Monitoring Service
-## Overview
 
 The primary service application is the station monitoring application, accessible via `[yourdomain]/map`. This application displays the status of various stations, with color-coded indicators: red for down, orange for down for over two hours, and green for running. Additionally, it shows the latest temperature measurements in order to get an overview of the situation and compare different stations. 
 
