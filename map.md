@@ -6,4 +6,4 @@ The current implementation also includes data from the Agency for Hydrometeorolo
 
 By clicking on the markers, users can view time series data for different variables. The different variables can be overlayed and shown for different time periods. The data can also be displayed as a tabled and downloaded in an .xslx format. The tab of the metadata shows the different properties of the station (loggerID, localation, altidue) etc. and maintenance provides specific information on the key variables for monitoring (battery voltage, mobile signal and the voltage of the solar panel). 
 
-![station_monitor](https://github.com/user-attachments/assets/c75b6efd-0144-4979-ae85-7911721ed16e)
+![station_monitoring](https://github.com/user-attachments/assets/8891d16e-37aa-45a8-858b-2e21ac18da9f)
