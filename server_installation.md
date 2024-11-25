@@ -322,6 +322,7 @@ In order to run R-Shiny server, it is necessary to get it, install it and config
 3. Create a directory for R-Shiny apps and set the proper permissions
    * Create the directory `sudo mkdir -f /srv/shiny-server`
    * Set ownership of the directory: `sudo chown -R wwcs:shiny-apps /srv/shiny-server`
+   * Set ownership also of the directory: `sudo chown -R wwcs:shiny-apps /opt/shiny-server`
    * Set permissions: `sudo chmod o-w /srv/shiny-server; sudo chmod g+w /srv/shiny-server`
 
 ## Install required all base libraries, R  and Python packages
