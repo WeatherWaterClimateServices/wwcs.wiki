@@ -9,6 +9,10 @@ The meteogram also shows the precipitation forecasts as blue columns for six-hou
 
 ![dashboard](https://github.com/user-attachments/assets/526b3271-738b-4aa6-86ab-718eafc75c7f)
 
+##  Weather Pictograms
+
+![pictograms](https://github.com/user-attachments/assets/668f64ce-15b0-4ad7-9ccf-d821d2f692a9)
+
 ##  Forecast verification
 
 ![dashboard2](https://github.com/user-attachments/assets/dd6a14cd-768e-411b-9ff9-7f1bea077d72)
