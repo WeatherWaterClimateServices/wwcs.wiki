@@ -7,9 +7,11 @@ On the upper right a meteogram of the next ten days is displayed. This meteogram
 
 The meteogram also shows the precipitation forecasts as blue columns for six-hourly sums. This forecasts is currently the raw ECMWF forecasts and not yet calibrated with the station data (longer time frames have to be gathered in order to correct also precipitation). For the cases where there is also the measured precipitation amounts, the obervations will also appear with another bar in a darker blue for the verification of the forecast. 
 
-##  Overview
-
 ![dashboard](https://github.com/user-attachments/assets/526b3271-738b-4aa6-86ab-718eafc75c7f)
+
+##  Forecast verification
+
+![dashboard2](https://github.com/user-attachments/assets/dd6a14cd-768e-411b-9ff9-7f1bea077d72)
 
 # Applications
 ![dashboard](https://github.com/user-attachments/assets/0c1c7cb6-c680-4b9c-b839-00b282d0b7a4)
