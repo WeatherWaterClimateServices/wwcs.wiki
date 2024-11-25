@@ -337,6 +337,7 @@ In order to run R-Shiny server, it is necessary to get it, install it and config
 
 ```
 sudo su - wwcs
+cd /opt/shiny-server/WWCS/dashboard/service/get_ecmwf/``` OR ```cd /opt/shiny-server/WWCS/ews/service/gEMOS/
 python3 -m venv venv
 source venv/bin/activate
 pip install -U pip
