@@ -17,6 +17,6 @@ The meteogram also shows the precipitation forecasts as blue columns for six-hou
 
 ![dashboard2](https://github.com/user-attachments/assets/dd6a14cd-768e-411b-9ff9-7f1bea077d72)
 
-# Applications
+## Applications
 ![dashboard](https://github.com/user-attachments/assets/0c1c7cb6-c680-4b9c-b839-00b282d0b7a4)
 ![kiosk4](https://github.com/user-attachments/assets/79ed6c03-b408-43a4-902d-08e2ba924c83)
