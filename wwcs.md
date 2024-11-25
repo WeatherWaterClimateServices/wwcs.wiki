@@ -26,4 +26,4 @@ The station data is stored in an MariaDB with the name Machines, see the [techni
 
 The result of the service calculations are then stored into a seperate data base with the name WWCServices. This database stores all previous service results, the dissemination and the interaction with the users through the wwcs api. A [shiny](https://shiny.posit.co/) app for each service allows to monitor, vizulize and interact with the results from the service calculations. In the remainder of this documentation these applications are described in more detail. Lastly it is relevant to mention the additional data base SitesHumans: This database defines where the stations are located, who is reponsible for these and which kind of services are activated at these sites. The services highly interact also with this information and the shiny applications allow to control for instance the activation of the services. 
 
-![data_flows](https://github.com/user-attachments/assets/3e8ab260-1c87-42ef-95f0-6debe131668d)
+![data_flows](https://github.com/user-attachments/assets/c7d141b7-f102-4625-b03e-b99221b58b6d)
