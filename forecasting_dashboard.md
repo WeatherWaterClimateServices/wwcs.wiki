@@ -19,8 +19,12 @@ The full documentation of the decision trees is an internal MeteoSwiss document.
 
 ##  Forecast verification
 
+The dashboard allows also a comparison of the forecasts with the past observations. By changing in the forecast reference time in the sidebar the past forecasts are shown in the meteogram jointly with the observations in black and precipitation in dark blue if the station includes any. This allows for a visual verification of the forecasts in the past two months and gives an estimate of the average forecast error. In the side bar you additionally also change the displayed period of the station observations or the lead time of spatial forecasts from the gEMOS, as well as the administrative areas of the country. 
+
 ![dashboard2](https://github.com/user-attachments/assets/dd6a14cd-768e-411b-9ff9-7f1bea077d72)
 
 ## Applications
+
+The dashboard is used operationally by TJHM (5th December 2024) as well as by the Agency for Civil Protection on a daily basis. Its serves as a daily workstation to assess local forecasts which have been unprecedented in the country. The forecast information is also shared through an API to personal stations deployed in villages ("Kiosks") which show the forecasts also for remote locations which low mobile penetration. 
 ![dashboard](https://github.com/user-attachments/assets/0c1c7cb6-c680-4b9c-b839-00b282d0b7a4)
 ![kiosk4](https://github.com/user-attachments/assets/79ed6c03-b408-43a4-902d-08e2ba924c83)
