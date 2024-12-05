@@ -13,6 +13,7 @@ The meteogram also shows the precipitation forecasts as blue columns for six-hou
 
 The meteogram shows for each day a weather pictogram which is a summary of the average weather condition in the forecast. The idenfitication of these pictograms follows a suite of different routines which are within the service file 
 
+[process_pictos.R](https://github.com/WeatherWaterClimateServices/wwcs/blob/main/WWCS/dashboard/service/forecasts/process_pictos.R)
 ![process_pictos.R](https://github.com/WeatherWaterClimateServices/wwcs/blob/main/WWCS/dashboard/service/forecasts/process_pictos.R) 
 
 . Based on a number of different physical variables and decision trees one pictogram for each hour is selected on a set of a total of 42 pictograms (see image). These hourly pictograms can then be aggregated through additional decision trees to any other temporal aggregation. In the current code the aggregation of six-hourly pcitograms and daily pictograms is implemented. The whole documentation of the decision trees is a MeteoSwiss internal document, but based on the functions described the flow can be reproduced. Also, the weather pictograms are MeteoSwiss protected files which need to be replaced with an external open set of icons and reproducing the decision trees. 
