@@ -1,6 +1,7 @@
 # Early Warning Map 
 
-The automatically calibrated forecasts allow for reliable warning for unusual events which exceed a threshold that results in some sort of livelihood or health impacts. These warnings take into account the calibrated forecast uncertainty and are classified in three categories: 1) red / high risk = 70% of forecast probability indicates an exceedance of the threshold. 2) `yellow` / moderate risk = Between 70% and 40% of the forecast probability exceeds the threshold. 3) green / low risk = The probability to exceed the threshold is below 40%. These warning levels are then displayed on the map for each district and for each station which is selected for a predefined warning window. 
+The automatically calibrated forecasts allow for reliable warning for unusual events which exceed a threshold that results in some sort of livelihood or health impacts. These warnings take into account the calibrated forecast uncertainty and are classified in three categories: 1) `red` / high risk = 70% of forecast probability indicates an exceedance of the threshold. 2) `yellow` / moderate risk = Between 70% and 40% of the forecast probability exceeds the threshold. 3) `green` / low risk = The probability to exceed the threshold is below 40%. These warning levels are then displayed on the map for each district (based on the spatial forecast) and for each station which is selected for a predefined warning window. 
+
 
 ![ews](https://github.com/user-attachments/assets/53686bcc-2cd7-4b49-abf4-ccd6f2acee0d)
 
