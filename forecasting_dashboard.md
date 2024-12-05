@@ -25,6 +25,7 @@ The dashboard allows also a comparison of the forecasts with the past observatio
 
 ## Applications
 
-The dashboard is used operationally by TJHM (5th December 2024) as well as by the Agency for Civil Protection on a daily basis. Its serves as a daily workstation to assess local forecasts which have been unprecedented in the country. The forecast information is also shared through an API to personal stations deployed in villages ("Kiosks") which show the forecasts also for remote locations which low mobile penetration. 
+The dashboard is used operationally by TJHM (5th December 2024) as well as by the Agency for Civil Protection on a daily basis. Its serves as a daily workstation to assess local forecasts which have been unprecedented in the country. 
 ![dashboard](https://github.com/user-attachments/assets/0c1c7cb6-c680-4b9c-b839-00b282d0b7a4)
+The forecast information is also shared through an API to personal stations deployed in villages ("Kiosks") which show the forecasts also for remote locations which low mobile penetration. 
 ![kiosk4](https://github.com/user-attachments/assets/79ed6c03-b408-43a4-902d-08e2ba924c83)
