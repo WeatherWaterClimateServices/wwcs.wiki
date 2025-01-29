@@ -1,3 +1,5 @@
+![warning_men](https://github.com/user-attachments/assets/b9ea52c2-808b-4bee-b428-8ef666c1d9c5)
+
 # Early Warning Map 
 
 The automatically calibrated forecasts provide reliable warnings for unusual events that exceed a threshold, which may result in impacts on livelihoods or health. These warnings account for the uncertainty in the calibrated forecast and are classified into three categories:
@@ -26,4 +28,3 @@ The verification results for both metrics are shown in the provided figure, focu
 
 The warning information can be used by national or regional administrations to inform through their channels their custodians. It is advised that warnings are validated by a human and disseminated by an authoritative voice in order to ensure liability. The service also includes a interface with the [Telerivet](https://www.telerivet.com/) platform to send automatically SMS to larger number of users. This has been tested in 2024 by sending the warning of an exceptional cold event to around 2'000 farmers to protect their orachards or livestock (e.g. beecomps). 
  
-![warning_men](https://github.com/user-attachments/assets/b9ea52c2-808b-4bee-b428-8ef666c1d9c5)
