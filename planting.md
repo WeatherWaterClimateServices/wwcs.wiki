@@ -11,4 +11,7 @@ The ideal date for planting of a crop (here wheat and potato) is determined by o
 ![image](https://github.com/user-attachments/assets/3bc4d403-eb04-4600-8565-d8cc0ce542d6)
 
 ## Harvest advice
+
+The harvest advice is currently only determined for potato harvest and uses the following criteria: the amount of rain fallen in the last days, the exected future rain and whether a frost wave is expected. Moist soils are bad for potato harvesting since the moist crop has much weaker storage properties. The potato crop is should therefore be harvested in a dry window. The frost alert should serve as an additional criteria to ensure that the potato is harvested before a frost wave which could harm the crop. The criteria are calculated both from the weather stations with precipitation data (ClimaVue) and the forecast data (not calibrated at the moment). Theshiny application allows for a comparison of the two for a verification of the hindcast. 
+
 ![harvest](https://github.com/user-attachments/assets/902efa49-7c24-48b9-b900-6ec159215c7d)
