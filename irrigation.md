@@ -1,24 +1,23 @@
 ![irrigation_man](https://github.com/user-attachments/assets/ea409b3b-8ec8-43a3-ad81-22a2d72b45c9)
 
-# Irrigation advisory service
+# Irrigation Advisory Service
 
-The irrigation service allows for weather-informed and crop-specific irrigation scheduling which optimizes the water use and the crop yield at the same time. The underlying approach has been developed by [ICARDA ](https://icarda.org/) and within the WWCS Tajikistan project this sheet has been integrated into automatic calculations which allows to scale the service to large number of users. The full details of the algorithm would excess the level of detail of this wiki, but a conceptual description is provided as the following: 
+The irrigation advisory service enables weather-informed and crop-specific irrigation scheduling, optimizing both water usage and crop yield. This approach was developed by [[ICARDA](https://icarda.org/)](https://icarda.org/) and has been integrated into automated calculations within the WWCS Tajikistan project, allowing it to scale efficiently for a large number of users. While the full details of the algorithm exceed the scope of this wiki, a conceptual overview is provided below.
 
-## Plant needs based irrigation
+## Plant Needs-Based Irrigation
 
-The method behind relies on the crop specific indicators which take into account the water need at different stages of the crop growth, as well as its capability for water uptake and infiltration due to growing root depths. This water need is then combined with the estimated available moisture in the soil. This moisture availability depends strongly on past weather, hence how much rain has fallen and how much water has evaporated due to the atmospheric temperature. Using the low-cost weather stations these parameters can be derived allowing the generation of the following overview graph showing the irrigation need and state of the soil moisture. 
+This method relies on crop-specific indicators that account for water requirements at different growth stages, as well as the crop's ability to uptake and infiltrate water based on root depth development. These water needs are combined with estimates of available soil moisture, which is heavily influenced by past weather conditions—specifically, the amount of rainfall and evaporation driven by atmospheric temperature.
 
-The irrigation is consequently advised if the soil moisture falls below a threshold soil moisture. As visible on the graph, this stage may arise quiet quickly after a irrigation in hot and arid areas of Tajikistan. In this case a renewed irrigation may not be possible due to labor scheduling or availability of water for irrigation. The user has hence to decide based on this information when she or he can apply the next irrigation. 
+Using low-cost weather stations, these parameters can be monitored, generating the following overview graph that illustrates irrigation needs and soil moisture levels.
+
+Irrigation is advised when soil moisture falls below a defined threshold. As shown in the graph, this condition can occur rapidly after an irrigation event, particularly in the hot and arid regions of Tajikistan. In such cases, immediate re-irrigation may not be feasible due to labor constraints or limited water availability. Users must assess this information to determine the optimal timing for the next irrigation.
 
 ![irrigation](https://github.com/user-attachments/assets/eaec0aa3-f235-41ea-8f47-5024e55ecf6d)
 
-## Irrigation service and trials in Lakhsh
+## Irrigation Service and Trials in Lakhsh
 
-The service and the overlying shiny application require the crop specification for each location where the service is provided. In addition, land specific parameters such as initial soil moisture and land area are required. The following table shows an overview of the data base with which the shiny application can interact and adjust the values. 
+The service, along with the underlying Shiny application, requires crop specifications for each location where it is deployed. Additionally, land-specific parameters such as initial soil moisture and land area are necessary inputs. The following table provides an overview of the database that the Shiny application interacts with to adjust values accordingly.
 
 ![irrigation_scheduling](https://github.com/user-attachments/assets/0b044d1a-6f54-425f-8aaa-1a6bf03390dc)
 
-The irrigation service has been tested for three consecutive years (2022 - 2024) in a trial site of Lakhsh up to a total of eleven sites for comparison with traditional irrigation methods. The results demonstrate according to Caritas Switzerland a consistent two-fold increase of potato yield and a reduction of the water usage by 50%. The interaction with the farmers has been established originally through a mobile application (not part of the repository) and later on by a telegram bot, in order to improve the scalability of the approach. 
-
-
-
+The irrigation service has been tested over three consecutive years (2022–2024) at a trial site in Lakhsh, expanding to a total of eleven sites for comparison with traditional irrigation methods. According to Caritas Switzerland, the results consistently demonstrate a two-fold increase in potato yield while reducing water usage by 50%. Initially, farmer interaction was facilitated through a mobile application (not included in this repository), later transitioning to a Telegram bot to enhance scalability.
