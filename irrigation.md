@@ -1,3 +1,5 @@
+![irrigation_man](https://github.com/user-attachments/assets/ea409b3b-8ec8-43a3-ad81-22a2d72b45c9)
+
 # Irrigation advisory service
 
 The irrigation service allows for weather-informed and crop-specific irrigation scheduling which optimizes the water use and the crop yield at the same time. The underlying approach has been developed by [ICARDA ](https://icarda.org/) and within the WWCS Tajikistan project this sheet has been integrated into automatic calculations which allows to scale the service to large number of users. The full details of the algorithm would excess the level of detail of this wiki, but a conceptual description is provided as the following: 
@@ -18,6 +20,5 @@ The service and the overlying shiny application require the crop specification f
 
 The irrigation service has been tested for three consecutive years (2022 - 2024) in a trial site of Lakhsh up to a total of eleven sites for comparison with traditional irrigation methods. The results demonstrate according to Caritas Switzerland a consistent two-fold increase of potato yield and a reduction of the water usage by 50%. The interaction with the farmers has been established originally through a mobile application (not part of the repository) and later on by a telegram bot, in order to improve the scalability of the approach. 
 
-![irrigation_man](https://github.com/user-attachments/assets/ea409b3b-8ec8-43a3-ad81-22a2d72b45c9)
 
 
