@@ -2,7 +2,7 @@
 
 # Irrigation Advisory Service
 
-The irrigation advisory service enables weather-informed and crop-specific irrigation scheduling, optimizing both water usage and crop yield. This approach was developed by [[ICARDA](https://icarda.org/)](https://icarda.org/) and has been integrated into automated calculations within the WWCS Tajikistan project, allowing it to scale efficiently for a large number of users. While the full details of the algorithm exceed the scope of this wiki, a conceptual overview is provided below.
+The irrigation advisory service enables weather-informed and crop-specific irrigation scheduling, optimizing both water usage and crop yield. This approach was developed by [ICARDA](https://icarda.org/) and has been integrated into automated calculations within the WWCS Tajikistan project, allowing it to scale efficiently for a large number of users. While the full details of the algorithm exceed the scope of this wiki, a conceptual overview is provided below.
 
 ## Plant Needs-Based Irrigation
 
@@ -10,9 +10,10 @@ This method relies on crop-specific indicators that account for water requiremen
 
 Using low-cost weather stations, these parameters can be monitored, generating the following overview graph that illustrates irrigation needs and soil moisture levels.
 
+![irrigation](https://github.com/user-attachments/assets/eaec0aa3-f235-41ea-8f47-5024e55ecf6d)
+
 Irrigation is advised when soil moisture falls below a defined threshold. As shown in the graph, this condition can occur rapidly after an irrigation event, particularly in the hot and arid regions of Tajikistan. In such cases, immediate re-irrigation may not be feasible due to labor constraints or limited water availability. Users must assess this information to determine the optimal timing for the next irrigation.
 
-![irrigation](https://github.com/user-attachments/assets/eaec0aa3-f235-41ea-8f47-5024e55ecf6d)
 
 ## Irrigation Service and Trials in Lakhsh
 
