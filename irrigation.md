@@ -10,18 +10,14 @@ The irrigation is consequently advised if the soil moisture falls below a thresh
 
 ![irrigation](https://github.com/user-attachments/assets/eaec0aa3-f235-41ea-8f47-5024e55ecf6d)
 
+## Irrigation service and trials in Lakhsh
 
-
-## Handling of the irrigation service
-
-The service and the overlying shiny application require the crop specification for each location where the service is provided. In addition, land specific parameters such as initial soil moisture and land area are required.
+The service and the overlying shiny application require the crop specification for each location where the service is provided. In addition, land specific parameters such as initial soil moisture and land area are required. The following table shows an overview of the data base with which the shiny application can interact and adjust the values. 
 
 ![irrigation_scheduling](https://github.com/user-attachments/assets/0b044d1a-6f54-425f-8aaa-1a6bf03390dc)
 
-## Irrigation trials in Lakhsh
+The irrigation service has been tested for three consecutive years (2022 - 2024) in a trial site of Lakhsh up to a total of eleven sites for comparison with traditional irrigation methods. The results demonstrate according to Caritas Switzerland a consistent two-fold increase of potato yield and a reduction of the water usage by 50%. The interaction with the farmers has been established originally through a mobile application (not part of the repository) and later on by a telegram bot, in order to improve the scalability of the approach. 
 
-
-The irrigation service 
 ![irrigation_man](https://github.com/user-attachments/assets/ea409b3b-8ec8-43a3-ad81-22a2d72b45c9)
 
 
