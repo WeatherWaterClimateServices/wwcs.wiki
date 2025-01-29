@@ -6,9 +6,11 @@ The irrigation service allows for weather-informed and crop-specific irrigation 
 
 The method behind relies on the crop specific indicators which take into account the water need at different stages of the crop growth, as well as its capability for water uptake and infiltration due to growing root depths. This water need is then combined with the estimated available moisture in the soil. This moisture availability depends strongly on past weather, hence how much rain has fallen and how much water has evaporated due to the atmospheric temperature. Using the low-cost weather stations these parameters can be derived allowing the generation of the following overview graph showing the irrigation need and state of the soil moisture. 
 
+The irrigation is consequently advised if the soil moisture falls below a threshold soil moisture. As visible on the graph, this stage may arise quiet quickly after a irrigation in hot and arid areas of Tajikistan. In this case a renewed irrigation may not be possible due to labor scheduling or availability of water for irrigation. The user has hence to decide based on this information when she or he can apply the next irrigation. 
+
 ![irrigation](https://github.com/user-attachments/assets/eaec0aa3-f235-41ea-8f47-5024e55ecf6d)
 
-The irrigation is consequently advised if the soil moisture falls below a threshold soil moisture. As visible on the graph, this stage may arise quiet quickly after a irrigation in hot and arid areas of Tajikistan. In this case a renewed irrigation may not be possible due to labor scheduling or availability of water for irrigation. The user has hence to decide based on this information when she or he can apply the next irrigation. 
+
 
 ## Handling of the irrigation service
 
