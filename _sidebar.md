@@ -9,7 +9,7 @@
       2. [Station Map](map)
       3. [Cold and Heat Early Warning](ews)
       4. [Irrigation Scheduling](irrigation)
-      5. [Planting Advice](planting)
+      5. [Planting & Harvest Advice](planting)
       7. [API](api)
 4. [News](news)
 5. [Contributing](contributing)
