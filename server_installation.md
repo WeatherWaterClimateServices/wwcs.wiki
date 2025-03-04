@@ -350,9 +350,9 @@ The following steps deploy the shiny applications and prepare their external fil
 
 1. Link WWCS shiny applications folders
    * Create the folder /opt/shiny-server/ if this does not exist `mkdir -p /opt/shiny-server/`
-   * Copy the WWCS `cp -r ../WWCS /opt/shiny-server/; cd /opt/shiny-server/WWCS`
-   * Link wwcs projects to shiny-server folder. Define first in an environment variable in the shell which services should be served `wwcs=("dashboard" "ews" "api" "harvest" "home" "irrigation" "planting" "status")` .
-   * Then link the those into the shiny-server environment folder `for wwc in "${wwcs[@]}"; do if [ -L /srv/shiny-server/$wwc ]; then rm /srv/shiny-server/$wwc; fi; ln -s /opt/shiny-server/WWCS/$wwc/ /srv/shiny-server/$wwc; done`
+   * Clone the repository to the this folder. Having the repository in your home might fill up the assigned disk space. 
+   * Link the WWCS folder from the repository `ln -s /opt/shiny-server/wwcs/WWCS /opt/shiny-server/WWCS. This deploys the services to the right location. 
+
 2. After deploying the WWCS applications you need to specificy the configuration file **'config.yaml'** which is in the parent directory /opt/shiny-server/WWCS. Here different parameters for the WWCS application are defined and it is critical to set these first before running the following steps preparing the external data for the WWCS.
 3. The WWCS require access to the database and hence its credentials. If the steps for the API have already been setup just link the ".env" file to the WWCS folder to share the information. 
 
@@ -365,7 +365,7 @@ The following steps deploy the shiny applications and prepare their external fil
    ENV=PROD
    PASSWORD=XXX
    ```
-4. Prepare geographic boundary data for the defined country in 'config.yaml'. Create first the boundary and application folder `sudo mkdir -p /opt/shiny-server/WWCS/boundaries; sudo mkdir -p /opt/shiny-server/WWCS/appdata`. Then run the preparation script `sudo Rscript -e "source('prepare_country_data.R')"`
+4. Prepare geographic boundary data for the defined country in 'config.yaml'. Create first the boundary and application folder `sudo mkdir -p /opt/shiny-server/WWCS/boundaries; sudo mkdir -p /opt/shiny-server/WWCS/dashboard/appdata`. Then run the preparation script `sudo Rscript -e "source('prepare_country_data.R')"`
 5. Next, the digital elevation data (SRTM3) for the selected country has to be retrieved. This process will take considerable amount of time and requires a minimum amount of 8 GB of RAM. Execute the following script to prepare the topographic descriptors `cd /opt/shiny-server/WWCS/dashboard/CRON/gEMOS/; chmod 777 prepare_topo_descriptors.py; ./prepare_topo_descriptors.py`. This will ensure that the virtual environment is used for the libraries. 
 6. Further external files are the weather icons for the meteogram (currently those from MeteoSwiss hosted, but has to be removed if made public) Unzip these into the application data folder `unzip weather_icons.zip -d /opt/shiny-server/WWCS/appdata/`
 7. Store ECMWF key in home directory (currently one from MeteoSwiss is required, can become obsolete if only the open-source channel is used in the future (can not be done as root). \``echo '{ "url" : "https://api.ecmwf.int/v1", "key" : "XXXXX", "email" : "XXXXX@YYYY.ch" }' > /home/wwcs/.ecmwfapirc`
