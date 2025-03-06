@@ -372,7 +372,7 @@ The following steps deploy the shiny applications and prepare their external fil
    python3 -m venv venv
    source venv/bin/activate
    pip install -U pip
-   pip install -r requirements.txt
+   pip install -r /opt/shiny-server/WWCS/requirements_python.txt
    ```
 5. Next, the digital elevation data (SRTM3) for the selected country has to be retrieved. This process will take considerable amount of time and requires a minimum amount of 8 GB of RAM. Execute the following script to prepare the topographic descriptors `cd /opt/shiny-server/WWCS/dashboard/CRON/gEMOS/; chmod 777 prepare_topo_descriptors.py; ./prepare_topo_descriptors.py`. This will ensure that the virtual environment is used for the libraries. 
 6. Further external files are the weather icons for the meteogram (currently those from MeteoSwiss hosted, but has to be removed if made public) Unzip these into the application data folder `unzip weather_icons.zip -d /opt/shiny-server/WWCS/appdata/`
