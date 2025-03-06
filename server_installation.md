@@ -271,7 +271,6 @@ After that, to deploy the APIs, follow the next steps:
 * You can test e.g. the api_station by opening https://{your-url-or-IP}/post/test - should return and OK.
 
 
-
 # Installation of WWCS applications
 
 This repository includes a set of routines to automatically retrieve and post-process observation data from the WWCS database and ECMWF forecasts. The data is then post-processed using a Ensemble Model Output Statistics (EMOS) approach using linear prediction of the observations using different model fields. The post-processing is also done at locations where there is no station using the global EMOS approach (gEMOS) including geospatial indicators such as topographic position index (TPI). The methodology is the same as operated by MeteoSwiss and introduced in 2024.
@@ -374,7 +373,7 @@ The following steps deploy the shiny applications and prepare their external fil
    pip install -U pip
    pip install -r /opt/shiny-server/WWCS/requirements_python.txt
    ```
-5. Next, the digital elevation data (SRTM3) for the selected country has to be retrieved. This process will take considerable amount of time and requires a minimum amount of 8 GB of RAM. Execute the following script to prepare the topographic descriptors `cd /opt/shiny-server/WWCS/dashboard/CRON/gEMOS/; chmod 777 prepare_topo_descriptors.py; ./prepare_topo_descriptors.py`. This will ensure that the virtual environment is used for the libraries. 
+5. Next, the digital elevation data (SRTM3) for the selected country has to be retrieved. This process will take considerable amount of time and requires a minimum amount of 8 GB of RAM. Execute the following script to prepare the topographic descriptors `cd /opt/shiny-server/WWCS/ews/service/gEMOS/; chmod 777 prepare_topo_descriptors.py; sudo venv/bin/python3 prepare_topo_descriptors.py`. This will ensure that the virtual environment is used for the libraries. 
 6. Further external files are the weather icons for the meteogram (currently those from MeteoSwiss hosted, but has to be removed if made public) Unzip these into the application data folder `unzip weather_icons.zip -d /opt/shiny-server/WWCS/appdata/`
 7. Store ECMWF key in home directory (currently one from MeteoSwiss is required, can become obsolete if only the open-source channel is used in the future (can not be done as root). \``echo '{ "url" : "https://api.ecmwf.int/v1", "key" : "XXXXX", "email" : "XXXXX@YYYY.ch" }' > /home/wwcs/.ecmwfapirc`
 8. Finally, the cronjobs to perform the automatic service calculations have to be installed, by running `crontab -e` and installing the following lines. **Note:** The key process is the cronjob_emos, which is launched at an approximate time when the ECMWF predictions starting at 00:00 become available (around 8 am UTC). The hour when it should be launched would hence vary depending what the local time is. The following hours refer to the time zone "Asia/Dushanbe" - change according your time zoe.
