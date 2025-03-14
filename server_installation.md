@@ -146,7 +146,7 @@ By default, ssh authenticates users by logins and passwords. This leaves it open
 
 ## Cloning the project repository
 
-In order to manage all files necessary for the project (including example system configuration files), we rely on our [gitlab forge](https://code.wsl.ch/bavay/wwcs). So first, you have to clone the repository somewhere and then copy the files at the right location for the operational deployment.
+In order to manage all files necessary for the project (including example system configuration files), we rely on our [gitlab forge](https://github.com/WeatherWaterClimateServices/wwcs). So first, you have to clone the repository somewhere and then copy the files at the right location for the operational deployment.
 
 * install git if needed (it should already be there) `sudo apt install git`
 * change to the wwcs user: `sudo su - wwcs`
