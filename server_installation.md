@@ -229,7 +229,7 @@ Debian configuration includes a systemd timer and a cron file that both renew th
 * Edit the `/etc/cron.d/certbot` file and comment out the job: `#0 */12 * * * [...]` The state of the timer can be verified with `systemctl status certbot.timer`
 
 ### self-signed certificate (bare IP server)
-For testing purposes you may have a server which only has a static IP but no domain attached. In this case, you have to generate a self-signed certificate. See [here](https://www.digitalocean.com/community/tutorials/how-to-create-a-self-signed-ssl-certificate-for-nginx-on-debian-10) for instructions. The bare IP then goes into the configuration of nginx.
+For testing purposes you may have a server which only has a static IP but no domain attached. In this case, you have to generate a self-signed certificate. See [here](https://www.digitalocean.com/community/tutorials/how-to-create-a-self-signed-ssl-certificate-for-nginx-on-debian-10) for instructions. The bare IP then goes into the configuration of nginx, and all lines with a comment to the effect "managed by certbot" must be removed.
 
 ## Deployment of Python APIs
 
