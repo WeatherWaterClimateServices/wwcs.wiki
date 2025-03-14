@@ -344,13 +344,15 @@ The following steps deploy the shiny applications and prepare their external fil
    * Clone the repository to this folder. Having the repository in your home might fill up the assigned disk space. `cd /opt/shiny-server; git clone https://github.com/WeatherWaterClimateServices/wwcs`
    * Link the WWCS folder from the repository `ln -s /opt/shiny-server/wwcs/WWCS /opt/shiny-server/WWCS`. This deploys the services to the right location.
    * Link wwcs projects to shiny-server folder. 
-   `for wwc in /opt/shiny-server/WWCS/*/; do   
-       wwc=$(basename "$wwc")   
-      if [ -L /srv/shiny-server/$wwc ]; then  
-           rm /srv/shiny-server/$wwc  
-      fi   
-      ln -s /opt/shiny-server/WWCS/$wwc /srv/shiny-server/$wwc   
-    done` 
+   ```
+   for wwc in /opt/shiny-server/WWCS/*/; do
+       wwc=$(basename "$wwc")
+      if [ -L /srv/shiny-server/$wwc ]; then
+           rm /srv/shiny-server/$wwc
+      fi
+      ln -s /opt/shiny-server/WWCS/$wwc /srv/shiny-server/$wwc
+    done
+``` 
 
 2. After deploying the WWCS applications you need to specificy the configuration file **'config.yaml'** which is in the parent directory /opt/shiny-server/WWCS. Here different parameters for the WWCS application are defined and it is critical to set these first before running the following steps preparing the external data for the WWCS.
 3. The WWCS require access to the database and hence its credentials. If the steps for the API have already been setup just link the ".env" file to the WWCS folder to share the information. 
