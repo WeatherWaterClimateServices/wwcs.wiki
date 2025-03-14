@@ -337,9 +337,9 @@ In order to run R-Shiny server, it is necessary to get it, install it and config
 
 The following steps deploy the shiny applications and prepare their external files
 
-1. Link WWCS shiny applications folders
+1. Link WWCS shiny applications folders (as root; `sudo su`)
    * Create the folder /opt/shiny-server/ if this does not exist `mkdir -p /opt/shiny-server/`
-   * Clone the repository to the this folder. Having the repository in your home might fill up the assigned disk space. 
+   * Clone the repository to this folder. Having the repository in your home might fill up the assigned disk space. `cd /opt/shiny-server; git clone https://github.com/WeatherWaterClimateServices/wwcs`
    * Link the WWCS folder from the repository `ln -s /opt/shiny-server/wwcs/WWCS /opt/shiny-server/WWCS`. This deploys the services to the right location.
    * Link wwcs projects to shiny-server folder. 
    `for wwc in /opt/shiny-server/WWCS/*/; do 
