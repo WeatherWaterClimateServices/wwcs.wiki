@@ -392,15 +392,6 @@ The following steps deploy the shiny applications and prepare their external fil
 
 After the installation, the script "cronjob_emos.sh" will download the forecast information. By default this will retrive the forecast information of the last 30 days which may take multiple days to retrieve to the ECMWF queuing system. You have to check if all cronjobs run through without an error to ensure that the individual service can run. **Note:** A useful and light weight tool to monitor the cronjobs is https://healthchecks.io/ which allows to add a ping to each cronjob and have an e-mail trigger as well as an overview page to manage the jobs.
 
-## Nginx page forwarding for direct access
-
-To access the applications through a direct address the nginx configuration as stored in the ServerSetup folder (wwcs.conf) has to be deployed. This configuration includes the direct access to all applications.
-
-```
-* Deploy nginx configuration `sudo cp wwcs/ServerSetup/nginx/wwcs.conf /etc/nginx/conf.d/`
-* Restart nginx server: `sudo systemctl restart nginx`
-```
-
 ## (for virtualized systems) Port forwarding
 
 The following ports have to forwarded for shiny-server to access the webapplications. The forwarding of the rstudio-server is only needed if you work with it.
