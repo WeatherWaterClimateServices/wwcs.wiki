@@ -318,7 +318,7 @@ In order to run R-Shiny server, it is necessary to get it, install it and config
    * Create a new group for _R-Shiny_ apps: `sudo groupadd shiny-apps`
    * Add the existing user _shiny_ to this new group: `sudo usermod -aG shiny-apps shiny`
    * Add the user that will run _R-Shiny_ to this new group: `sudo usermod -aG shiny-apps wwcs`
-3. Create a directory for R-Shiny apps and set the proper permissions
+3. Create a directory for R-Shiny apps
    * Create the directory `sudo mkdir -f /srv/shiny-server`
 
 ## Install required all base libraries, R and Python packages
