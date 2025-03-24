@@ -320,9 +320,6 @@ In order to run R-Shiny server, it is necessary to get it, install it and config
    * Add the user that will run _R-Shiny_ to this new group: `sudo usermod -aG shiny-apps wwcs`
 3. Create a directory for R-Shiny apps and set the proper permissions
    * Create the directory `sudo mkdir -f /srv/shiny-server`
-   * Set ownership of the directory: `sudo chown -R wwcs:shiny-apps /srv/shiny-server`
-   * Set ownership also of the directory: `sudo chown -R wwcs:shiny-apps /opt/shiny-server`
-   * Set permissions: `sudo chmod o-w /srv/shiny-server; sudo chmod g+w /srv/shiny-server`
 
 ## Install required all base libraries, R and Python packages
 
@@ -353,6 +350,12 @@ The following steps deploy the shiny applications and prepare their external fil
       ln -s /opt/shiny-server/WWCS/$wwc /srv/shiny-server/$wwc
    done
    ``` 
+   * Set ownership and permissions of the directories: 
+   ```
+   sudo chown -R wwcs:shiny-apps /srv/shiny-server
+   sudo chown -R wwcs:shiny-apps /opt/shiny-server
+   sudo chmod o-w /srv/shiny-server; sudo chmod g+w /srv/shiny-server
+   ```
 2. After deploying the WWCS applications you need to specificy the configuration file **'config.yaml'** which is in the parent directory /opt/shiny-server/WWCS. Here different parameters for the WWCS application are defined and it is critical to set these first before running the following steps preparing the external data for the WWCS.
 3. The WWCS require access to the database and hence its credentials. If the steps for the API have already been setup just link the ".env" file to the WWCS folder to share the information. 
 
