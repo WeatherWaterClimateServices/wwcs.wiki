@@ -403,3 +403,8 @@ The following ports have to forwarded for shiny-server to access the webapplicat
 * Port forwarding for shiny-server: `VBoxManage modifyvm "{VM_name}" --natpf1 "ssh,tcp,,3838,,3838"`
 * Port forwarding for rstudio-server: `VBoxManage modifyvm "{VM_name}" --natpf1 "ssh,tcp,,7878,,7878"`
 ```
+
+## Updating the server after updates in the repository
+* pull the repository
+* renew links to configuration files (config.yaml, wwcs.conf)
+* rebuild virtual environments
