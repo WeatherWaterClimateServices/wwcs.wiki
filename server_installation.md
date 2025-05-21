@@ -214,6 +214,44 @@ When migrating a live system, it might make sense to perform the following steps
 
 </details>
 
+<details>
+<summary>Database size and memory configuration</summary>
+
+As the database grows the performance may degrade. If there is enough memory it's good to configure MariaDB so the whole database fits into RAM.
+
+We must know the size of our data, including the indexes. Example:
+
+```
+MariaDB [(none)]> SELECT SUM(data_length + index_length) / 1024 / 1024 AS "Size (MB)" FROM information_schema.TABLES;
++---------------+
+| Size (MB)     |
++---------------+
+| 2050.12500000 |
++---------------+
+1 row in set (0.007 sec)
+```
+
+And the system's memory:
+
+```
+$ free -h
+               total        used        free      shared  buff/cache   available
+Mem:            19Gi       4.3Gi       4.8Gi        37Mi         9Gi        14Gi
+Swap:          3.8Gi        52Mi       3.8Gi
+```
+
+In this example the database size is about 2GB, and the system has 19GB of RAM. Edit `/etc/mysql/mariadb.conf.d/50-server.cnf` and set `innodb_buffer_pool_size = 4G` (a value greater than the database size but smaller than the available memory); then restart MariaDB:
+
+```
+systemctl restart mariadb.service
+```
+
+Note that we don't use a dedicated server for the database, so we must leave enough memory for other processes.
+
+</details>
+
+
+
 ## SSL configuration
 
 The SSL certificate and configuration are provided by [Let's encrypt](https://letsencrypt.org/). This is managed by the [certbot](https://certbot.eff.org/) client. Note that you need a valid domain attached to your server for a proper SSL certificate to work. See below if you run on a bare IP.
