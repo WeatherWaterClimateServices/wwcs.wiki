@@ -394,7 +394,12 @@ The following steps deploy the shiny applications and prepare their external fil
    chown -R wwcs:shiny-apps /opt/shiny-server
    chmod o-w /srv/shiny-server; chmod g+w /srv/shiny-server
    ```
-2. After deploying the WWCS applications you need to specificy the configuration file **'config.yaml'** which is in the parent directory /opt/shiny-server/WWCS. Here different parameters for the WWCS application are defined and it is critical to set these first before running the following steps preparing the external data for the WWCS.
+2. After deploying the WWCS applications you need to specificy the configuration file **'config.yaml'**. There are several country-specific files in the parent directory /opt/shiny-server/WWCS (for Tajikistan, Uzbekistan, Cambodia, list growing). Here different parameters for the WWCS application are defined and it is critical to set these first before running the following steps preparing the external data for the WWCS. You can either use one of these, or use them as a template to create your own. Give it a identifying name, **'config_myCountry.yaml'**. Then create a symbolic link of that file within the /opt/shiny-server/WWCS directory
+```
+cd /opt/shiny-server/WWCS
+ln -s config_myCountry.yaml config.yaml
+```
+
 3. The WWCS require access to the database and hence its credentials. If the steps for the API have already been setup just link the ".env" file to the WWCS folder to share the information. 
 
    `sudo ln -s /home/wwcs/wwcs/API/.env /opt/shiny-server/WWCS/.env`
