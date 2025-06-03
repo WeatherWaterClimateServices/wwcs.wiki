@@ -399,6 +399,10 @@ The following steps deploy the shiny applications and prepare their external fil
 cd /opt/shiny-server/WWCS
 ln -s config_myCountry.yaml config.yaml
 ```
+Note that you have to restart the shiny-server after an update to 'config.yaml':
+```
+sudo systemctl restart shiny-server.service
+```
 
 3. The WWCS require access to the database and hence its credentials. If the steps for the API have already been setup just link the ".env" file to the WWCS folder to share the information. 
 
