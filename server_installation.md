@@ -1,4 +1,4 @@
-Here are the steps to install the server side components on a fresh [Ubuntu22.04 server](https://ubuntu.com/download/server) install (it is recommended to stick to [Long Term Support](https://ubuntu.com/about/release-cycle) releases as you probably don't want to migrate your system twice a year like with non-LTS releases).
+Here are the steps to install the server side components on a fresh [Ubuntu22.04 server](https://ubuntu.com/download/server) install (it is recommended to stick to [Long Term Support](https://ubuntu.com/about/release-cycle) releases as you probably don't want to migrate your system twice a year like with non-LTS releases). We alternatively propose a debian installation (12) - wherever instructions for the two distributions differ, we provide them separately.
 
 When performing the distribution installation, there is no need to install any server component as what is required will be installed later.
 
@@ -126,6 +126,16 @@ systemctl enable vbox_wwcs
 ```
 
 </details>
+
+## Setting the timezone
+The server should run in local time, which in our experience has eased the understanding (and troubleshooting) of certain timings substantially. Note that the stations submit their data with timestamps in local time. You can query the available timezone labels by
+```
+timedatectl list-timezones
+```
+and then set the timezone, e.g. for Asia/Dushanbe, by
+```
+sudo timedatectl set-timezone Asia/Dushanbe
+```
 
 ## Securing ssh access & user setup
 
