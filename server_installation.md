@@ -377,7 +377,7 @@ In order to run R-Shiny server, it is necessary to get it, install it and config
    * **Ubuntu 22.04:** Install all packages using the binary files `Rscript -e "install.packages(c($packages), destdir = '/usr/local/lib/R/site-library', HTTPUserAgent = sprintf( 'R/%s R (%s)', getRversion(), paste( getRversion(), R.version['platform'], R.version['arch'], R.version['os'] )), repos = c(CRAN = 'https://packagemanager.posit.co/cran/__linux__/jammy/latest'))"`
    * **Debian 12:** Install all packages using the binary files `Rscript -e "install.packages(c($packages), destdir = '/usr/local/lib/R/site-library', HTTPUserAgent = sprintf( 'R/%s R (%s)', getRversion(), paste( getRversion(), R.version['platform'], R.version['arch'], R.version['os'] )), repos = c(CRAN = 'https://packagemanager.posit.co/cran/__linux__/bookworm/latest'))"`
 Note - this command did not work always, you can try alternatively (maybe needed the same way on Ubuntu)
-`Rscript -e "options(HTTPUserAgent = sprintf( 'R/%s R (%s)', getRversion(), paste( getRversion(), R.version['platform'], R.version['arch'], R.version['os'] ))); options(repos = c(CRAN = 'https://packagemanager.posit.co/cran/__linux__/bookworm/latest')); install.packages(c($packages), destdir = '/usr/local/lib/R/site-library')`
+`Rscript -e "options(HTTPUserAgent = sprintf( 'R/%s R (%s)', getRversion(), paste( getRversion(), R.version['platform'], R.version['arch'], R.version['os'] ))); options(repos = c(CRAN = 'https://packagemanager.posit.co/cran/__linux__/bookworm/latest')); install.packages(c($packages), destdir = '/usr/local/lib/R/site-library')"`
 
 
 ## Deploy WWCS Applications
