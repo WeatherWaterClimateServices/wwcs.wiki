@@ -1,6 +1,4 @@
-Here are the steps to install the server side components on a fresh [Ubuntu22.04 server](https://ubuntu.com/download/server) install (it is recommended to stick to [Long Term Support](https://ubuntu.com/about/release-cycle) releases as you probably don't want to migrate your system twice a year like with non-LTS releases). We alternatively propose a debian installation (12) - wherever instructions for the two distributions differ, we provide them separately.
-
-When performing the distribution installation, there is no need to install any server component as what is required will be installed later.
+Here are the steps to install the server side components. We use a debian installation (12) on the server. When performing the distribution installation, there is no need to install any server component as what is required will be installed later.
 
 # Basic packages and configuration
 
@@ -142,7 +140,7 @@ sudo timedatectl set-timezone Asia/Dushanbe
 By default, ssh authenticates users by logins and passwords. This leaves it open to [dictionary attacks](https://en.wikipedia.org/wiki/Dictionary_attack) (although if the logins/passwords are reasonably safe, it should still offer a good security). In order to get very high security, it is recommended to disable passwords authentication and only rely on [public/private keys](https://en.wikipedia.org/wiki/Public-key_cryptography).
 
 1. Setup the public keys of the users who should have ssh access
-   * get the public keys of the users who need to be able to login (a default set of users is provided in the _pubkeys_ folder of the repository, see [Cloning the project repository](#cloning-the-project-repository))
+   * get the public keys of the users who need to be able to login
    * in the user's home directory, create a _.ssh_ directory belonging to that user with permissions 700 `mkdir .ssh; chmod 700 .ssh`
    * in this directory, create a file named _authorized_keys_ with permissions 600 `cd .ssh; touch authorized_keys; chmod 600 authorized_keys`
    * append all public keys of users who should be able to login with this username `cat {public key file} >> authorized_keys`
@@ -161,6 +159,8 @@ In order to manage all files necessary for the project (including example system
 * install git if needed (it should already be there) `sudo apt install git`
 * change to the wwcs user: `sudo su - wwcs`
 * within the wwcs home, clone the repository: `git clone https://github.com/WeatherWaterClimateServices/wwcs`
+
+Note that this is a pull-only clone. The _wwcs_ user is not expected to develop and push to the repository.
 
 ## Nginx configuration
 
@@ -281,7 +281,7 @@ For testing purposes you may have a server which only has a static IP but no dom
 
 ## Deployment of Python APIs
 
-A series of APIs are needed to manage the data transfer of the low-cost stations and to exchange the information of the WWC Services. The scripts are stored in the folder 'wwcs/ServerBackend/IntoTheDB'.
+A series of APIs are needed to manage the data transfer of the low-cost stations and to exchange the information of the WWC Services. The scripts are stored in the folder 'wwcs/API'.
 
 A number of python libraries are required to operate the APIs. Fist, install 'python3', pip and venv and a few additional packages systemwide: `sudo apt install python3 python3-pip python3-venv gunicorn pkg-config python3-dev default-libmysqlclient-dev build-essential`
 
@@ -323,50 +323,29 @@ After that, to deploy the APIs, follow the next steps:
 
 This repository includes a set of routines to automatically retrieve and post-process observation data from the WWCS database and ECMWF forecasts. The data is then post-processed using a Ensemble Model Output Statistics (EMOS) approach using linear prediction of the observations using different model fields. The post-processing is also done at locations where there is no station using the global EMOS approach (gEMOS) including geospatial indicators such as topographic position index (TPI). The methodology is the same as operated by MeteoSwiss and introduced in 2024.
 
-Using the post-processed forecast a number of service applications are available: 1) A forecasting dashboard that shows the post-processed forecasts and weather icons on these locations, 2) A platform for early warning of heat and cold waves, 3) A irrigation scheduler for crops and 4) A platform to inform planting and harvesting of potatoes and wheat. All applications can be accessed through the main page \`wwcs.tj/home'.
+Using the post-processed forecast a number of service applications are available: 1) A forecasting dashboard that shows the post-processed forecasts and weather icons on these locations, 2) A platform for early warning of heat and cold waves, 3) A irrigation scheduler for crops and 4) A platform to inform planting and harvesting of potatoes and wheat. All applications can be accessed through the main page \`your-url-or-IP/home'.
 
 ## Installation base packages for R
 
 We want to install the r-base packages and a few additional libraries and finally [R-Studio Server](https://posit.co/products/open-source/rstudio-server/):
 
-### When running on Ubuntu 22.04
-1. In order to get RStudio, you need to add another repository to the system:
-   * Install two helper packages: `sudo apt install --no-install-recommends software-properties-common dirmngr`
-   * Get the repository key that is used to sign the packages and add it to the system: `sudo wget -qO- https://cloud.r-project.org/bin/linux/ubuntu/marutter_pubkey.asc | gpg --dearmor > /etc/apt/trusted.gpg.d/cran_ubuntu.gpg`
-   * Add the repository to the list of known repositories `sudo sh -c 'echo "deb [arch=amd64 signed-by=/etc/apt/trusted.gpg.d/cran_ubuntu.gpg] http://cran.rstudio.com/bin/linux/ubuntu jammy-cran40/" > /etc/apt/sources.list.d/cran_ubuntu.list'`
-   * Get the list of packages provided by this new repository `sudo apt update`
-2. Now add the necessary base packages for R:
-   * R-base package `apt -y install r-base`
-   * Other system dependencies `apt -y install libcurl4-gnutls-dev libxml2-dev libssl-dev libudunits2-dev`
-   * The [gdal](https://en.wikipedia.org/wiki/GDAL) libraries `apt -y install gdal-bin libgdal-dev`
-3. Finally, install R-Studio Server
-   * Get the package `wget https://download2.rstudio.org/server/jammy/amd64/rstudio-server-2022.12.0-353-amd64.deb`
-   * Manually install the package `sudo dpkg -i rstudio-server-2022.12.0-353-amd64.deb`
-
-### When running on debian 12
 Follow these [instructions](https://posit.co/download/rstudio-server/):
    * R-base package `sudo apt -y install r-base`
    * Other system dependencies `sudo apt -y install libcurl4-gnutls-dev libxml2-dev libssl-dev libudunits2-dev`
    * The [gdal](https://en.wikipedia.org/wiki/GDAL) libraries `sudo apt -y install gdal-bin libgdal-dev`
 Then for rstudio-server:
    * `sudo apt install gdebi-core`
-   * `wget https://download2.rstudio.org/server/jammy/amd64/rstudio-server-2024.09.1-394-amd64.deb`
-   * `sudo gdebi rstudio-server-2024.09.1-394-amd64.deb`
+   * `wget https://download2.rstudio.org/server/{distro}/amd64/rstudio-server-{date_and_version}-amd64.deb`
+   * `sudo gdebi rstudio-server-{date_and_version}-amd64.deb`
 
 
 ## Installation R-Shiny Server
-
-In order to run R-Shiny server, it is necessary to get it, install it and configure it properly:
+Follow these [instructions](https://posit.co/download/shiny-server/)
 
 1. Get and install the package
-   * Get the R-Shiny server package (it's the same for ubuntu 22.04 and debian 12): `wget https://download3.rstudio.org/ubuntu-18.04/x86_64/shiny-server-1.5.22.1017-amd64.deb`
-   * Ubuntu 22.04: Install the package: `sudo dpkg -i shiny-server-1.5.22.1017-amd64.deb`
-   * Debian 12: Install the package: `sudo gdebi shiny-server-1.5.22.1017-amd64.deb`
-2. Prepare a new group for R-Shiny apps
-   * Create a new group for _R-Shiny_ apps: `sudo groupadd shiny-apps`
-   * Add the existing user _shiny_ to this new group: `sudo usermod -aG shiny-apps shiny`
-   * Add the user that will run _R-Shiny_ to this new group: `sudo usermod -aG shiny-apps wwcs`
-3. Create a directory for R-Shiny apps
+   * Get the R-Shiny server package (it's the same for ubuntu and debian 12): `wget https://download3.rstudio.org/ubuntu-{distro}/x86_64/shiny-server-{date_and_version}-amd64.deb`
+   * Debian 12: Install the package: `sudo gdebi shiny-server-{date_and_version}-amd64.deb`
+2. Create a directory for R-Shiny apps
    * Create the directory `sudo mkdir -f /srv/shiny-server`
 
 ## Install required all base libraries, R and Python packages
@@ -374,10 +353,7 @@ In order to run R-Shiny server, it is necessary to get it, install it and config
 1. The following system libraries are required: `sudo apt install curl libudunits2-dev cdo netcdf-bin libeccodes-tools gdal-bin libgdal-dev libfontconfig1-dev libharfbuzz-dev libfribidi-dev` (give it a try; they are possibly already installed)
 2. For the installation of R packages, log in as root from your home directory (to not start later with an inappropriate .Rprofile in the next step): `cd; sudo su`
    * Store the list of required R-packages into an enironment variable `packages=$(cat /home/wwcs/wwcs/WWCS/requirements_R.txt)`
-   * **Ubuntu 22.04:** Install all packages using the binary files `Rscript -e "install.packages(c($packages), destdir = '/usr/local/lib/R/site-library', HTTPUserAgent = sprintf( 'R/%s R (%s)', getRversion(), paste( getRversion(), R.version['platform'], R.version['arch'], R.version['os'] )), repos = c(CRAN = 'https://packagemanager.posit.co/cran/__linux__/jammy/latest'))"`
-   * **Debian 12:** Install all packages using the binary files `Rscript -e "install.packages(c($packages), destdir = '/usr/local/lib/R/site-library', HTTPUserAgent = sprintf( 'R/%s R (%s)', getRversion(), paste( getRversion(), R.version['platform'], R.version['arch'], R.version['os'] )), repos = c(CRAN = 'https://packagemanager.posit.co/cran/__linux__/bookworm/latest'))"`
-Note - this command did not work always, you can try alternatively (maybe needed the same way on Ubuntu)
-`Rscript -e "options(HTTPUserAgent = sprintf( 'R/%s R (%s)', getRversion(), paste( getRversion(), R.version['platform'], R.version['arch'], R.version['os'] ))); options(repos = c(CRAN = 'https://packagemanager.posit.co/cran/__linux__/bookworm/latest')); install.packages(c($packages), destdir = '/usr/local/lib/R/site-library')"`
+   * `Rscript -e "options(HTTPUserAgent = sprintf( 'R/%s R (%s)', getRversion(), paste( getRversion(), R.version['platform'], R.version['arch'], R.version['os'] ))); options(repos = c(CRAN = 'https://packagemanager.posit.co/cran/__linux__/bookworm/latest')); install.packages(c($packages), destdir = '/usr/local/lib/R/site-library')"`
 
 
 ## Deploy WWCS Applications
@@ -385,28 +361,19 @@ Note - this command did not work always, you can try alternatively (maybe needed
 The following steps deploy the shiny applications and prepare their external files
 
 1. Link WWCS shiny applications folders (as root; `sudo su`)
-   * Create the folder /opt/shiny-server/ if this does not exist `mkdir -p /opt/shiny-server/`
-   * Clone the repository to this folder. Having the repository in your home might fill up the assigned disk space. `cd /opt/shiny-server; git clone https://github.com/WeatherWaterClimateServices/wwcs`
-   * Link the WWCS folder from the repository `ln -s /opt/shiny-server/wwcs/WWCS /opt/shiny-server/WWCS`. This deploys the services to the right location.
    * Link wwcs projects to shiny-server folder. 
    ```
-   for wwc in /opt/shiny-server/WWCS/*/; do
+   for wwc in /home/wwcs/wwcs/WWCS/*/; do
        wwc=$(basename "$wwc")
       if [ -L /srv/shiny-server/$wwc ]; then
            rm /srv/shiny-server/$wwc
       fi
-      ln -s /opt/shiny-server/WWCS/$wwc /srv/shiny-server/$wwc
+      ln -s /home/wwcs/wwcs/WWCS/$wwc /srv/shiny-server/$wwc
    done
    ``` 
-   * Set ownership and permissions of the directories: 
-   ```
-   chown -R wwcs:shiny-apps /srv/shiny-server
-   chown -R wwcs:shiny-apps /opt/shiny-server
-   chmod o-w /srv/shiny-server; chmod g+w /srv/shiny-server
-   ```
-2. After deploying the WWCS applications you need to specificy the configuration file **'config.yaml'**. There are several country-specific files in the parent directory /opt/shiny-server/WWCS (for Tajikistan, Uzbekistan, Cambodia, list growing). Here different parameters for the WWCS application are defined and it is critical to set these first before running the following steps preparing the external data for the WWCS. You can either use one of these, or use them as a template to create your own. Give it a identifying name, **'config_myCountry.yaml'**. Then create a symbolic link of that file within the /opt/shiny-server/WWCS directory
+2. After deploying the WWCS applications you need to specificy the configuration file **'config.yaml'**. There are several country-specific files in the parent directory /home/wwcs/wwcs/WWCS (for Tajikistan, Uzbekistan, Cambodia, list growing). Here different parameters for the WWCS application are defined and it is critical to set these first before running the following steps preparing the external data for the WWCS. You can either use one of these, or use them as a template to create your own. Give it a identifying name, **'config_myCountry.yaml'**. Then create a symbolic link of that file within the /home/wwcs/wwcs/WWCS directory
 ```
-cd /opt/shiny-server/WWCS
+cd /home/wwcs/wwcs/WWCS
 ln -s config_myCountry.yaml config.yaml
 ```
 Note that you have to restart the shiny-server after an update to 'config.yaml':
@@ -416,16 +383,20 @@ sudo systemctl restart shiny-server.service
 
 3. The WWCS require access to the database and hence its credentials. If the steps for the API have already been setup just link the ".env" file to the WWCS folder to share the information. 
 
-   `sudo ln -s /home/wwcs/wwcs/API/.env /opt/shiny-server/WWCS/.env`
+   `sudo ln -s /home/wwcs/wwcs/API/.env /home/wwcs/wwcs/WWCS/.env`
 
-   Otherwise create a .env directly (as root)
-
+   Otherwise create a .env directly, so that it becomes (don't touch the ENV parameter):
    ```
-   wwcs@wwcs:/opt/shiny-server/WWCS$ cat .env
+   wwcs@wwcs:/home/wwcs/wwcs/WWCS$ cat .env
    ENV=PROD
    PASSWORD=XXX
    ```
-4. Prepare geographic boundary data for the defined country in 'config.yaml'. Create first the boundary and application folder `sudo mkdir -p /opt/shiny-server/WWCS/boundaries; sudo mkdir -p /opt/shiny-server/WWCS/dashboard/appdata`. Then run the preparation script `sudo Rscript -e "source('prepare_country_data.R')"`
+4. Prepare geographic boundary data for the defined country in 'config.yaml'. Create first the boundary and application folder `mkdir -p /home/wwcs/wwcs/WWCS/boundaries; mkdir -p /home/wwcs/wwcs/WWCS/dashboard/appdata`. Then run the preparation script 
+```
+cd /home/wwcs/wwcs/WWCS
+sudo Rscript -e "source('prepare_country_data.R')"`
+```
+
 4. Install the virtual environment for the python routines used. Go to the folder where the ECMWF forecasts are retrieved `/opt/shiny-server/WWCS/dashboard/service/get_ecmwf/` and where the topographic descriptors are calculated for the gEMOS routine under `/opt/shiny-server/WWCS/ews/service/gEMOS/`. Then install the venv as for the python APIs. If the installation of ecmwf client fails, try `pip install --upgrade setuptools`.
 
    ```
