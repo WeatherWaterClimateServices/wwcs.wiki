@@ -433,7 +433,7 @@ The following ports have to forwarded for shiny-server to access the webapplicat
 ```
 
 ## Updating the server after updates in the repository
-* pull the repository in /home/wwcs
-* check that config.yaml is correct in /home/wwcs/WWCS (as a link or physical file)
+* pull the repository in /home/wwcs/wwcs
+* check that config.yaml is correct in /home/wwcs/wwcs/WWCS (as a link or physical file), and .env in /home/wwcs/wwcs/WWCS and /home/wwcs/wwcs/API
 * rebuild virtual environments
 * restart systemds: api_wwcs, api_station, irrigation_bot, shiny-server
