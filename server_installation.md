@@ -187,6 +187,7 @@ The database engine that we use is [MariaDB](https://mariadb.org/), a fork of My
 1. Install MariaDB
    * install mariadb-server: `sudo apt install mariadb-server`
    * secure the database: run `sudo mysql_secure_installation` and answer the questions (if you set a root password, do not forget to write it down somewhere!). **If you don't set a password for root, you can either ommit the -p option in the commands below or simply hit Enter when prompted for the password.**
+   * install automysqlbackup: `sudo apt install automysqlbackup`. This automatically configures daily, weekly and monthly backups of the DB, which are found under `/var/lib/automysqlbackup`. Set its parameters in this file: `/etc/default/automysqlbackup`. If you are short of disk space you may want to disable monthly backups by setting DOMONTHLY=0 (which still gives you weekly updates of the past 5 weeks).
 2. Create the databasses and users; login as root to do the below: `sudo su` (when done, exit by `exit`)
    * create the _wwcs_ mysql-user: `mysql -u root -p -e "CREATE USER 'wwcs'@'localhost' IDENTIFIED BY '{your wwcs password}';"`
    * create the databases with `mysql -u root -p < 0000_init.sql` (from the ServerSetup/MySQL folder)
