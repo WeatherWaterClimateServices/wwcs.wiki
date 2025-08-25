@@ -134,6 +134,10 @@ and then set the timezone, e.g. for Asia/Dushanbe, by
 ```
 sudo timedatectl set-timezone Asia/Dushanbe
 ```
+If already running, restart mariadb, to reset a potentially differently set timezone:
+```
+sudo systemctl restart mariadb.service
+```
 
 ## Securing ssh access & user setup
 
