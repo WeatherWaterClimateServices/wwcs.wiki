@@ -141,7 +141,7 @@ sudo systemctl restart mariadb.service
 
 ## Securing ssh access & user setup
 
-By default, ssh authenticates users by logins and passwords. This leaves it open to [dictionary attacks](https://en.wikipedia.org/wiki/Dictionary_attack) (although if the logins/passwords are reasonably safe, it should still offer a good security). In order to get very high security, it is recommended to disable passwords authentication and only rely on [public/private keys](https://en.wikipedia.org/wiki/Public-key_cryptography).
+By default, ssh authenticates users by logins and passwords. This leaves it open to [dictionary attacks](https://en.wikipedia.org/wiki/Dictionary_attack) (although if the logins/passwords are reasonably safe, it should still offer a good security). In order to get very high security, it is recommended to disable passwords authentication and only rely on [public/private keys](https://en.wikipedia.org/wiki/Public-key_cryptography). Helpful links: [initial server setup](https://www.digitalocean.com/community/tutorials/initial-server-setup-with-ubuntu) and [disabling password authentication](https://docs.digitalocean.com/support/i-lost-the-ssh-key-for-my-droplet/)
 
 1. Setup the public keys of the users who should have ssh access
    * get the public keys of the users who need to be able to login
