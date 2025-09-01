@@ -298,15 +298,19 @@ source venv/bin/activate
 pip install -U pip
 pip install -r wwcs/requirements.txt
 ```
-The password for the mysql-user wwcs is stored in an `.env` file:
+The password for the mysql-user wwcs is stored in an `.env` file at the following location:
 ```
 sudo su - wwcs
-cd /home/wwcs/wwcs/API
+cd /home/wwcs/wwcs/WWCS
 ```
-In this directory, create/edit a file .env to become (don't touch the ENV=PROD)
+In this directory, create/edit a file .env to become (don't touch the ENV=PROD; PASSWORD = password of the wwcs user for mariadb; BOT_TOKEN, LANGUAGE, TIMEZONE = needed only for the irrigation bot; see [README](https://github.com/WeatherWaterClimateServices/wwcs/tree/main/WWCS/irrigation/telegramBot#readme))
 ```
 ENV=PROD
+DB_USERNAME=wwcs
 PASSWORD=XXX
+BOT_TOKEN=ZZZ
+LANGUAGE=en
+TIMEZONE=YYY
 ```
 
 This file is not committed, this way we avoid having the password in Git. It is loaded by the APIs using the dotenv package:
