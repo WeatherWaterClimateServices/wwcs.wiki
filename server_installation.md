@@ -389,39 +389,19 @@ Note that you have to restart the shiny-server after an update to 'config.yaml':
 sudo systemctl restart shiny-server.service
 ```
 
-3. The WWCS require access to the database and hence its credentials. If the steps for the API have already been setup just link the ".env" file to the WWCS folder to share the information. 
-
-   `sudo ln -s /home/wwcs/wwcs/API/.env /home/wwcs/wwcs/WWCS/.env`
-
-   Otherwise create a .env directly, so that it becomes (don't touch the ENV parameter):
-   ```
-   wwcs@wwcs:/home/wwcs/wwcs/WWCS$ cat .env
-   ENV=PROD
-   PASSWORD=XXX
-   ```
-4. Prepare geographic boundary data for the defined country in 'config.yaml'. Create first the boundary and application folder `mkdir -p /home/wwcs/wwcs/WWCS/boundaries; mkdir -p /home/wwcs/wwcs/WWCS/dashboard/appdata`. Then run the preparation script 
+3. Prepare geographic boundary data for the defined country in 'config.yaml'. Create first the boundary and application folder `mkdir -p /home/wwcs/wwcs/WWCS/boundaries; mkdir -p /home/wwcs/wwcs/WWCS/dashboard/appdata`. Then run the preparation script 
 ```
 cd /home/wwcs/wwcs/WWCS
 sudo Rscript -e "source('prepare_country_data.R')"`
 ```
 
-4. Install the virtual environment for the python routines used. Go to the folder where the ECMWF forecasts are retrieved `/opt/shiny-server/WWCS/dashboard/service/get_ecmwf/` and where the topographic descriptors are calculated for the gEMOS routine under `/opt/shiny-server/WWCS/ews/service/gEMOS/`. Then install the venv as for the python APIs. If the installation of ecmwf client fails, try `pip install --upgrade setuptools`.
+4. Next, the digital elevation data (SRTM3) for the selected country has to be retrieved. This process will take considerable amount of time and requires a minimum amount of 8 GB of RAM. Execute the following script to prepare the topographic descriptors `cd /home/wwcs/wwcs/WWCS/ews/service/gEMOS/; chmod 777 prepare_topo_descriptors.py; sudo /home/wwcs/venv/bin/python3 prepare_topo_descriptors.py`. This will ensure that the virtual environment is used for the libraries. 
 
-   ```
-   sudo su - wwcs
-   cd /opt/shiny-server/WWCS/dashboard/service/get_ecmwf/ OR cd /opt/shiny-server/WWCS/ews/service/gEMOS/
-   python3 -m venv venv
-   source venv/bin/activate
-   pip install -U pip
-   pip install -r /opt/shiny-server/WWCS/requirements_python.txt
-   ```
-5. Next, the digital elevation data (SRTM3) for the selected country has to be retrieved. This process will take considerable amount of time and requires a minimum amount of 8 GB of RAM. Execute the following script to prepare the topographic descriptors `cd /opt/shiny-server/WWCS/ews/service/gEMOS/; chmod 777 prepare_topo_descriptors.py; sudo venv/bin/python3 prepare_topo_descriptors.py`. This will ensure that the virtual environment is used for the libraries. 
+5. Further external files are the weather icons for the meteogram (currently those from MeteoSwiss hosted, but has to be removed if made public) Unzip these into the application data folder `unzip weather_icons.zip -d /home/wwcs/wwcs/WWCS/dashboard/appdata/`
 
-6. Further external files are the weather icons for the meteogram (currently those from MeteoSwiss hosted, but has to be removed if made public) Unzip these into the application data folder `unzip weather_icons.zip -d /home/wwcs/wwcs/WWCS/dashboard/appdata/`
+6. Store ECMWF key in home directory (currently one from MeteoSwiss is required, can become obsolete if only the open-source channel is used in the future (can not be done as root). \``echo '{ "url" : "https://api.ecmwf.int/v1", "key" : "XXXXX", "email" : "XXXXX@YYYY.ch" }' > /home/wwcs/.ecmwfapirc`
 
-7. Store ECMWF key in home directory (currently one from MeteoSwiss is required, can become obsolete if only the open-source channel is used in the future (can not be done as root). \``echo '{ "url" : "https://api.ecmwf.int/v1", "key" : "XXXXX", "email" : "XXXXX@YYYY.ch" }' > /home/wwcs/.ecmwfapirc`
-
-8. Finally, the cronjobs to perform the automatic service calculations have to be installed, by running `crontab -e` under the wwcs user and installing the following lines. **Note:** The key process is the cronjob_emos, which is launched at an approximate time when the ECMWF predictions starting at 00:00 become available (around 8 am UTC). The hour when it should be launched would hence vary depending what the local time is. The following hours refer to the time zone "Asia/Dushanbe" - change according your time zoe.
+7. Finally, the cronjobs to perform the automatic service calculations have to be installed, by running `crontab -e` under the wwcs user and installing the following lines. **Note:** The key process is the cronjob_emos, which is launched at an approximate time when the ECMWF predictions starting at 00:00 become available (around 8 am UTC). The hour when it should be launched would hence vary depending what the local time is. The following hours refer to the time zone "Asia/Dushanbe" - change according your time zoe.
 
    ```shell
    0 14 * * * /srv/shiny-server/dashboard/service/cronjob_emos.sh
