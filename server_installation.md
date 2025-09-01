@@ -194,8 +194,7 @@ The database engine that we use is [MariaDB](https://mariadb.org/), a fork of My
    * install automysqlbackup: `sudo apt install automysqlbackup`. This automatically configures daily, weekly and monthly backups of the DB, which are found under `/var/lib/automysqlbackup`. Set its parameters in this file: `/etc/default/automysqlbackup`. If you are short of disk space you may want to disable monthly backups by setting DOMONTHLY=0 (which still gives you weekly updates of the past 5 weeks).
 2. Create the databasses and users; login as root to do the below: `sudo su` (when done, exit by `exit`)
    * create the _wwcs_ mysql-user: `mysql -u root -p -e "CREATE USER 'wwcs'@'localhost' IDENTIFIED BY '{your wwcs password}';"`
-   * create the databases with `mysql -u root -p < 0000_init.sql` (from the ServerSetup/MySQL folder)
-   * apply the database updates available in the same folder, in order: `mysql -u root -p < 0001_climavue50.sql` etc. if available
+   * create the databases with `mysql -u root -p < 0000_init.sql` (from the ServerSetup/MySQL folder), applying the database updates available in the same folder, in order: `mysql -u root -p < 0001_climavue50.sql` etc. if available. Alternatively, use the script `createdb.sh` from ServerSetup/MySQL (documented in the [README](https://github.com/WeatherWaterClimateServices/wwcs/tree/main/ServerSetup/MySQL#readme) therein).
    * create the _observer_ user: `mysql -u root -p -e "CREATE USER 'observer'@'localhost' IDENTIFIED BY 'XXX-YOUR-PASSWORD-XXX';"` (this _observer_ has read-only access and is used when no write access is needed)
    * grant the necessary privileges to the _wwcs_ user on the different databases with read/write access:
    * `mysql -u root -p -e "GRANT INSERT, UPDATE, DELETE, SELECT on Machines.* TO 'wwcs'@'localhost' WITH GRANT OPTION;"`
