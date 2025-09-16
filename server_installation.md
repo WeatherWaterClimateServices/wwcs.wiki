@@ -356,6 +356,7 @@ Follow these [instructions](https://posit.co/download/shiny-server/)
    * Debian 12: Install the package: `sudo gdebi shiny-server-{date_and_version}-amd64.deb`
 2. Create a directory for R-Shiny apps
    * Create the directory `sudo mkdir -f /srv/shiny-server`
+3. If you prefer, you can disable the timeout for shiny-applications. Edit `/etc/shiny-server/shiny-server.conf` to contain the line `app_idle_timeout 0;` in the `location / {...}` directive. 
 
 ## Install required all base libraries, R and Python packages
 
