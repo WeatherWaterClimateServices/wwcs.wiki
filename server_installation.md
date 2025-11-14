@@ -303,14 +303,22 @@ The password for the mysql-user wwcs is stored in an `.env` file at the followin
 sudo su - wwcs
 cd /home/wwcs/wwcs/
 ```
-In this directory, create/edit a file .env to become (don't touch the ENV=PROD; PASSWORD = password of the wwcs user for mariadb; BOT_TOKEN, LANGUAGE, TIMEZONE = needed only for the irrigation bot; see [README](https://github.com/WeatherWaterClimateServices/wwcs/tree/main/WWCS/irrigation/telegramBot#readme))
+In this directory, create/edit a file .env to become (don't touch the ENV=PROD; DB_USERNAME = username of the mariadb user (we recommend and use wwcs in this manual); DB_PASSWORD = password of that wwcs user for mariadb; SERVICE_PASSWORD = password to protect selected web applications which grant access to raw data; BOT_TOKEN, LANGUAGE, TIMEZONE = needed only for the irrigation bot; see [README](https://github.com/WeatherWaterClimateServices/wwcs/tree/main/WWCS/irrigation/telegramBot#readme))
 ```
+# instruct the APIs to run in production mode
 ENV=PROD
-DB_USERNAME=wwcs
-PASSWORD=XXX
-BOT_TOKEN=ZZZ
+
+## login for the dabatase
+DB_USERNAME=USERNAME (typically wwcs)
+DB_PASSWORD=PASSWORD
+
+# password used by several WWCS shiny applications
+SERVICE_PASSWORD=PASSWORD
+
+# Used by the Telegram bot
+BOT_TOKEN=9999999999:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
 LANGUAGE=en
-TIMEZONE=YYY
+#TIMEZONE=Asia/Tashkent     # local timezone by default
 ```
 
 This file is not committed, this way we avoid having the password in Git. It is loaded by the APIs using the dotenv package:
