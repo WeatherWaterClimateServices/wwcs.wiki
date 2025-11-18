@@ -211,22 +211,44 @@ Please note that all database commands that are given here assume that it is pos
 <details>
 <summary>Migrating data from an existing WWCS database</summary>
 
-This relies on the [Mysqldump](https://simplebackups.com/blog/the-complete-mysqldump-guide-with-examples/) utility that is normally installed with mysql / mariadb. This currently only works when the old and the new database have the same tables and fields! So, follow these steps:
+This relies on the [Mysqldump](https://simplebackups.com/blog/the-complete-mysqldump-guide-with-examples/) utility that is normally installed with mysql / mariadb. 
 
-1. Dump the data from the existing database (example for Machines DB) `sudo mysqldump -u root -p --skip-lock-tables --single-transaction --no-create-info --insert-ignore Machines | gzip > machines.sql.gz`
-2. Copy the data from the old to the new system `scp {user}@{old system}:/{path}/machiens.sql.gz /home/{user who cloned the repository}/`
-3. Load the data into the new system `gunzip < /home/{user who cloned the repository}/machines.sql.gz | sudo mysql -u root -p Machines`. The data loading will take much more time than the dumping on the old system (it needs to perform lost of _insert_ statements) (Omar: here the access to the database with the root is working, only through the wwcs user and password, I have to call instead `mysqldump -u Machines -p --skip-lock-tables --single-transaction --no-create-info --insert-ignore Machines | gzip > machines.sql.gz` and `gunzip < /home/{user who cloned the repository}/machines.sql.gz | sudo mysql -u root -p Machines` )
+Ideally the structure of the DB and its tables are identical on the old and new host (at least the latter shall be consistent with the sql-instructions given above). The export/import instructions in the following contain drop statements which overwrite the structure on the new host. To restore the intended structure, apply the relevant sql-migration files after the import.
 
-When migrating a live system, it might make sense to perform the following steps in order to minimize down time:
+On the old host, as your normal user
+1. If existing, shut down all processes (apps, APIs) which interact with the DB (nginx, shiny-server, api_station, api_wwcs, irrigationbot):`sudo systemctl stop ...` and deactivate all relevant cronjobs.
+2. Dump all databases to your home directory:
+```
+cd ~
+mysqldump -u wwcs -p --skip-lock-tables --single-transaction --insert-ignore  --add-drop-database Machines | gzip > Machines.sql.gz
+mysqldump -u wwcs -p --skip-lock-tables --single-transaction --insert-ignore  --add-drop-database SitesHumans | gzip > SitesHumans.sql.gz
+mysqldump -u wwcs -p --skip-lock-tables --single-transaction --insert-ignore  --add-drop-database WWCServices | gzip > WWCServices.sql.gz
+mysqldump -u wwcs -p --skip-lock-tables --single-transaction --insert-ignore  --add-drop-database Humans | gzip > Humans.sql.gz
+```
+3. log into the new host and copy these files to your home
+```
+scp old_host.org:*sql.gz ~
+```
+4. unpack and import on the new host
+```
+gunzip < Machines.sql.gz | sudo mysql -u root Machines
+gunzip < SitesHumans.sql.gz | sudo mysql -u root SitesHumans
+gunzip < WWCServices.sql.gz | sudo mysql -u root WWCServices
+gunzip < Humans.sql.gz | sudo mysql -u root Humans
+```
+5. Apply the sql migrations (if necessary, i.e. if the database on the old host had a structure differing from the intended one on the new host)
+```
+cd /home/wwcs/wwcs/ServerSetup/MySQL
+sudo mysql -u root < 00ii.sql [ii > 0]
+```
+Finally restart cronjobs, system jobs and verify their functioning.
 
-* Dump the data from the existing database as given in step (1)
-* Load the data into the new system as laid out in step (2) (this might take a long time)
-* Stop the web server on the old system `sudo systemctl stop nginx`
-* Dump only the data that is newer from a given ISO formatted date (here _2023-02-14_) from the existing database `sudo mysqldump -u root -p --skip-lock-tables --single-transaction --where="received > '2023-02-14'" --no-create-info --insert-ignore Machines | gzip > machines.sql.gz` (the '--insert-ignore' is here to prevent errors when reloading the same data)
-* Load this data into the new system as laid out in step (2)
-* put the new system online
-* (Omar: the database can only be migrated a second time when doing this step, since other tables e.g. metadata will have a
-
+If a 2nd migration of data becomes necessary, and in order to speed up the import, it can make sense to export/import only the more recent records in the larger Machine tables. All other databases and tables are small and can be exported/imported entirely without long waiting times. For the larger tables, you can use the following for the export (as normal user on the old host):
+```
+cd ~
+mysqldump -u wwcs -p --skip-lock-tables --single-transaction --insert-ignore  --add-drop-database Machines MachineObs MachineObsRejected MachineObsSubmitted --where="received > '2025-09-11'" | gzip >> Machines_LargeTables.sql.gz
+```
+Then proceed with step 3.
 </details>
 
 <details>
