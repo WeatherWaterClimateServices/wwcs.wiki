@@ -420,6 +420,12 @@ Note that you have to restart the shiny-server after an update to 'config.yaml':
 ```
 sudo systemctl restart shiny-server.service
 ```
+If you want to display the logo of the national hydromet agency, or any other lead partner, you can place it into the /home/wwcs/wwcs/WWCS/www directory. The filename of this logo must be 'logo_hydromet.png'. For several countries, the directory contains these logos already as 'logo_hydromet_myCountry.png'. You can use one of these by linking them to logo_hydromet.png (log in as wwcs user)
+```
+cd /home/wwcs/wwcs/WWCS/www
+ln -s logo_hydromet_myCountry.png logo_hydromet.png
+```
+No restart of shiny-server is required if you only exchange the logos, but your webbrowser may need to have its cache cleared.
 
 3. Prepare geographic boundary data for the defined country in 'config.yaml'. Create first the boundary and application folder `mkdir -p /home/wwcs/wwcs/WWCS/boundaries; mkdir -p /home/wwcs/wwcs/WWCS/dashboard/appdata`. Then run the preparation script 
 ```
