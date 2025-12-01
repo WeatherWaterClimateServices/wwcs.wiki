@@ -349,6 +349,11 @@ This file is not committed, this way we avoid having the password in Git. It is 
 from dotenv import load_dotenv
 load_dotenv()
 ```
+Note that these variables do not override existing environment variables. Some systems set a LANGUAGE variable. You can check this by running
+```
+sudo env | grep LANGUAGE
+```
+If your system has this environment variable defined, unset it first and make sure that it is removed from all typical files (~/.bashrc, /etc/default/locale, ...).
 
 After that, to deploy the APIs, follow the next steps:
 
