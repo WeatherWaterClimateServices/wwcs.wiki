@@ -181,6 +181,7 @@ Nginx must first be installed and then configured:
    * delete the default site that has been automatically created when installing nginx: `sudo rm /etc/nginx/sites-enabled/default`
    * test the configuration file with `sudo nginx -t`
    * restart nginx to take it into account `sudo systemctl restart nginx`
+   * make sure that no firewall blocks nginx. Run `sudo ufw status` to test. Run `sudo ufw allow 'Nginx Full'` if needed.
    * if you later want to disable this site configuration file, simply change its extension such as `sudo mv wwcs.conf wwcs.dis`
    * Please note that on Debian derivatives, there are two additional sub-directories: _sites-available_ and _sites-enabled_. This is Debian's try to make Nginx's configuration more similar to Apache's. As this is not Nginx's native way of doing things and therefore could even get dropped in future releases, this is not the way we configure Nginx here.
 
@@ -349,11 +350,6 @@ This file is not committed, this way we avoid having the password in Git. It is 
 from dotenv import load_dotenv
 load_dotenv()
 ```
-Note that these variables do not override existing environment variables. Some systems set a LANGUAGE variable. You can check this by running
-```
-sudo env | grep LANGUAGE
-```
-If your system has this environment variable defined, unset it first and make sure that it is removed from all typical files (~/.bashrc, /etc/default/locale, ...).
 
 After that, to deploy the APIs, follow the next steps:
 
@@ -398,7 +394,7 @@ Follow these [instructions](https://posit.co/download/shiny-server/)
 1. The following system libraries are required: `sudo apt install curl libudunits2-dev cdo netcdf-bin libeccodes-tools gdal-bin libgdal-dev libfontconfig1-dev libharfbuzz-dev libfribidi-dev` (give it a try; they are possibly already installed)
 2. For the installation of R packages, log in as root from your home directory (to not start later with an inappropriate .Rprofile in the next step): `cd; sudo su`
    * Store the list of required R-packages into an enironment variable `packages=$(cat /home/wwcs/wwcs/WWCS/requirements_R.txt)`
-   * `Rscript -e "options(HTTPUserAgent = sprintf( 'R/%s R (%s)', getRversion(), paste( getRversion(), R.version['platform'], R.version['arch'], R.version['os'] ))); options(repos = c(CRAN = 'https://packagemanager.posit.co/cran/__linux__/bookworm/latest')); install.packages(c($packages), destdir = '/usr/local/lib/R/site-library')"`
+   * `Rscript -e "options(HTTPUserAgent = sprintf( 'R/%s R (%s)', getRversion(), paste( getRversion(), R.version['platform'], R.version['arch'], R.version['os'] ))); options(repos = c(CRAN = 'https://packagemanager.posit.co/cran/__linux__/bookworm/latest')); install.packages(c($packages), destdir = '/usr/local/lib/R/site-library')"` (Note: bookworm is for debian 12; for debian 13, use trixie instead in CRAN link)
 
 
 ## Deploy WWCS Applications
@@ -416,7 +412,7 @@ The following steps deploy the shiny applications and prepare their external fil
       ln -s /home/wwcs/wwcs/WWCS/$wwc /srv/shiny-server/$wwc
    done
    ``` 
-2. After deploying the WWCS applications you need to specificy the configuration file **'config.yaml'**. There are several country-specific files in the parent directory /home/wwcs/wwcs/WWCS (for Tajikistan, Uzbekistan, Cambodia, list growing). Here different parameters for the WWCS application are defined and it is critical to set these first before running the following steps preparing the external data for the WWCS. You can either use one of these, or use them as a template to create your own. Give it a identifying name, **'config_myCountry.yaml'**. Then create a symbolic link of that file within the /home/wwcs/wwcs/WWCS directory
+2. After deploying the WWCS applications you need to specificy the configuration file **'config.yaml'** (owned by the wwcs user). There are several country-specific files in the parent directory /home/wwcs/wwcs/WWCS (for Tajikistan, Uzbekistan, Cambodia, list growing). Here different parameters for the WWCS application are defined and it is critical to set these first before running the following steps preparing the external data for the WWCS. You can either use one of these, or use them as a template to create your own. Give it a identifying name, **'config_myCountry.yaml'**. Then create a symbolic link of that file within the /home/wwcs/wwcs/WWCS directory
 ```
 cd /home/wwcs/wwcs/WWCS
 ln -s config_myCountry.yaml config.yaml
@@ -435,7 +431,7 @@ No restart of shiny-server is required if you only exchange the logos, but your 
 3. Prepare geographic boundary data for the defined country in 'config.yaml'. Create first the boundary and application folder `mkdir -p /home/wwcs/wwcs/WWCS/boundaries; mkdir -p /home/wwcs/wwcs/WWCS/dashboard/appdata`. Then run the preparation script 
 ```
 cd /home/wwcs/wwcs/WWCS
-sudo Rscript -e "source('prepare_country_data.R')"`
+Rscript -e "source('prepare_country_data.R')"`
 ```
 
 4. Next, the digital elevation data (SRTM3) for the selected country has to be retrieved. This process will take considerable amount of time and requires a minimum amount of 8 GB of RAM. Execute the following script to prepare the topographic descriptors `cd /home/wwcs/wwcs/WWCS/ews/service/gEMOS/; chmod 777 prepare_topo_descriptors.py; sudo /home/wwcs/venv/bin/python3 prepare_topo_descriptors.py`. This will ensure that the virtual environment is used for the libraries. 
