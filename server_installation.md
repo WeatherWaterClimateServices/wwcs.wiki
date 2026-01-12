@@ -467,3 +467,4 @@ The following ports have to forwarded for shiny-server to access the webapplicat
 * check that config.yaml is correct in /home/wwcs/wwcs/WWCS (as a link or physical file), and .env in /home/wwcs/wwcs
 * rebuild virtual environments
 * restart systemds: api_wwcs, api_station, irrigation_bot, shiny-server (required when changes to .Rprofile, .env or config.yaml)
+* if changes to the DB structure were applied, re-create the view v_machineobs (see above under MySQL)
