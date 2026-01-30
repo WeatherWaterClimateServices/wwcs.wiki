@@ -434,7 +434,7 @@ cd /home/wwcs/wwcs/WWCS
 Rscript -e "source('prepare_country_data.R')"`
 ```
 
-4. Next, the digital elevation data (SRTM3) for the selected country has to be retrieved. This process will take considerable amount of time and requires a minimum amount of 8 GB of RAM. Execute the following script to prepare the topographic descriptors `cd /home/wwcs/wwcs/WWCS/ews/service/gEMOS/; chmod 777 prepare_topo_descriptors.py; sudo /home/wwcs/venv/bin/python3 prepare_topo_descriptors.py`. This will ensure that the virtual environment is used for the libraries. 
+4. Next, the digital elevation data (SRTM3) for the selected country has to be retrieved. This process will take considerable amount of time (several hours) and requires a minimum amount of 8 GB of RAM. Execute the following script to prepare the topographic descriptors (under the wwcs user) `cd /home/wwcs/wwcs/WWCS/ews/service/gEMOS/; chmod 777 prepare_topo_descriptors.py; /home/wwcs/venv/bin/python3 prepare_topo_descriptors.py`. This will ensure that the virtual environment is used for the libraries. Afterwords, if all went well: In the same folder, and still under the wwcs user, run the following preprocessing script: `Rscript gEMOS_preproc.R`
 
 5. Further external files are the weather icons for the meteogram (currently those from MeteoSwiss hosted, but has to be removed if made public) Unzip these into the application data folder `unzip weather_icons.zip -d /home/wwcs/wwcs/WWCS/dashboard/appdata/`
 
@@ -449,6 +449,7 @@ Rscript -e "source('prepare_country_data.R')"`
    0 1 * * * /srv/shiny-server/harvest/service/cronjob_harvest.sh 
    0 */4 * * * /srv/shiny-server/harvest/service/noaa_star/cronjob_noaa_data.sh 
    0 1 * * *  /srv/shiny-server/irrigation/service/cronjob_irrigation.sh
+   0 17 * * * /srv/shiny-server/ews/service/cronjob_ews.sh
    ```
 
 After the installation, the script "cronjob_emos.sh" will download the forecast information. By default this will retrive the forecast information of the last 30 days which may take multiple days to retrieve to the ECMWF queuing system. You have to check if all cronjobs run through without an error to ensure that the individual service can run. **Note:** A useful and light weight tool to monitor the cronjobs is https://healthchecks.io/ which allows to add a ping to each cronjob and have an e-mail trigger as well as an overview page to manage the jobs.
