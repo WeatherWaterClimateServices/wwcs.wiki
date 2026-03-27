@@ -131,7 +131,7 @@ Make sure that the correct encoding is installed and activated.
 sudo dpkg-reconfigure locales
 ```
 to select en_US.UTF-8 as default.
-Verify that in `/etc/default/locale`, LANG=en_US.UTF-8 and LC_ALL=en_US.UTF-8 are defined. After any such change, logout/login.
+Verify that, for user wwcs (see below), `locale -a` confirms availability of UTF-8 encoding. After any change, logout/login.
 
 ## Setting the timezone
 The server should run in local time, which in our experience has eased the understanding (and troubleshooting) of certain timings substantially. Note that the stations submit their data with timestamps in local time. You can query the available timezone labels by
