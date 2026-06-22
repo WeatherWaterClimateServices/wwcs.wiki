@@ -338,30 +338,16 @@ The password for the mysql-user wwcs is stored in an `.env` file at the followin
 sudo su - wwcs
 cd /home/wwcs/wwcs/
 ```
-In this directory, create/edit a file .env to become (don't touch the ENV=PROD; DB_USERNAME = username of the mariadb user (we recommend and use wwcs in this manual); DB_PASSWORD = password of that wwcs user for mariadb; SERVICE_PASSWORD = password to protect selected web applications which grant access to raw data; BOT_TOKEN, LANGUAGE, TIMEZONE = needed only for the irrigation bot; see [README](https://github.com/WeatherWaterClimateServices/wwcs/tree/main/WWCS/irrigation/telegramBot#readme))
+In this directory, create/edit a file .env to become:
 ```
-# instruct the APIs to run in production mode
-ENV=PROD
-
-## login for the dabatase
-DB_USERNAME=USERNAME (typically wwcs)
-DB_PASSWORD=PASSWORD
-
-# password used by several WWCS shiny applications
-SERVICE_PASSWORD=PASSWORD
-
-# Used by the Telegram bot
-BOT_TOKEN=9999999999:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
-LANGUAGE=en
-#TIMEZONE=Asia/Tashkent     # local timezone by default
+ENV=PROD ## don't touch - instruct the APIs to run in production mode
+DB_USERNAME= username of the mariadb user (we recommend and use wwcs in this manual)
+DB_PASSWORD = password of that wwcs user for mariadb
+SERVICE_PASSWORD = password to protect selected web applications which grant access to raw data; can be a single password for all users, or comma-separated several passwords PW01,PW02,PW03,... in the same order as users specified in config.yaml.
+BOT_TOKEN, LANGUAGE, TIMEZONE = needed only for the irrigation bot; see [README](https://github.com/WeatherWaterClimateServices/wwcs/tree/main/WWCS/irrigation/telegramBot#readme))
 ```
 
-This file is not committed, this way we avoid having the password in Git. It is loaded by the APIs using the dotenv package:
-
-```
-from dotenv import load_dotenv
-load_dotenv()
-```
+This file is not committed, this way we avoid having the password in Git. It is loaded by the APIs using the dotenv package, and read by R when reading the .Rprofile file.
 
 After that, to deploy the APIs, follow the next steps:
 
@@ -413,17 +399,12 @@ Follow these [instructions](https://posit.co/download/shiny-server/)
 
 The following steps deploy the shiny applications and prepare their external files
 
-1. Link WWCS shiny applications folders (as root; `sudo su`)
-   * Link wwcs projects to shiny-server folder. 
-   ```
-   for wwc in /home/wwcs/wwcs/WWCS/*/; do
-       wwc=$(basename "$wwc")
-      if [ -L /srv/shiny-server/$wwc ]; then
-           rm /srv/shiny-server/$wwc
-      fi
-      ln -s /home/wwcs/wwcs/WWCS/$wwc /srv/shiny-server/$wwc
-   done
-   ``` 
+1. Link WWCS shiny applications folders (as root; `sudo su`) that you will use on your server to the default shiny-server folder. Refer to the code and its README files for further information (replace MyWWCS accordingly). 
+```
+ln -s /home/wwcs/wwcs/WWCS/MyWWCS /srv/shiny-server/MyWWCS
+``` 
+For each MyWWCS, you will need to have a corresponding location block in /etc/nginx/conf.d/wwcs.conf.
+
 2. After deploying the WWCS applications you need to specificy the configuration file **'config.yaml'** (owned by the wwcs user). There are several country-specific files in the parent directory /home/wwcs/wwcs/WWCS (for Tajikistan, Uzbekistan, Cambodia, list growing). Here different parameters for the WWCS application are defined and it is critical to set these first before running the following steps preparing the external data for the WWCS. You can either use one of these, or use them as a template to create your own. Give it a identifying name, **'config_myCountry.yaml'**. Then create a symbolic link of that file within the /home/wwcs/wwcs/WWCS directory
 ```
 cd /home/wwcs/wwcs/WWCS
@@ -433,6 +414,36 @@ Note that you have to restart the shiny-server after an update to 'config.yaml':
 ```
 sudo systemctl restart shiny-server.service
 ```
+<details>
+<summary> config.yaml - configuring the WWCS</summary>
+Below a description of the general parameters. For WWCS-specific parameters, refer to the country-specific config_MyCountry.yaml files.
+
+```
+wwcs_domain: "wwcs.tj" # Domain name of the server
+use_pass: ["dashboard", "irrigation", "map"] # Define WWCS where a password is needed to login to services. Leave empty [] if no authentication is required for any service.
+auth_users: ["caritas", "tjhm"] # users which can access protected WWCS. Their password(s) are defined in the .env file.
+
+## Geographic extent of the map display
+minlat: 36.5
+maxlat: 41.5
+minlon: 67
+maxlon: 75.5
+
+# Define view point of leaflet map - this is the center of the default map display
+setlat: 38.5
+setlon: 71
+
+# Define GADM country code (https://gadm.org/)
+gadm0: "TJK"
+
+# Define time-zone (https://en.wikipedia.org/wiki/List_of_tz_database_time_zones)
+timezone_country: "Asia/Dushanbe" ## this timezone will be used for display of the data
+timezone_stationdata: "Asia/Dushanbe" ## this is the timezone in which the stations submit their data. Good practice is UTC, but some countries prefer local time. This must be consistent with the firmware settings running on the stations.
+
+... further parameters specific to several WWCS ... 
+```
+</details>
+
 If you want to display the logo of the national hydromet agency, or any other lead partner, you can place it into the /home/wwcs/wwcs/WWCS/www directory. The filename of this logo must be 'logo_hydromet.png'. For several countries, the directory contains these logos already as 'logo_hydromet_myCountry.png'. You can use one of these by linking them to logo_hydromet.png (log in as wwcs user)
 ```
 cd /home/wwcs/wwcs/WWCS/www
