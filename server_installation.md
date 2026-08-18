@@ -356,6 +356,8 @@ After that, to deploy the APIs, follow the next steps:
 * Once the service is running call e.g. `sudo systemctl enable api_station` to ensure that the service starts automatically if the server is rebooted. Repeat the procedure for all required APIs.
 * You can test e.g. the api_station by opening https://{your-url-or-IP}/post/test - should return and OK.
 
+Note that the irrigation bot requires its own virtual environment, see its [README](https://github.com/WeatherWaterClimateServices/wwcs/tree/main/WWCS/irrigation/telegramBot#readme) for details.
+
 
 # Installation of WWCS applications
 
