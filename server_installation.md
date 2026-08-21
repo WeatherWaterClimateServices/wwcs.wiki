@@ -356,9 +356,6 @@ After that, to deploy the APIs, follow the next steps:
 * Once the service is running call e.g. `sudo systemctl enable api_station` to ensure that the service starts automatically if the server is rebooted. Repeat the procedure for all required APIs.
 * You can test e.g. the api_station by opening https://{your-url-or-IP}/post/test - should return and OK.
 
-Note that the irrigation bot requires its own virtual environment, see its [README](https://github.com/WeatherWaterClimateServices/wwcs/tree/main/WWCS/irrigation/telegramBot#readme) for details.
-
-
 # Installation of WWCS applications
 
 This repository includes a set of routines to automatically retrieve and post-process observation data from the WWCS database and ECMWF forecasts. The data is then post-processed using a Ensemble Model Output Statistics (EMOS) approach using linear prediction of the observations using different model fields. The post-processing is also done at locations where there is no station using the global EMOS approach (gEMOS) including geospatial indicators such as topographic position index (TPI). The methodology is the same as operated by MeteoSwiss and introduced in 2024.
