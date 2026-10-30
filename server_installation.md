@@ -446,22 +446,33 @@ ln -s logo_hydromet_myCountry.png logo_hydromet.png
 ```
 No restart of shiny-server is required if you only exchange the logos, but your webbrowser may need to have its cache cleared.
 
-3. Prepare geographic boundary data for the defined country in 'config.yaml'. Create first the boundary and application folder `mkdir -p /home/wwcs/wwcs/WWCS/boundaries; mkdir -p /home/wwcs/wwcs/WWCS/dashboard/appdata`. Then run the preparation script 
+3. Prepare geographic boundary data for the defined country in 'config.yaml':
 ```
 cd /home/wwcs/wwcs/WWCS
 Rscript -e "source('prepare_country_data.R')"`
 ```
 
-4. Next, the digital elevation data (SRTM3) for the selected country has to be retrieved. This process will take considerable amount of time (several hours) and requires a minimum amount of 8 GB of RAM. Execute the following script to prepare the topographic descriptors (under the wwcs user) `cd /home/wwcs/wwcs/WWCS/ews/service/gEMOS/; chmod 777 prepare_topo_descriptors.py; /home/wwcs/venv/bin/python3 prepare_topo_descriptors.py`. This will ensure that the virtual environment is used for the libraries. Afterwords, if all went well: In the same folder, and still under the wwcs user, run the following preprocessing script: `Rscript gEMOS_preproc.R`. These two steps produce a set of static files, which become input into the gEMOS processing step. It is therefore also possible, if your server is of moderate resources (esp. RAM) to generate these static files elsewhere and transfer them to the right directory. Ultimately, only two files produced from these steps are required: preproc_train.rds and preproc_grid.rds, which must go into the /home/wwcs/wwcs/WWCS/ews/service/gEMOS folder.
+4. If you go for spatially interpolated temperature forecasts and the EWS for heat/cold alerts, you'll want to activate the routines under 'WWCS/dashboard/service/gEMOS'. For these, maps of topographic indices are required. This process will take several hours and requires a minimum amount of 8GB of RAM. The two steps below produce a set of static files, which become input into the gEMOS processing step. It is therefore also possible, if your server is of moderate resources (esp. RAM) to generate these static files elsewhere and transfer them to the corresponding directory on the server ('.../gEMOS', see below). Especially 4.1 below is heavy on resources. 4.2 is less demanding, and more difficult to run elsewhere as the script reads station locations from the database. If the server is weak, a practical workaround is therefore to do 4.1 elsewhere, copy the resulting files to the server, then continue with 4.2 on the server.
 
-5. Further external files are the weather icons for the meteogram (currently those from MeteoSwiss hosted, but has to be removed if made public) Unzip these into the application data folder `unzip weather_icons.zip -d /home/wwcs/wwcs/WWCS/dashboard/appdata/`
+4.1 First, the digital elevation data (SRTM3) for the selected country has to be retrieved and processed. Execute the following script to prepare the topographic descriptors (under the wwcs user) 
+```
+cd /home/wwcs/wwcs/WWCS/dashboard/service/gEMOS/
+/home/wwcs/venv/bin/python3 prepare_topo_descriptors.py
+```
+This will ensure that the virtual environment is used for the libraries. If you run this script elsewhere, make sure that you have config.yaml available and adjust the paths in the python script to match with your folders. If performed on another machine, copy the resulting DEM/TPI files to '/home/wwcs/wwcs/WWCS/dashboard/appdata/topotiles' on the server. 
 
-6. Store ECMWF key in home directory (currently one from MeteoSwiss is required, can become obsolete if only the open-source channel is used in the future (can not be done as root). \``echo '{ "url" : "https://api.ecmwf.int/v1", "key" : "XXXXX", "email" : "XXXXX@YYYY.ch" }' > /home/wwcs/.ecmwfapirc`
+At the time of writing, the topo_descriptors package has a dependency on the setuptools packages, which in more recent python installations is not a default package and is set to expire. This may require manual adjustment to the venv.
 
-7. Finally, the cronjobs to perform the automatic service calculations have to be installed, by running `crontab -e` under the wwcs user and installing the following lines. **Note:** The key process is the cronjob_emos, which is launched at an approximate time when the ECMWF predictions starting at 00:00 become available (around 8 am UTC). The hour when it should be launched would hence vary depending what the local time is. The following hours refer to the time zone "Asia/Dushanbe" - change according your time zoe.
+Afterwards, if all went well: 
+
+4.2 In the same folder, and still under the wwcs user, run the following preprocessing script: `Rscript gEMOS_preproc.R`. 
+
+Ultimately, only three files produced from these steps are required: gemos_grid.txt, preproc_train.rds and preproc_grid.rds, which must go into the '/home/wwcs/wwcs/WWCS/dashboard/service/gEMOS' folder. Once these three files are there, the entire folder 'WWCS/dashboard/appdata/topotiles' can be removed if you run out of disk space.
+
+5. Finally, the cronjobs to perform the automatic service calculations have to be installed, by running `crontab -e` under the wwcs user and installing the following lines. **Note:** The key process is the cronjob_OM, which is launched at an approximate time when the ECMWF predictions starting at 00:00 become available via open-meteo.com (around 8 am UTC). The hour when it should be launched would hence vary depending what the local time is. The following hours refer to the time zone "Asia/Dushanbe" - change according your time zoe.
 
    ```shell
-   0 14 * * * /srv/shiny-server/dashboard/service/cronjob_emos.sh
+   0 14 * * * /srv/shiny-server/dashboard/service/cronjob_OM.sh
    0 * * * * /srv/shiny-server/dashboard/service/cronjob_wwcs_data.sh
    0 1 * * * /srv/shiny-server/planting/service/cronjob_planting.sh 
    0 1 * * * /srv/shiny-server/harvest/service/cronjob_harvest.sh 
@@ -470,7 +481,12 @@ Rscript -e "source('prepare_country_data.R')"`
    0 17 * * * /srv/shiny-server/ews/service/cronjob_ews.sh
    ```
 
-After the installation, the script "cronjob_emos.sh" will download the forecast information. By default this will retrive the forecast information of the last 30 days which may take multiple days to retrieve to the ECMWF queuing system. You have to check if all cronjobs run through without an error to ensure that the individual service can run. **Note:** A useful and light weight tool to monitor the cronjobs is https://healthchecks.io/ which allows to add a ping to each cronjob and have an e-mail trigger as well as an overview page to manage the jobs.
+Note that cronjob_OM.sh downloads ECMWF IFS data for the station locations, launches the finetuned forecast calculations and prepares data for API retrieval. If you want the spatial extrapolation and EWS, append the corresponding script directly after completion of cronjob_OM.sh:
+```shell
+   0 14 * * * /srv/shiny-server/dashboard/service/cronjob_OM.sh && /srv/shiny-server/dashboard/service/cronjob_SpatialForecasts.sh
+```
+
+It is good practice to check if all cronjobs run through without an error to ensure that the individual service can run. **Note:** A useful and light weight tool to monitor the cronjobs is https://healthchecks.io/ which allows to add a ping to each cronjob and have an e-mail trigger as well as an overview page to manage the jobs.
 
 ## (for virtualized systems) Port forwarding
 
